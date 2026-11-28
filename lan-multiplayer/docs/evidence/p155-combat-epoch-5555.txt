@@ -1,0 +1,16 @@
+MuMu 127.0.0.1:5555 - role 1 - build p155
+
+15:32:45.328 Perfis da luta LAN: controle de IA desativado nos dois lados; entrada humana nativa habilitada.
+15:35:25.013 COMBAT_EPOCH_ADVANCE role=1 generation=1 from=0 to=1 stage=3->1
+15:36:10.777 COMBAT_HP_APPLY role=1 player=2 seq=12088 epoch=1 hp=0.993035436 readback=0.993035436
+15:36:13.161 COMBAT_HP_APPLY role=1 player=2 seq=12230 epoch=1 hp=0.977035105 readback=0.977035105
+15:36:23.930 COMBAT_HP_WRITE role=1 player=1 tick=12983 before=1 requested=0.98399967 after=0.98399967 forceMax=0 dead=0
+15:37:59.062 COMBAT_EPOCH_ADVANCE role=1 generation=1 from=1 to=2 stage=3->1
+15:40:07.032 COMBAT_HP_SUPPRESS role=1 player=2 before=1 requested=0.993035436
+15:40:07.130 COMBAT_HP_APPLY role=1 player=2 seq=26267 epoch=2 hp=0.993035436 readback=0.993035436
+15:40:08.052 COMBAT_HP_SUPPRESS role=1 player=2 before=0.993035436 requested=0.913035452
+15:40:08.096 COMBAT_HP_APPLY role=1 player=2 seq=26324 epoch=2 hp=0.913035452 readback=0.913035452
+
+The epoch=2 applications occurred after role 1 had already won a timed round.
+The UI showed one blue round marker for role 1. This file does not claim that
+the marker or final match result is network-authoritative.

@@ -1,0 +1,14 @@
+MuMu 127.0.0.1:5557 - role 2 - build p155
+
+15:32:45.535 Perfis da luta LAN: controle de IA desativado nos dois lados; entrada humana nativa habilitada.
+15:35:25.084 COMBAT_EPOCH_ADVANCE role=2 generation=1 from=0 to=1 stage=3->1
+15:36:10.719 COMBAT_HP_WRITE role=2 player=2 tick=12085 before=1 requested=0.993035436 after=0.993035436 forceMax=0 dead=0
+15:36:13.119 COMBAT_HP_WRITE role=2 player=2 tick=12229 before=0.993035436 requested=0.977035105 after=0.977035105 forceMax=0 dead=0
+15:36:23.887 COMBAT_HP_SUPPRESS role=2 player=1 before=1 requested=0.98399967
+15:36:23.951 COMBAT_HP_APPLY role=2 player=1 seq=12983 epoch=1 hp=0.98399967 readback=0.98399967
+15:37:59.101 COMBAT_EPOCH_ADVANCE role=2 generation=1 from=1 to=2 stage=3->1
+15:40:07.119 COMBAT_HP_WRITE role=2 player=2 tick=26267 before=1 requested=0.993035436 after=0.993035436 forceMax=0 dead=0
+15:40:08.071 COMBAT_HP_WRITE role=2 player=2 tick=26324 before=0.993035436 requested=0.913035452 after=0.913035452 forceMax=0 dead=0
+
+The owner values for player 2 are byte-for-byte equal to the epoch=2
+applications and readbacks recorded by role 1.

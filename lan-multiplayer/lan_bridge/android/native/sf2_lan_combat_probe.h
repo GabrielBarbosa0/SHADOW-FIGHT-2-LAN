@@ -1,4 +1,4 @@
-/* Combat mapping and opt-in first-round HP experiment for DE ARM64.
+/* Combat mapping and opt-in owner-authoritative HP/terminal experiment for DE ARM64.
  * Use RVA as identity until obfuscated names are verified.
  * 0x339A6EC -> Fighter+0x148 -> Profile+0x208 (ObscuredFloat HP).
  * 0x3168B04 -> Profile HP setter (clamps against Profile+0xF4).
@@ -14,9 +14,35 @@ static int32_t combat_local[6], combat_remote[6];
 static int64_t combat_received_at;
 static uint32_t combat_generation;
 static uint32_t combat_applied_sequence;
+static _Atomic uint32_t combat_round_epoch;
+static _Atomic uint32_t combat_epoch_generation;
+static _Atomic uint32_t combat_terminal_epoch;
+static _Atomic int32_t combat_terminal_result;
+static _Atomic int32_t combat_terminal_owner_role;
+static _Atomic int32_t combat_terminal_loser_side;
 static _Thread_local bool combat_applying_snapshot;
+static _Thread_local bool combat_applying_terminal;
+static _Thread_local int32_t combat_remote_terminal_owner;
 static void (*original_combat_stage_set)(void *, int32_t, const void *);
 static void (*original_combat_round_finish)(void *, void *, void *, int32_t, const void *);
+#include "sf2_combat_epoch.h"
+#include "sf2_combat_terminal.h"
+
+static int combat_profile_side(void *profile);
+
+static uint32_t combat_current_epoch(void) {
+    uint32_t generation = atomic_load_explicit(
+        &lan_fight_generation, memory_order_acquire);
+    if (atomic_load_explicit(&combat_epoch_generation, memory_order_acquire) != generation) {
+        atomic_store_explicit(&combat_round_epoch, 0, memory_order_release);
+        atomic_store_explicit(&combat_terminal_epoch, UINT32_MAX, memory_order_release);
+        atomic_store_explicit(&combat_terminal_result, LAN_COMBAT_NONE, memory_order_release);
+        atomic_store_explicit(&combat_terminal_owner_role, 0, memory_order_release);
+        atomic_store_explicit(&combat_terminal_loser_side, -1, memory_order_release);
+        atomic_store_explicit(&combat_epoch_generation, generation, memory_order_release);
+    }
+    return atomic_load_explicit(&combat_round_epoch, memory_order_acquire);
+}
 
 // CPPLNBDPBGM.FIHEOBGELEE, 0x34EBBF4; +0x190 is DKBILAKHNJD,
 // not a round number: 1=start stance, 2=fight, 3=end stance.
@@ -24,10 +50,11 @@ static void (*original_combat_round_finish)(void *, void *, void *, int32_t, con
 // Profile+0x118 counts victories and cannot identify a drawn round.
 static void combat_trace_lifecycle(void *fight, const char *event, int requested) {
     if (!fight || (uintptr_t)fight != atomic_load(&lan_active_fight)) return;
-    LOGI("COMBAT_LIFECYCLE event=%s role=%d tick=%u fight=%p stage=%d requested=%d result=%d generation=%u",
+    LOGI("COMBAT_LIFECYCLE event=%s role=%d tick=%u fight=%p stage=%d requested=%d result=%d generation=%u epoch=%u",
         event, atomic_load(&lan_player_role), atomic_load(&fight_state_tick), fight,
         *(int32_t *)((uint8_t *)fight + 0x190u), requested,
-        *(int32_t *)((uint8_t *)fight + 0xD8u), atomic_load(&lan_fight_generation));
+        *(int32_t *)((uint8_t *)fight + 0xD8u), atomic_load(&lan_fight_generation),
+        combat_current_epoch());
     for (int side = 0; side < 2; ++side) {
         void *fighter = *(void **)((uint8_t *)fight + (side ? FIGHT_OPPONENT_OFFSET : FIGHT_PLAYER_OFFSET));
         if (!fighter) continue;
@@ -43,32 +70,68 @@ static void combat_trace_lifecycle(void *fight, const char *event, int requested
 }
 
 static void hooked_combat_stage_set(void *fight, int32_t stage, const void *method) {
+    int32_t previous_stage = fight ? *(int32_t *)((uint8_t *)fight + 0x190u) : -1;
     combat_trace_lifecycle(fight, "stage-before", stage);
     original_combat_stage_set(fight, stage, method);
+    uint32_t before = combat_current_epoch();
+    uint32_t after = lan_combat_epoch_transition(before, previous_stage, stage);
+    if (after != before) {
+        atomic_store_explicit(&combat_round_epoch, after, memory_order_release);
+        atomic_store_explicit(&combat_terminal_epoch, UINT32_MAX, memory_order_release);
+        atomic_store_explicit(&combat_terminal_result, LAN_COMBAT_NONE, memory_order_release);
+        atomic_store_explicit(&combat_terminal_owner_role, 0, memory_order_release);
+        atomic_store_explicit(&combat_terminal_loser_side, -1, memory_order_release);
+        LOGI("COMBAT_EPOCH_ADVANCE role=%d generation=%u from=%u to=%u stage=%d->%d",
+            atomic_load(&lan_player_role), atomic_load(&lan_fight_generation),
+            before, after, previous_stage, stage);
+    }
     combat_trace_lifecycle(fight, "stage-after", stage);
 }
 
 // CPPLNBDPBGM.JIPGBKGMLHJ, 0x34EDC50: increments winner+0x118,
-// updates flags and enters end stance. Do not replay it per HP packet.
+// updates flags and enters end stance. Replay only one canonical terminal event
+// per epoch, never every HP packet.
 static void hooked_combat_round_finish(void *fight, void *winner, void *loser,
     int32_t result, const void *method) {
     combat_trace_lifecycle(fight, "finish-before", result);
-    original_combat_round_finish(fight, winner, loser, result, method);
-    combat_trace_lifecycle(fight, "finish-after", result);
-}
-
-static int combat_epoch(void *fight) {
-    int epoch = 0;
-    if (!fight) return -1;
-    for (int side = 0; side < 2; side++) {
-        void *fighter = *(void **)((uint8_t *)fight +
-            (side == 0 ? FIGHT_PLAYER_OFFSET : FIGHT_OPPONENT_OFFSET));
-        if (!fighter) return -1;
-        void *profile = *(void **)((uint8_t *)fighter + FIGHTER_PROFILE_OFFSET);
-        if (!profile) return -1;
-        epoch += *(int32_t *)((uint8_t *)profile + 0x118u);
+    int32_t role = atomic_load_explicit(&lan_player_role, memory_order_acquire);
+    int32_t loser_side = combat_profile_side(loser);
+    void *loser_fighter = NULL;
+    if (fight && loser_side >= 0 && loser_side <= 1) {
+        loser_fighter = *(void **)((uint8_t *)fight +
+            (loser_side ? FIGHT_OPPONENT_OFFSET : FIGHT_PLAYER_OFFSET));
     }
-    return epoch;
+    bool zero_health = loser_fighter && combat_health_get(loser_fighter, NULL) <= 0.0f;
+    int32_t canonical_result = lan_combat_canonical_result(result, zero_health);
+    if (!combat_applying_terminal && fight &&
+        (uintptr_t)fight == atomic_load_explicit(&lan_active_fight, memory_order_acquire) &&
+        lan_combat_is_authoritative_terminal(canonical_result) &&
+        !lan_combat_accept_local_terminal(role, canonical_result, loser_side)) {
+        LOGI("COMBAT_TERMINAL_SUPPRESS role=%d epoch=%u result=%d nativeResult=%d loserPlayer=%d",
+            role, combat_current_epoch(), canonical_result, result, loser_side + 1);
+        // The native caller selects Fight+D8 before invoking JIPGBKGMLHJ.
+        // Roll that provisional value back or the canonical packet will see a
+        // terminal local result and be rejected as an already-finished round.
+        *(int32_t *)((uint8_t *)fight + 0xD8u) = LAN_COMBAT_NONE;
+        return;
+    }
+    original_combat_round_finish(fight, winner, loser, result, method);
+    if (lan_combat_is_authoritative_terminal(canonical_result)) {
+        int32_t owner_role = combat_applying_terminal
+            ? combat_remote_terminal_owner : role;
+        atomic_store_explicit(
+            &combat_terminal_epoch, combat_current_epoch(), memory_order_release);
+        atomic_store_explicit(
+            &combat_terminal_result, canonical_result, memory_order_release);
+        atomic_store_explicit(
+            &combat_terminal_owner_role, owner_role, memory_order_release);
+        atomic_store_explicit(
+            &combat_terminal_loser_side, loser_side, memory_order_release);
+        LOGI("COMBAT_TERMINAL_COMMIT role=%d source=%s epoch=%u result=%d nativeResult=%d loserPlayer=%d",
+            role, combat_applying_terminal ? "remote" : "local",
+            combat_current_epoch(), canonical_result, result, loser_side + 1);
+    }
+    combat_trace_lifecycle(fight, "finish-after", result);
 }
 
 static int combat_profile_side(void *profile) {
@@ -92,10 +155,9 @@ static void hooked_profile_health_set(void *profile, float value, const void *me
     float before = fighter ? combat_health_get(fighter, NULL) : 0.0f;
 #ifdef SF2LAN_EXPERIMENT_HEALTH_AUTHORITY
     int role = atomic_load_explicit(&lan_player_role, memory_order_acquire);
-    // Initial experiment is explicitly limited to the first live round.
-    // Do not mistake a reset to full life for an authorised heal/new round.
+    int stage = fight ? *(int32_t *)((uint8_t *)fight + 0x190u) : 0;
     if (fighter && !combat_applying_snapshot && role >= 1 && role <= 2 &&
-        side != role - 1 && combat_epoch(fight) == 0 &&
+        side != role - 1 && stage == 2 &&
         *(int32_t *)((uint8_t *)fight + 0xD8u) == 0 &&
         value < before) {
         LOGI("COMBAT_HP_SUPPRESS role=%d player=%d before=%.9g requested=%.9g", role, side + 1, before, value);
@@ -130,8 +192,7 @@ static void combat_sync_step(void *fight) {
         *(void **)((uint8_t *)fighters[1] + FIGHTER_PROFILE_OFFSET)
     };
     if (!profiles[0] || !profiles[1]) return;
-    int epoch = *(int32_t *)((uint8_t *)profiles[0] + 0x118u) +
-                *(int32_t *)((uint8_t *)profiles[1] + 0x118u);
+    uint32_t epoch = combat_current_epoch();
     int result = *(int32_t *)((uint8_t *)fight + 0xD8u);
     int owned = role - 1, remote = 1 - owned;
     int32_t received[6];
@@ -148,11 +209,15 @@ static void combat_sync_step(void *fight) {
     received_at = combat_received_at;
     pthread_mutex_unlock(&combat_mutex);
     float target = bits_float((uint32_t)received[2]);
-    // No result/round authority claimed yet. Reject cross-round snapshots.
-    if (epoch == 0 && result == 0 && received[1] == epoch && received[5] == 0 &&
+    bool packet_current = (uint32_t)received[1] == epoch &&
         received_at > 0 && now_ms() - received_at >= 0 && now_ms() - received_at < 500 &&
         (uint32_t)received[0] > combat_applied_sequence && isfinite(target) &&
-        target >= 0.0f && target <= 1.0f) {
+        target >= 0.0f && target <= 1.0f;
+    bool terminal = packet_current && lan_combat_accept_remote_terminal(
+        role, received[3], received[4], received[5],
+        *(int32_t *)((uint8_t *)fight + 0x190u), result, epoch,
+        atomic_load_explicit(&combat_terminal_epoch, memory_order_acquire));
+    if (packet_current && ((result == 0 && received[5] == 0) || terminal)) {
         float before = combat_health_get(fighters[remote], NULL);
         // No healing exists in the canonical no-perks baseline. A delayed
         // initial/full-life snapshot must never resurrect an injured replica.
@@ -161,8 +226,28 @@ static void combat_sync_step(void *fight) {
             original_profile_health_set(profiles[remote], target, NULL);
             combat_applying_snapshot = false;
             if (target != before)
-                LOGI("COMBAT_HP_APPLY role=%d player=%d seq=%u hp=%.9g readback=%.9g", role, remote + 1,
-                    (uint32_t)received[0], target, combat_health_get(fighters[remote], NULL));
+                LOGI("COMBAT_HP_APPLY role=%d player=%d seq=%u epoch=%u hp=%.9g readback=%.9g", role, remote + 1,
+                    (uint32_t)received[0], epoch, target, combat_health_get(fighters[remote], NULL));
+        }
+        if (terminal) {
+            int loser = received[5] == LAN_COMBAT_PVP_TIMEOUT
+                ? (combat_health_get(fighters[0], NULL) <=
+                    combat_health_get(fighters[1], NULL) ? 0 : 1)
+                : remote;
+            int winner = 1 - loser;
+            LOGI("COMBAT_TERMINAL_APPLY role=%d epoch=%u owner=%d result=%d winnerPlayer=%d loserPlayer=%d",
+                role, epoch, received[3], received[5], winner + 1, loser + 1);
+            // JIPGBKGMLHJ consumes the result argument but expects Fight+D8 to
+            // have been selected by its caller. Mirror that native precondition
+            // so lifecycle observers and result-dependent presentation agree.
+            int32_t native_result = lan_combat_native_result(received[5]);
+            *(int32_t *)((uint8_t *)fight + 0xD8u) = native_result;
+            combat_applying_terminal = true;
+            combat_remote_terminal_owner = received[3];
+            hooked_combat_round_finish(
+                fight, profiles[winner], profiles[loser], native_result, NULL);
+            combat_remote_terminal_owner = 0;
+            combat_applying_terminal = false;
         }
         combat_applied_sequence = (uint32_t)received[0];
     }
@@ -174,6 +259,16 @@ static void combat_sync_step(void *fight) {
     combat_local[3] = role;
     combat_local[4] = *(uint8_t *)((uint8_t *)profiles[owned] + 0x10Eu);
     combat_local[5] = result;
+    if (atomic_load_explicit(&combat_terminal_epoch, memory_order_acquire) == epoch &&
+        atomic_load_explicit(&combat_terminal_owner_role, memory_order_acquire) == role) {
+        int32_t terminal_result = atomic_load_explicit(
+            &combat_terminal_result, memory_order_acquire);
+        combat_local[5] = terminal_result;
+        if (terminal_result == LAN_COMBAT_ZERO_HEALTH &&
+            atomic_load_explicit(&combat_terminal_loser_side, memory_order_acquire) == owned) {
+            combat_local[4] = 1;
+        }
+    }
     pthread_mutex_unlock(&combat_mutex);
 #else
     (void)fight;
@@ -200,7 +295,7 @@ Java_com_sf2_lan_LanNativeBridge_nativeReceiveCombat(JNIEnv *env, jclass type, j
     (*env)->GetIntArrayRegion(env, array, 0, 6, values);
     int role = atomic_load_explicit(&lan_player_role, memory_order_acquire);
     float hp = bits_float((uint32_t)values[2]);
-    if (values[0] <= 0 || values[1] < 0 || values[1] > 10 ||
+    if (values[0] <= 0 || values[1] < 0 || (uint32_t)values[1] > LAN_COMBAT_EPOCH_MAX ||
         role < 1 || role > 2 || values[3] != 3 - role ||
         !isfinite(hp) || hp < 0.0f || hp > 1.0f ||
         values[4] < 0 || values[4] > 1 || values[5] < 0 || values[5] > 6) return;
@@ -223,9 +318,9 @@ static void trace_combat_health(void *fight) {
         if (!fighter) continue;
         void *profile = *(void **)((uint8_t *)fighter + FIGHTER_PROFILE_OFFSET);
         if (!profile) continue;
-        LOGI("COMBAT_HP_SAMPLE role=%d player=%d tick=%u hp=%.9g forceMax=%u dead=%u result=%d",
+        LOGI("COMBAT_HP_SAMPLE role=%d player=%d tick=%u epoch=%u hp=%.9g forceMax=%u dead=%u result=%d",
             atomic_load_explicit(&lan_player_role, memory_order_acquire), side + 1,
-            tick, combat_health_get(fighter, NULL),
+            tick, combat_current_epoch(), combat_health_get(fighter, NULL),
             *(uint8_t *)((uint8_t *)profile + 0x24Cu),
             *(uint8_t *)((uint8_t *)profile + 0x10Eu),
             *(int32_t *)((uint8_t *)fight + 0xD8u));

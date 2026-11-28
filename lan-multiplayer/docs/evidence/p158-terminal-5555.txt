@@ -1,0 +1,11 @@
+MuMu 127.0.0.1:5555 - role 1 - build p158
+
+16:11:08.821 Perfis da luta LAN: controle de IA desativado nos dois lados; entrada humana nativa habilitada.
+16:11:28.132 COMBAT_HP_SUPPRESS role=1 player=2 before=1 requested=0.98399967
+16:11:28.245 COMBAT_HP_APPLY role=1 player=2 seq=1025 epoch=0 hp=0.98399967 readback=0.98399967
+16:13:44.502 COMBAT_TERMINAL_COMMIT role=1 source=local epoch=0 result=6 loserPlayer=2
+16:13:46.797 COMBAT_EPOCH_ADVANCE role=1 generation=1 from=0 to=1 stage=3->1
+16:14:30.697 COMBAT_HP_WRITE role=1 player=1 tick=11975 before=1 requested=0.98399967 after=0.98399967 forceMax=0 dead=0
+
+Role 1 was the sole local timeout authority. Its screenshot after restart shows
+one blue victory marker for P1 and both canonical fighters in round two.

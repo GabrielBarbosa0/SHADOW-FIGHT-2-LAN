@@ -59,7 +59,7 @@ try {
 $diagnosticDefines = @()
 if ($ExperimentalHealthAuthority) {
     $diagnosticDefines += '-DSF2LAN_EXPERIMENT_HEALTH_AUTHORITY'
-    Write-Warning 'Experimento HP: autoridade por dono no primeiro round; resultado/round ainda nao sincronizados.'
+    Write-Warning 'Experimento de combate: HP por dono, epoca nativa e terminal canonico; validar KO/timeout antes de checkpoint.'
 }
 if ($TraceCombat) {
     $diagnosticDefines += '-DSF2LAN_TRACE_COMBAT'

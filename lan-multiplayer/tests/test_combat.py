@@ -19,7 +19,7 @@ class CombatHealthTests(unittest.TestCase):
 
     def test_reject_invalid_fields(self):
         for name, value in [("version", 2), ("session", 0), ("sequence", 0),
-                            ("sequence", -1), ("epoch", 11), ("hp", float("nan")),
+                            ("sequence", -1), ("epoch", 1001), ("hp", float("nan")),
                             ("hp", float("inf")), ("hp", -0.1), ("hp", 1.1),
                             ("owner", 0), ("owner", 3), ("dead", 2), ("result", -1)]:
             with self.subTest(name=name, value=value), self.assertRaises(ProtocolError):
@@ -32,6 +32,10 @@ class CombatHealthTests(unittest.TestCase):
 
     def test_ko_representable_without_applying_result(self):
         state = dataclasses.replace(self.state, hp=0.0, dead=1, result=1)
+        self.assertEqual(CombatHealth.decode(state.encode()), state)
+
+    def test_later_round_epoch_is_representable(self):
+        state = dataclasses.replace(self.state, epoch=2)
         self.assertEqual(CombatHealth.decode(state.encode()), state)
 
 

@@ -22,7 +22,7 @@ class CombatHealth:
     def encode(self) -> bytes:
         if not 0 < self.session <= 0xFFFFFFFF or self.version != 1:
             raise ProtocolError("Invalid combat session/schema")
-        if not 0 < self.sequence <= 0x7FFFFFFF or not 0 <= self.epoch <= 10:
+        if not 0 < self.sequence <= 0x7FFFFFFF or not 0 <= self.epoch <= 1000:
             raise ProtocolError("Invalid combat sequence/epoch")
         if not math.isfinite(self.hp) or not 0 <= self.hp <= 1:
             raise ProtocolError("Invalid combat HP")

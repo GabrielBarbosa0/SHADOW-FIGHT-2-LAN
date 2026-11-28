@@ -1,0 +1,14 @@
+MuMu 127.0.0.1:5557 - role 2 - build p158
+
+16:11:09.100 Perfis da luta LAN: controle de IA desativado nos dois lados; entrada humana nativa habilitada.
+16:11:28.186 COMBAT_HP_WRITE role=2 player=2 tick=1022 before=1 requested=0.98399967 after=0.98399967 forceMax=0 dead=0
+16:13:44.515 COMBAT_TERMINAL_SUPPRESS role=2 epoch=0 result=6 loserPlayer=2
+16:13:44.533 COMBAT_TERMINAL_APPLY role=2 epoch=0 owner=1 result=6 winnerPlayer=1 loserPlayer=2
+16:13:44.541 COMBAT_TERMINAL_COMMIT role=2 source=remote epoch=0 result=6 loserPlayer=2
+16:13:46.852 COMBAT_EPOCH_ADVANCE role=2 generation=1 from=0 to=1 stage=3->1
+16:14:30.656 COMBAT_HP_SUPPRESS role=2 player=1 before=1 requested=0.98399967
+16:14:30.752 COMBAT_HP_APPLY role=2 player=1 seq=11977 epoch=1 hp=0.98399967 readback=0.98399967
+
+Role 2 selected its native timeout 13 ms after role 1, rolled the provisional
+result back, and replayed role 1's canonical event 18 ms later. Its screenshot
+shows the same P1 victory marker and the same restarted round.
