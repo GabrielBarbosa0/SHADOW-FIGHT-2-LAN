@@ -34,6 +34,11 @@ static inline bool lan_combat_is_authoritative_terminal(int32_t result) {
         result == LAN_COMBAT_PVP_TIMEOUT;
 }
 
+static inline bool lan_combat_terminal_duplicate(
+    int32_t result, uint32_t epoch, uint32_t committed_epoch) {
+    return lan_combat_is_authoritative_terminal(result) && epoch == committed_epoch;
+}
+
 // KO/ring-out belongs to the owner of the defeated fighter. P1 is the
 // deterministic timeout arbiter because neither fighter owns the round clock.
 static inline bool lan_combat_accept_local_terminal(

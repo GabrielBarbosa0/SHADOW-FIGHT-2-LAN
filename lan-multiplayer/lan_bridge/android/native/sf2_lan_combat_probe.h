@@ -103,8 +103,16 @@ static void hooked_combat_round_finish(void *fight, void *winner, void *loser,
     }
     bool zero_health = loser_fighter && combat_health_get(loser_fighter, NULL) <= 0.0f;
     int32_t canonical_result = lan_combat_canonical_result(result, zero_health);
-    if (!combat_applying_terminal && fight &&
-        (uintptr_t)fight == atomic_load_explicit(&lan_active_fight, memory_order_acquire) &&
+#ifdef SF2LAN_EXPERIMENT_HEALTH_AUTHORITY
+    bool active = fight && atomic_load_explicit(&lan_fight_active, memory_order_acquire) &&
+        (uintptr_t)fight == atomic_load_explicit(&lan_active_fight, memory_order_acquire);
+    if (active && lan_combat_terminal_duplicate(canonical_result, combat_current_epoch(),
+        atomic_load_explicit(&combat_terminal_epoch, memory_order_acquire))) {
+        LOGI("COMBAT_TERMINAL_DUPLICATE role=%d epoch=%u result=%d",
+            role, combat_current_epoch(), canonical_result);
+        return;
+    }
+    if (!combat_applying_terminal && active &&
         lan_combat_is_authoritative_terminal(canonical_result) &&
         !lan_combat_accept_local_terminal(role, canonical_result, loser_side)) {
         LOGI("COMBAT_TERMINAL_SUPPRESS role=%d epoch=%u result=%d nativeResult=%d loserPlayer=%d",
@@ -115,6 +123,7 @@ static void hooked_combat_round_finish(void *fight, void *winner, void *loser,
         *(int32_t *)((uint8_t *)fight + 0xD8u) = LAN_COMBAT_NONE;
         return;
     }
+#endif
     original_combat_round_finish(fight, winner, loser, result, method);
     if (lan_combat_is_authoritative_terminal(canonical_result)) {
         int32_t owner_role = combat_applying_terminal
@@ -266,6 +275,10 @@ static void combat_sync_step(void *fight) {
         combat_local[5] = terminal_result;
         if (terminal_result == LAN_COMBAT_ZERO_HEALTH &&
             atomic_load_explicit(&combat_terminal_loser_side, memory_order_acquire) == owned) {
+            // Native end-of-fight cleanup may restore Profile HP before the
+            // peer consumes this terminal snapshot. A latched KO must not
+            // advertise dead=1 with a healed/full-health fighter.
+            combat_local[2] = (int32_t)float_bits(0.0f);
             combat_local[4] = 1;
         }
     }

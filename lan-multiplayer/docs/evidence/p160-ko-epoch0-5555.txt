@@ -1,0 +1,5 @@
+﻿11-28 16:54:08.476 I/SF2LAN-NATIVE(20232): COMBAT_TERMINAL_APPLY role=1 epoch=0 owner=2 result=5 winnerPlayer=1 loserPlayer=2
+11-28 16:54:08.489 I/SF2LAN-NATIVE(20232): COMBAT_TERMINAL_COMMIT role=1 source=remote epoch=0 result=5 nativeResult=0 loserPlayer=2
+11-28 16:54:08.489 I/SF2LAN-NATIVE(20232): COMBAT_ACTOR event=finish-after role=1 player=1 fighter=0x7bd2db165a80 cached=0x7bd2db165a80 profile=0x7bd2dc321320 controller=0x7bd2db6211c0 action=0x7bd34074b300 hp=1 wins=1
+11-28 16:54:08.489 I/SF2LAN-NATIVE(20232): COMBAT_ACTOR event=finish-after role=1 player=2 fighter=0x7bd2dad94540 cached=0x7bd2dad94540 profile=0x7bd2dc321000 controller=0x7bd2db621000 action=0x7bd30f310900 hp=0 wins=0
+11-28 16:54:11.348 I/SF2LAN-NATIVE(20232): COMBAT_EPOCH_ADVANCE role=1 generation=1 from=0 to=1 stage=3->1

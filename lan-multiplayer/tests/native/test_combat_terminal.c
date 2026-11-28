@@ -3,6 +3,10 @@
 #include "../../lan_bridge/android/native/sf2_combat_terminal.h"
 
 int main(void) {
+    assert(lan_combat_terminal_duplicate(LAN_COMBAT_ZERO_HEALTH, 2, 2));
+    assert(lan_combat_terminal_duplicate(LAN_COMBAT_PVP_TIMEOUT, 2, 2));
+    assert(!lan_combat_terminal_duplicate(LAN_COMBAT_ZERO_HEALTH, 3, 2));
+    assert(!lan_combat_terminal_duplicate(LAN_COMBAT_NONE, 2, 2));
     assert(lan_combat_canonical_result(LAN_COMBAT_NONE, true) ==
         LAN_COMBAT_ZERO_HEALTH);
     assert(lan_combat_canonical_result(LAN_COMBAT_NONE, false) ==

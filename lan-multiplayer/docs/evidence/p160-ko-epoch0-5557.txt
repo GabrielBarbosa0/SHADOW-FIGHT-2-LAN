@@ -1,0 +1,5 @@
+﻿11-28 16:54:08.419 I/SF2LAN-NATIVE(11503): COMBAT_HP_WRITE role=2 player=2 tick=6159 before=0.0221010335 requested=-0.0100000016 after=0 forceMax=0 dead=0
+11-28 16:54:08.435 I/SF2LAN-NATIVE(11503): COMBAT_TERMINAL_COMMIT role=2 source=local epoch=0 result=5 nativeResult=0 loserPlayer=2
+11-28 16:54:08.435 I/SF2LAN-NATIVE(11503): COMBAT_ACTOR event=finish-after role=2 player=1 fighter=0x7af6c4839a80 cached=0x7af6c4839a80 profile=0x7af6c46b5000 controller=0x7af6d4812700 action=0x7af49b37c300 hp=1 wins=1
+11-28 16:54:08.435 I/SF2LAN-NATIVE(11503): COMBAT_ACTOR event=finish-after role=2 player=2 fighter=0x7af6c6f98540 cached=0x7af6c6f98540 profile=0x7af495a7d320 controller=0x7af6d4812540 action=0x7af4b0b8f900 hp=0 wins=0
+11-28 16:54:16.526 I/SF2LAN-NATIVE(11503): COMBAT_EPOCH_ADVANCE role=2 generation=1 from=0 to=1 stage=3->1

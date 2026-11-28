@@ -2716,6 +2716,12 @@ static void hooked_fight_scene_fixed_update(void *self, const void *method) {
     bool lan_active = fight != NULL && atomic_load_explicit(
         &lan_fight_active, memory_order_acquire);
     if (lan_active) {
+#ifdef SF2LAN_EXPERIMENT_HEALTH_AUTHORITY
+        // Terminal delivery must progress even while simulation pacing holds.
+        // Otherwise a peer waiting for the defeated owner's clock can never
+        // consume that owner's KO and release the hold.
+        combat_sync_step(fight);
+#endif
         if (should_hold_lan_fight()) return;
         if (!atomic_load_explicit(
             &fight_start_method_invoked, memory_order_acquire)) {
