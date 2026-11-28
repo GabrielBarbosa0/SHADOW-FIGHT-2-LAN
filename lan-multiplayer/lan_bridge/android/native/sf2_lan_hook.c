@@ -1969,6 +1969,7 @@ static int64_t now_ms(void) {
     return (int64_t)now.tv_sec * 1000 + now.tv_nsec / 1000000;
 }
 
+#include "sf2_round_pacing.h"
 static bool should_hold_lan_fight(void) {
     if (!atomic_load_explicit(&lan_fight_active, memory_order_acquire) ||
         !atomic_load_explicit(&session_ready, memory_order_acquire)) return false;
@@ -2014,7 +2015,11 @@ static bool should_hold_lan_fight(void) {
             &fight_state_bits[6], memory_order_relaxed));
         float remote_passed = bits_float(atomic_load_explicit(
             &remote_time_passed_bits, memory_order_relaxed));
-        if (local_passed > remote_passed + FRAME_PACING_MAX_LEAD) {
+        void *fight = (void *)atomic_load_explicit(&lan_active_fight, memory_order_acquire);
+        if (fight && lan_round_pacing_hold(
+            *(int32_t *)((uint8_t *)fight + 0x190u),
+            *(int32_t *)((uint8_t *)fight + 0xD8u),
+            local_passed, remote_passed, FRAME_PACING_MAX_LEAD)) {
             uint32_t holds = atomic_fetch_add_explicit(
                 &pacing_hold_count, 1, memory_order_relaxed) + 1;
             if (holds == 1 || holds % 120u == 0u) {
@@ -3220,6 +3225,10 @@ Java_com_sf2_lan_LanNativeBridge_nativeInstall(JNIEnv *env, jclass type) {
 #if defined(SF2LAN_TRACE_COMBAT) || defined(SF2LAN_EXPERIMENT_HEALTH_AUTHORITY)
         {0x3168B04u, hooked_profile_health_set,
             (void **)&original_profile_health_set},
+        {0x34EBBF4u, hooked_combat_stage_set,
+            (void **)&original_combat_stage_set},
+        {0x34EDC50u, hooked_combat_round_finish,
+            (void **)&original_combat_round_finish},
 #endif
         {RVA_FIGHT_INPUT_PRESS, hooked_fight_input_deactivate,
             (void **)&original_fight_input_deactivate},

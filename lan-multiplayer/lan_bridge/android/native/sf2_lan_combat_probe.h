@@ -15,6 +15,47 @@ static int64_t combat_received_at;
 static uint32_t combat_generation;
 static uint32_t combat_applied_sequence;
 static _Thread_local bool combat_applying_snapshot;
+static void (*original_combat_stage_set)(void *, int32_t, const void *);
+static void (*original_combat_round_finish)(void *, void *, void *, int32_t, const void *);
+
+// CPPLNBDPBGM.FIHEOBGELEE, 0x34EBBF4; +0x190 is DKBILAKHNJD,
+// not a round number: 1=start stance, 2=fight, 3=end stance.
+// Observe lifecycle before changing authority across rounds. In particular,
+// Profile+0x118 counts victories and cannot identify a drawn round.
+static void combat_trace_lifecycle(void *fight, const char *event, int requested) {
+    if (!fight || (uintptr_t)fight != atomic_load(&lan_active_fight)) return;
+    LOGI("COMBAT_LIFECYCLE event=%s role=%d tick=%u fight=%p stage=%d requested=%d result=%d generation=%u",
+        event, atomic_load(&lan_player_role), atomic_load(&fight_state_tick), fight,
+        *(int32_t *)((uint8_t *)fight + 0x190u), requested,
+        *(int32_t *)((uint8_t *)fight + 0xD8u), atomic_load(&lan_fight_generation));
+    for (int side = 0; side < 2; ++side) {
+        void *fighter = *(void **)((uint8_t *)fight + (side ? FIGHT_OPPONENT_OFFSET : FIGHT_PLAYER_OFFSET));
+        if (!fighter) continue;
+        void *profile = *(void **)((uint8_t *)fighter + FIGHTER_PROFILE_OFFSET);
+        void *controller = *(void **)((uint8_t *)fighter + 0x290u);
+        void *action = controller ? *(void **)((uint8_t *)controller + 0x158u) : NULL;
+        LOGI("COMBAT_ACTOR event=%s role=%d player=%d fighter=%p cached=%p profile=%p controller=%p action=%p hp=%.9g wins=%d",
+            event, atomic_load(&lan_player_role), side + 1, fighter,
+            (void *)atomic_load(side ? &lan_remote_fighter : &lan_local_fighter),
+            profile, controller, action, combat_health_get(fighter, NULL),
+            profile ? *(int32_t *)((uint8_t *)profile + 0x118u) : -1);
+    }
+}
+
+static void hooked_combat_stage_set(void *fight, int32_t stage, const void *method) {
+    combat_trace_lifecycle(fight, "stage-before", stage);
+    original_combat_stage_set(fight, stage, method);
+    combat_trace_lifecycle(fight, "stage-after", stage);
+}
+
+// CPPLNBDPBGM.JIPGBKGMLHJ, 0x34EDC50: increments winner+0x118,
+// updates flags and enters end stance. Do not replay it per HP packet.
+static void hooked_combat_round_finish(void *fight, void *winner, void *loser,
+    int32_t result, const void *method) {
+    combat_trace_lifecycle(fight, "finish-before", result);
+    original_combat_round_finish(fight, winner, loser, result, method);
+    combat_trace_lifecycle(fight, "finish-after", result);
+}
 
 static int combat_epoch(void *fight) {
     int epoch = 0;
@@ -162,7 +203,7 @@ Java_com_sf2_lan_LanNativeBridge_nativeReceiveCombat(JNIEnv *env, jclass type, j
     if (values[0] <= 0 || values[1] < 0 || values[1] > 10 ||
         role < 1 || role > 2 || values[3] != 3 - role ||
         !isfinite(hp) || hp < 0.0f || hp > 1.0f ||
-        values[4] < 0 || values[4] > 1) return;
+        values[4] < 0 || values[4] > 1 || values[5] < 0 || values[5] > 6) return;
     pthread_mutex_lock(&combat_mutex);
     if ((uint32_t)values[0] > (uint32_t)combat_remote[0]) {
         memcpy(combat_remote, values, sizeof(values));

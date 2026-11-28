@@ -1,0 +1,482 @@
+﻿11-28 15:11:05.152  6520  6557 I SF2LAN-NATIVE: Perfis da luta LAN: controle de IA desativado nos dois lados; entrada humana nativa habilitada.
+11-28 15:11:09.152  6520  6557 I SF2LAN-NATIVE: COMBAT_LIFECYCLE event=stage-before role=2 tick=100 fight=0x7af45d9c4900 stage=0 requested=1 result=0 generation=1
+11-28 15:11:09.152  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=stage-before role=2 player=1 fighter=0x7af45d6ac000 cached=0x7af45d6ac000 profile=0x7af45d6f9960 controller=0x7af45d6d0380 action=0x0 hp=1 wins=0
+11-28 15:11:09.152  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=stage-before role=2 player=2 fighter=0x7af4812caa80 cached=0x7af4812caa80 profile=0x7af45d6f9640 controller=0x7af45d6d01c0 action=0x0 hp=1 wins=0
+11-28 15:11:09.152  6520  6557 I SF2LAN-NATIVE: COMBAT_LIFECYCLE event=stage-after role=2 tick=100 fight=0x7af45d9c4900 stage=1 requested=1 result=0 generation=1
+11-28 15:11:09.152  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=stage-after role=2 player=1 fighter=0x7af45d6ac000 cached=0x7af45d6ac000 profile=0x7af45d6f9960 controller=0x7af45d6d0380 action=0x0 hp=1 wins=0
+11-28 15:11:09.152  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=stage-after role=2 player=2 fighter=0x7af4812caa80 cached=0x7af4812caa80 profile=0x7af45d6f9640 controller=0x7af45d6d01c0 action=0x0 hp=1 wins=0
+11-28 15:11:09.184  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=1 tick=102 name=KatanaStartStance-Right args=-1/0/0/-1.
+11-28 15:11:09.201  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=1 sourceTick=102 localTick=103 name=KatanaStartStance-Left.
+11-28 15:11:10.599  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=2 tick=187 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:11:10.732  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=2 sourceTick=193 localTick=195 name=KatanaStartStanceIdle.
+11-28 15:11:11.849  6520  6557 I SF2LAN-NATIVE: COMBAT_LIFECYCLE event=stage-before role=2 tick=262 fight=0x7af45d9c4900 stage=1 requested=2 result=0 generation=1
+11-28 15:11:11.849  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=stage-before role=2 player=1 fighter=0x7af45d6ac000 cached=0x7af45d6ac000 profile=0x7af45d6f9960 controller=0x7af45d6d0380 action=0x7af48f103180 hp=1 wins=0
+11-28 15:11:11.849  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=stage-before role=2 player=2 fighter=0x7af4812caa80 cached=0x7af4812caa80 profile=0x7af45d6f9640 controller=0x7af45d6d01c0 action=0x7af48f103180 hp=1 wins=0
+11-28 15:11:11.856  6520  6557 I SF2LAN-NATIVE: COMBAT_LIFECYCLE event=stage-after role=2 tick=262 fight=0x7af45d9c4900 stage=2 requested=2 result=0 generation=1
+11-28 15:11:11.856  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=stage-after role=2 player=1 fighter=0x7af45d6ac000 cached=0x7af45d6ac000 profile=0x7af45d6f9960 controller=0x7af45d6d0380 action=0x7af48f103180 hp=1 wins=0
+11-28 15:11:11.856  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=stage-after role=2 player=2 fighter=0x7af4812caa80 cached=0x7af4812caa80 profile=0x7af45d6f9640 controller=0x7af45d6d01c0 action=0x7af48f103180 hp=1 wins=0
+11-28 15:11:12.515  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=3 tick=302 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:11:12.681  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=3 sourceTick=308 localTick=312 name=KatanaStartStanceIdle.
+11-28 15:11:14.433  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=4 tick=417 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:11:14.565  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=4 sourceTick=423 localTick=425 name=KatanaStartStanceIdle.
+11-28 15:11:16.351  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=5 tick=532 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:11:16.483  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=5 sourceTick=538 localTick=540 name=KatanaStartStanceIdle.
+11-28 15:11:18.268  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=6 tick=647 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:11:18.369  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=6 sourceTick=653 localTick=653 name=KatanaStartStanceIdle.
+11-28 15:11:20.184  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=7 tick=762 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:11:20.333  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=7 sourceTick=768 localTick=771 name=KatanaStartStanceIdle.
+11-28 15:11:22.103  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=8 tick=877 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:11:22.217  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=8 sourceTick=883 localTick=884 name=KatanaStartStanceIdle.
+11-28 15:11:24.017  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=9 tick=992 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:11:24.150  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=9 sourceTick=998 localTick=1000 name=KatanaStartStanceIdle.
+11-28 15:11:25.936  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=10 tick=1107 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:11:26.083  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=10 sourceTick=1113 localTick=1116 name=KatanaStartStanceIdle.
+11-28 15:11:27.854  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=11 tick=1222 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:11:27.952  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=11 sourceTick=1228 localTick=1228 name=KatanaStartStanceIdle.
+11-28 15:11:29.767  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=12 tick=1337 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:11:29.900  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=12 sourceTick=1343 localTick=1345 name=KatanaStartStanceIdle.
+11-28 15:11:31.534  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=13 sourceTick=1441 localTick=1443 name=KatanaStepForward.
+11-28 15:11:31.684  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=13 tick=1452 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:11:32.183  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=14 sourceTick=1481 localTick=1482 name=KatanaIdle.
+11-28 15:11:32.534  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=15 sourceTick=1501 localTick=1503 name=KatanaStepForward.
+11-28 15:11:33.217  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=16 sourceTick=1541 localTick=1544 name=KatanaIdle.
+11-28 15:11:33.518  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=17 sourceTick=1562 localTick=1562 name=KatanaStepForward.
+11-28 15:11:33.600  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=14 tick=1567 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:11:34.217  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=18 sourceTick=1602 localTick=1604 name=KatanaIdle.
+11-28 15:11:34.534  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=19 sourceTick=1621 localTick=1623 name=KatanaStepForward.
+11-28 15:11:34.802  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=20 sourceTick=1637 localTick=1639 name=KatanaSlash.
+11-28 15:11:35.255  6520  6557 I SF2LAN-NATIVE: COMBAT_HP_WRITE role=2 player=2 tick=1666 before=1 requested=0.98399967 after=0.98399967 forceMax=0 dead=0
+11-28 15:11:35.270  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=15 tick=1667 name=HighBlockHeavy args=-1/1/0/-1.
+11-28 15:11:36.001  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=21 sourceTick=1710 localTick=1711 name=KatanaIdle.
+11-28 15:11:36.634  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=16 tick=1749 name=KatanaTransition args=-1/1/0/-1.
+11-28 15:11:36.901  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=17 tick=1765 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:11:36.933  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=18 tick=1767 name=KatanaSlash args=-1/1/0/-1.
+11-28 15:11:37.986  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=22 sourceTick=1828 localTick=1830 name=KatanaIdle.
+11-28 15:11:38.151  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=19 tick=1840 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:11:39.967  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=23 sourceTick=1946 localTick=1949 name=KatanaIdle.
+11-28 15:11:40.117  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=20 tick=1958 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:11:41.935  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=24 sourceTick=2064 localTick=2067 name=KatanaIdle.
+11-28 15:11:42.083  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=21 tick=2076 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:11:43.871  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=25 sourceTick=2182 localTick=2183 name=KatanaIdle.
+11-28 15:11:44.050  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=22 tick=2194 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:11:45.865  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=26 sourceTick=2300 localTick=2303 name=KatanaIdle.
+11-28 15:11:46.014  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=23 tick=2312 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:11:47.814  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=27 sourceTick=2418 localTick=2420 name=KatanaIdle.
+11-28 15:11:47.981  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=24 tick=2430 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:11:48.931  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=25 tick=2487 name=KatanaStepForward args=-1/1/0/-1.
+11-28 15:11:49.597  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=26 tick=2527 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:11:49.764  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=28 sourceTick=2536 localTick=2537 name=KatanaIdle.
+11-28 15:11:50.331  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=27 tick=2571 name=KatanaSlash args=-1/1/0/-1.
+11-28 15:11:50.802  6520  6557 I SF2LAN-NATIVE: COMBAT_HP_SUPPRESS role=2 player=1 before=1 requested=0.98399967
+11-28 15:11:50.849  6520  6557 I SF2LAN-NATIVE: COMBAT_HP_APPLY role=2 player=1 seq=2601 hp=0.98399967 readback=0.98399967
+11-28 15:11:50.898  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=29 sourceTick=2602 localTick=2605 name=HighBlockHeavy.
+11-28 15:11:51.548  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=28 tick=2644 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:11:52.264  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=30 sourceTick=2684 localTick=2687 name=KatanaTransition.
+11-28 15:11:52.415  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=29 tick=2696 name=KatanaSlash args=-1/1/0/-1.
+11-28 15:11:52.514  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=31 sourceTick=2700 localTick=2702 name=KatanaIdle.
+11-28 15:11:53.632  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=30 tick=2769 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:11:54.464  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=32 sourceTick=2818 localTick=2819 name=KatanaIdle.
+11-28 15:11:55.598  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=31 tick=2887 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:11:56.432  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=33 sourceTick=2936 localTick=2937 name=KatanaIdle.
+11-28 15:11:57.566  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=32 tick=3005 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:11:58.398  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=34 sourceTick=3054 localTick=3055 name=KatanaIdle.
+11-28 15:11:59.531  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=33 tick=3123 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:12:00.397  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=35 sourceTick=3172 localTick=3175 name=KatanaIdle.
+11-28 15:12:01.498  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=34 tick=3241 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:12:02.347  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=36 sourceTick=3290 localTick=3292 name=KatanaIdle.
+11-28 15:12:03.464  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=35 tick=3359 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:12:04.330  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=37 sourceTick=3408 localTick=3411 name=KatanaIdle.
+11-28 15:12:05.431  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=36 tick=3477 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:12:06.298  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=38 sourceTick=3526 localTick=3529 name=KatanaIdle.
+11-28 15:12:07.399  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=37 tick=3595 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:12:08.265  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=39 sourceTick=3644 localTick=3647 name=KatanaIdle.
+11-28 15:12:09.364  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=38 tick=3713 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:12:10.231  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=40 sourceTick=3762 localTick=3765 name=KatanaIdle.
+11-28 15:12:11.331  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=39 tick=3831 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:12:12.181  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=41 sourceTick=3880 localTick=3882 name=KatanaIdle.
+11-28 15:12:13.298  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=40 tick=3949 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:12:14.147  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=42 sourceTick=3998 localTick=4000 name=KatanaIdle.
+11-28 15:12:15.264  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=41 tick=4067 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:12:16.131  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=43 sourceTick=4116 localTick=4119 name=KatanaIdle.
+11-28 15:12:17.231  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=42 tick=4185 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:12:18.097  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=44 sourceTick=4234 localTick=4237 name=KatanaIdle.
+11-28 15:12:19.198  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=43 tick=4303 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:12:20.064  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=45 sourceTick=4352 localTick=4355 name=KatanaIdle.
+11-28 15:12:21.164  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=44 tick=4421 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:12:21.997  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=46 sourceTick=4470 localTick=4471 name=KatanaIdle.
+11-28 15:12:23.131  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=45 tick=4539 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:12:23.980  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=47 sourceTick=4588 localTick=4590 name=KatanaIdle.
+11-28 15:12:25.098  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=46 tick=4657 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:12:25.964  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=48 sourceTick=4706 localTick=4709 name=KatanaIdle.
+11-28 15:12:27.064  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=47 tick=4775 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:12:27.930  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=49 sourceTick=4824 localTick=4827 name=KatanaIdle.
+11-28 15:12:29.031  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=48 tick=4893 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:12:29.897  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=50 sourceTick=4942 localTick=4945 name=KatanaIdle.
+11-28 15:12:30.997  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=49 tick=5011 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:12:31.848  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=51 sourceTick=5060 localTick=5062 name=KatanaIdle.
+11-28 15:12:32.965  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=50 tick=5129 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:12:33.847  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=52 sourceTick=5178 localTick=5182 name=KatanaIdle.
+11-28 15:12:34.931  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=51 tick=5247 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:12:35.763  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=53 sourceTick=5296 localTick=5297 name=KatanaIdle.
+11-28 15:12:36.897  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=52 tick=5365 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:12:37.764  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=54 sourceTick=5414 localTick=5417 name=KatanaIdle.
+11-28 15:12:38.865  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=53 tick=5483 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:12:39.698  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=55 sourceTick=5532 localTick=5533 name=KatanaIdle.
+11-28 15:12:40.833  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=54 tick=5601 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:12:41.664  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=56 sourceTick=5650 localTick=5651 name=KatanaIdle.
+11-28 15:12:42.281  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=55 tick=5688 name=KatanaStepBack args=-1/1/0/-1.
+11-28 15:12:43.048  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=56 tick=5734 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:12:43.297  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=57 tick=5749 name=KatanaStepBack args=-1/1/0/-1.
+11-28 15:12:43.630  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=57 sourceTick=5768 localTick=5769 name=KatanaIdle.
+11-28 15:12:44.064  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=58 tick=5795 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:12:44.281  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=59 tick=5808 name=KatanaStepBack args=-1/1/0/-1.
+11-28 15:12:45.048  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=60 tick=5854 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:12:45.247  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=61 tick=5866 name=KatanaStepBack args=-1/1/0/-1.
+11-28 15:12:45.614  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=58 sourceTick=5886 localTick=5888 name=KatanaIdle.
+11-28 15:12:45.680  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=62 tick=5892 name=KatanaSlash args=-1/1/0/-1.
+11-28 15:12:46.897  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=63 tick=5965 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:12:47.563  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=59 sourceTick=6004 localTick=6005 name=KatanaIdle.
+11-28 15:12:47.831  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=64 tick=6021 name=KatanaSlash args=-1/1/0/-1.
+11-28 15:12:49.047  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=65 tick=6094 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:12:49.547  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=60 sourceTick=6122 localTick=6124 name=KatanaIdle.
+11-28 15:12:51.014  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=66 tick=6212 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:12:51.530  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=61 sourceTick=6240 localTick=6243 name=KatanaIdle.
+11-28 15:12:52.981  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=67 tick=6330 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:12:53.497  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=62 sourceTick=6358 localTick=6361 name=KatanaIdle.
+11-28 15:12:54.948  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=68 tick=6448 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:12:55.464  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=63 sourceTick=6476 localTick=6479 name=KatanaIdle.
+11-28 15:12:56.915  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=69 tick=6566 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:12:57.414  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=64 sourceTick=6594 localTick=6596 name=KatanaIdle.
+11-28 15:12:58.881  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=70 tick=6684 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:12:59.413  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=65 sourceTick=6712 localTick=6716 name=KatanaIdle.
+11-28 15:13:00.847  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=71 tick=6802 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:13:01.364  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=66 sourceTick=6830 localTick=6833 name=KatanaIdle.
+11-28 15:13:02.814  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=72 tick=6920 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:13:03.314  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=67 sourceTick=6948 localTick=6950 name=KatanaIdle.
+11-28 15:13:04.780  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=73 tick=7038 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:13:05.263  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=68 sourceTick=7066 localTick=7067 name=KatanaIdle.
+11-28 15:13:06.747  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=74 tick=7156 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:13:07.263  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=69 sourceTick=7184 localTick=7187 name=KatanaIdle.
+11-28 15:13:08.714  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=75 tick=7274 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:13:09.197  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=70 sourceTick=7302 localTick=7303 name=KatanaIdle.
+11-28 15:13:10.681  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=76 tick=7392 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:13:11.163  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=71 sourceTick=7420 localTick=7421 name=KatanaIdle.
+11-28 15:13:12.647  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=77 tick=7510 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:13:13.147  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=72 sourceTick=7538 localTick=7540 name=KatanaIdle.
+11-28 15:13:14.614  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=78 tick=7628 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:13:15.097  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=73 sourceTick=7656 localTick=7657 name=KatanaIdle.
+11-28 15:13:16.581  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=79 tick=7746 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:13:17.064  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=74 sourceTick=7774 localTick=7775 name=KatanaIdle.
+11-28 15:13:18.547  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=80 tick=7864 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:13:19.064  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=75 sourceTick=7892 localTick=7895 name=KatanaIdle.
+11-28 15:13:20.514  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=81 tick=7982 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:13:21.014  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=76 sourceTick=8010 localTick=8012 name=KatanaIdle.
+11-28 15:13:22.480  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=82 tick=8100 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:13:22.964  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=77 sourceTick=8128 localTick=8129 name=KatanaIdle.
+11-28 15:13:24.447  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=83 tick=8218 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:13:24.930  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=78 sourceTick=8246 localTick=8247 name=KatanaIdle.
+11-28 15:13:26.414  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=84 tick=8336 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:13:26.930  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=79 sourceTick=8364 localTick=8367 name=KatanaIdle.
+11-28 15:13:28.381  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=85 tick=8454 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:13:28.880  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=80 sourceTick=8482 localTick=8484 name=KatanaIdle.
+11-28 15:13:30.347  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=86 tick=8572 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:13:30.847  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=81 sourceTick=8600 localTick=8602 name=KatanaIdle.
+11-28 15:13:32.314  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=87 tick=8690 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:13:32.830  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=82 sourceTick=8718 localTick=8721 name=KatanaIdle.
+11-28 15:13:34.281  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=88 tick=8808 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:13:34.764  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=83 sourceTick=8836 localTick=8837 name=KatanaIdle.
+11-28 15:13:36.247  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=89 tick=8926 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:13:36.747  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=84 sourceTick=8954 localTick=8956 name=KatanaIdle.
+11-28 15:13:38.214  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=90 tick=9044 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:13:38.714  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=85 sourceTick=9072 localTick=9074 name=KatanaIdle.
+11-28 15:13:40.181  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=91 tick=9162 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:13:40.663  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=86 sourceTick=9190 localTick=9191 name=KatanaIdle.
+11-28 15:13:40.881  6520  6557 I SF2LAN-NATIVE: COMBAT_LIFECYCLE event=finish-before role=2 tick=9204 fight=0x7af45d9c4900 stage=2 requested=6 result=6 generation=1
+11-28 15:13:40.882  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=finish-before role=2 player=1 fighter=0x7af45d6ac000 cached=0x7af45d6ac000 profile=0x7af45d6f9960 controller=0x7af45d6d0380 action=0x7af4a14bac00 hp=0.98399967 wins=0
+11-28 15:13:40.882  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=finish-before role=2 player=2 fighter=0x7af4812caa80 cached=0x7af4812caa80 profile=0x7af45d6f9640 controller=0x7af45d6d01c0 action=0x7af4a14bac00 hp=0.98399967 wins=0
+11-28 15:13:40.882  6520  6557 I SF2LAN-NATIVE: COMBAT_LIFECYCLE event=stage-before role=2 tick=9204 fight=0x7af45d9c4900 stage=2 requested=3 result=6 generation=1
+11-28 15:13:40.882  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=stage-before role=2 player=1 fighter=0x7af45d6ac000 cached=0x7af45d6ac000 profile=0x7af45d6f9960 controller=0x7af45d6d0380 action=0x7af4a14bac00 hp=0.98399967 wins=0
+11-28 15:13:40.882  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=stage-before role=2 player=2 fighter=0x7af4812caa80 cached=0x7af4812caa80 profile=0x7af45d6f9640 controller=0x7af45d6d01c0 action=0x7af4a14bac00 hp=0.98399967 wins=0
+11-28 15:13:40.895  6520  6557 I SF2LAN-NATIVE: COMBAT_LIFECYCLE event=stage-after role=2 tick=9204 fight=0x7af45d9c4900 stage=3 requested=3 result=6 generation=1
+11-28 15:13:40.895  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=stage-after role=2 player=1 fighter=0x7af45d6ac000 cached=0x7af45d6ac000 profile=0x7af45d6f9960 controller=0x7af45d6d0380 action=0x7af4a14bac00 hp=0.98399967 wins=0
+11-28 15:13:40.895  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=stage-after role=2 player=2 fighter=0x7af4812caa80 cached=0x7af4812caa80 profile=0x7af45d6f9640 controller=0x7af45d6d01c0 action=0x7af4a14bac00 hp=0.98399967 wins=0
+11-28 15:13:40.895  6520  6557 I SF2LAN-NATIVE: COMBAT_LIFECYCLE event=finish-after role=2 tick=9204 fight=0x7af45d9c4900 stage=3 requested=6 result=6 generation=1
+11-28 15:13:40.895  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=finish-after role=2 player=1 fighter=0x7af45d6ac000 cached=0x7af45d6ac000 profile=0x7af45d6f9960 controller=0x7af45d6d0380 action=0x7af4a14bac00 hp=0.98399967 wins=0
+11-28 15:13:40.895  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=finish-after role=2 player=2 fighter=0x7af4812caa80 cached=0x7af4812caa80 profile=0x7af45d6f9640 controller=0x7af45d6d01c0 action=0x7af4a14bac00 hp=0.98399967 wins=0
+11-28 15:13:40.913  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=87 sourceTick=9205 localTick=9206 name=Win_Katana.
+11-28 15:13:40.914  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=92 tick=9206 name=Win_Katana args=-1/1/0/-1.
+11-28 15:13:41.531  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=93 tick=9243 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:13:41.534  6520  6557 I SF2LAN-NATIVE: COMBAT_HP_WRITE role=2 player=1 tick=9243 before=0.98399967 requested=1 after=1 forceMax=0 dead=0
+11-28 15:13:41.534  6520  6557 I SF2LAN-NATIVE: COMBAT_HP_WRITE role=2 player=2 tick=9243 before=0.98399967 requested=1 after=1 forceMax=0 dead=0
+11-28 15:13:41.941  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=88 sourceTick=9242 localTick=9244 name=KatanaStartStanceIdle.
+11-28 15:13:43.252  6520  6557 I SF2LAN-NATIVE: COMBAT_LIFECYCLE event=stage-before role=2 tick=9342 fight=0x7af45d9c4900 stage=3 requested=1 result=0 generation=1
+11-28 15:13:43.252  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=stage-before role=2 player=1 fighter=0x7af45d6ac000 cached=0x7af45d6ac000 profile=0x7af45d6f9960 controller=0x7af45d6d0380 action=0x7af48f103180 hp=1 wins=0
+11-28 15:13:43.252  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=stage-before role=2 player=2 fighter=0x7af4812caa80 cached=0x7af4812caa80 profile=0x7af45d6f9640 controller=0x7af45d6d01c0 action=0x0 hp=1 wins=0
+11-28 15:13:43.252  6520  6557 I SF2LAN-NATIVE: COMBAT_LIFECYCLE event=stage-after role=2 tick=9342 fight=0x7af45d9c4900 stage=1 requested=1 result=0 generation=1
+11-28 15:13:43.252  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=stage-after role=2 player=1 fighter=0x7af45d6ac000 cached=0x7af45d6ac000 profile=0x7af45d6f9960 controller=0x7af45d6d0380 action=0x7af48f103180 hp=1 wins=0
+11-28 15:13:43.252  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=stage-after role=2 player=2 fighter=0x7af4812caa80 cached=0x7af4812caa80 profile=0x7af45d6f9640 controller=0x7af45d6d01c0 action=0x0 hp=1 wins=0
+11-28 15:13:43.281  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=94 tick=9344 name=KatanaStartStance-Right args=-1/0/0/-1.
+11-28 15:13:43.297  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=89 sourceTick=9343 localTick=9345 name=KatanaStartStance-Left.
+11-28 15:13:44.698  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=95 tick=9429 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:13:44.831  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=90 sourceTick=9434 localTick=9437 name=KatanaStartStanceIdle.
+11-28 15:13:45.950  6520  6557 I SF2LAN-NATIVE: COMBAT_LIFECYCLE event=stage-before role=2 tick=9504 fight=0x7af45d9c4900 stage=1 requested=2 result=0 generation=1
+11-28 15:13:45.950  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=stage-before role=2 player=1 fighter=0x7af45d6ac000 cached=0x7af45d6ac000 profile=0x7af45d6f9960 controller=0x7af45d6d0380 action=0x7af48f103180 hp=1 wins=0
+11-28 15:13:45.950  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=stage-before role=2 player=2 fighter=0x7af4812caa80 cached=0x7af4812caa80 profile=0x7af45d6f9640 controller=0x7af45d6d01c0 action=0x7af48f103180 hp=1 wins=0
+11-28 15:13:45.958  6520  6557 I SF2LAN-NATIVE: COMBAT_LIFECYCLE event=stage-after role=2 tick=9504 fight=0x7af45d9c4900 stage=2 requested=2 result=0 generation=1
+11-28 15:13:45.958  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=stage-after role=2 player=1 fighter=0x7af45d6ac000 cached=0x7af45d6ac000 profile=0x7af45d6f9960 controller=0x7af45d6d0380 action=0x7af48f103180 hp=1 wins=0
+11-28 15:13:45.958  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=stage-after role=2 player=2 fighter=0x7af4812caa80 cached=0x7af4812caa80 profile=0x7af45d6f9640 controller=0x7af45d6d01c0 action=0x7af48f103180 hp=1 wins=0
+11-28 15:13:46.614  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=96 tick=9544 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:13:46.780  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=91 sourceTick=9549 localTick=9554 name=KatanaStartStanceIdle.
+11-28 15:13:48.531  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=97 tick=9659 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:13:48.681  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=92 sourceTick=9664 localTick=9668 name=KatanaStartStanceIdle.
+11-28 15:13:50.447  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=98 tick=9774 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:13:50.563  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=93 sourceTick=9779 localTick=9781 name=KatanaStartStanceIdle.
+11-28 15:13:52.364  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=99 tick=9889 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:13:52.497  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=94 sourceTick=9894 localTick=9897 name=KatanaStartStanceIdle.
+11-28 15:13:54.281  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=100 tick=10004 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:13:54.414  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=95 sourceTick=10009 localTick=10012 name=KatanaStartStanceIdle.
+11-28 15:13:56.197  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=101 tick=10119 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:13:56.314  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=96 sourceTick=10124 localTick=10126 name=KatanaStartStanceIdle.
+11-28 15:13:58.114  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=102 tick=10234 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:13:58.247  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=97 sourceTick=10239 localTick=10242 name=KatanaStartStanceIdle.
+11-28 15:14:00.031  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=103 tick=10349 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:14:00.181  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=98 sourceTick=10354 localTick=10358 name=KatanaStartStanceIdle.
+11-28 15:14:01.948  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=104 tick=10464 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:14:02.097  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=99 sourceTick=10469 localTick=10473 name=KatanaStartStanceIdle.
+11-28 15:14:03.864  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=105 tick=10579 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:14:03.981  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=100 sourceTick=10584 localTick=10586 name=KatanaStartStanceIdle.
+11-28 15:14:05.780  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=106 tick=10694 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:14:05.914  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=101 sourceTick=10699 localTick=10702 name=KatanaStartStanceIdle.
+11-28 15:14:07.697  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=107 tick=10809 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:14:07.830  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=102 sourceTick=10814 localTick=10817 name=KatanaStartStanceIdle.
+11-28 15:14:09.614  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=108 tick=10924 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:14:09.731  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=103 sourceTick=10929 localTick=10931 name=KatanaStartStanceIdle.
+11-28 15:14:11.530  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=109 tick=11039 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:14:11.663  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=104 sourceTick=11044 localTick=11047 name=KatanaStartStanceIdle.
+11-28 15:14:13.447  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=110 tick=11154 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:14:13.614  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=105 sourceTick=11159 localTick=11164 name=KatanaStartStanceIdle.
+11-28 15:14:15.364  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=111 tick=11269 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:14:15.513  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=106 sourceTick=11274 localTick=11278 name=KatanaStartStanceIdle.
+11-28 15:14:17.280  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=112 tick=11384 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:14:17.397  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=107 sourceTick=11389 localTick=11391 name=KatanaStartStanceIdle.
+11-28 15:14:19.197  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=113 tick=11499 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:14:19.347  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=108 sourceTick=11504 localTick=11508 name=KatanaStartStanceIdle.
+11-28 15:14:21.114  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=114 tick=11614 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:14:21.230  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=109 sourceTick=11619 localTick=11621 name=KatanaStartStanceIdle.
+11-28 15:14:23.031  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=115 tick=11729 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:14:23.180  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=110 sourceTick=11734 localTick=11738 name=KatanaStartStanceIdle.
+11-28 15:14:24.948  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=116 tick=11844 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:14:25.064  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=111 sourceTick=11849 localTick=11851 name=KatanaStartStanceIdle.
+11-28 15:14:26.864  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=117 tick=11959 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:14:26.997  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=112 sourceTick=11964 localTick=11967 name=KatanaStartStanceIdle.
+11-28 15:14:28.781  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=118 tick=12074 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:14:28.898  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=113 sourceTick=12079 localTick=12081 name=KatanaStartStanceIdle.
+11-28 15:14:30.697  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=119 tick=12189 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:14:30.847  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=114 sourceTick=12194 localTick=12198 name=KatanaStartStanceIdle.
+11-28 15:14:32.614  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=120 tick=12304 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:14:32.747  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=115 sourceTick=12309 localTick=12312 name=KatanaStartStanceIdle.
+11-28 15:14:34.530  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=121 tick=12419 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:14:34.680  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=116 sourceTick=12424 localTick=12428 name=KatanaStartStanceIdle.
+11-28 15:14:36.447  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=122 tick=12534 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:14:36.565  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=117 sourceTick=12539 localTick=12541 name=KatanaStartStanceIdle.
+11-28 15:14:38.364  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=123 tick=12649 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:14:38.514  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=118 sourceTick=12654 localTick=12658 name=KatanaStartStanceIdle.
+11-28 15:14:40.280  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=124 tick=12764 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:14:40.414  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=119 sourceTick=12769 localTick=12772 name=KatanaStartStanceIdle.
+11-28 15:14:42.197  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=125 tick=12879 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:14:42.297  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=120 sourceTick=12882 localTick=12885 name=KatanaStepForward.
+11-28 15:14:42.980  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=121 sourceTick=12922 localTick=12926 name=KatanaIdle.
+11-28 15:14:43.297  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=122 sourceTick=12941 localTick=12945 name=KatanaStepForward.
+11-28 15:14:43.930  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=123 sourceTick=12981 localTick=12983 name=KatanaIdle.
+11-28 15:14:44.114  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=126 tick=12994 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:14:44.247  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=124 sourceTick=13000 localTick=13002 name=KatanaStepForward.
+11-28 15:14:44.930  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=125 sourceTick=13040 localTick=13043 name=KatanaIdle.
+11-28 15:14:45.247  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=126 sourceTick=13059 localTick=13062 name=KatanaStepForward.
+11-28 15:14:45.497  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=127 sourceTick=13075 localTick=13077 name=KatanaSlash.
+11-28 15:14:45.951  6520  6557 I SF2LAN-NATIVE: COMBAT_HP_WRITE role=2 player=2 tick=13104 before=1 requested=0.98399967 after=0.98399967 forceMax=0 dead=0
+11-28 15:14:45.964  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=127 tick=13105 name=HighBlockHeavy args=-1/1/0/-1.
+11-28 15:14:46.714  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=128 sourceTick=13148 localTick=13150 name=KatanaIdle.
+11-28 15:14:47.331  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=128 tick=13187 name=KatanaTransition args=-1/1/0/-1.
+11-28 15:14:47.597  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=129 tick=13203 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:14:48.697  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=129 sourceTick=13266 localTick=13269 name=KatanaIdle.
+11-28 15:14:49.564  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=130 tick=13321 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:14:50.647  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=130 sourceTick=13384 localTick=13386 name=KatanaIdle.
+11-28 15:14:51.531  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=131 tick=13439 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:14:52.630  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=131 sourceTick=13502 localTick=13505 name=KatanaIdle.
+11-28 15:14:53.497  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=132 tick=13557 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:14:54.630  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=132 sourceTick=13620 localTick=13625 name=KatanaIdle.
+11-28 15:14:55.464  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=133 tick=13675 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:14:56.563  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=133 sourceTick=13738 localTick=13741 name=KatanaIdle.
+11-28 15:14:57.431  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=134 tick=13793 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:14:58.518  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=134 sourceTick=13856 localTick=13858 name=KatanaIdle.
+11-28 15:14:59.404  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=135 tick=13911 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:15:00.470  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=135 sourceTick=13974 localTick=13975 name=KatanaIdle.
+11-28 15:15:01.367  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=136 tick=14029 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:15:02.452  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=136 sourceTick=14092 localTick=14094 name=KatanaIdle.
+11-28 15:15:03.335  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=137 tick=14147 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:15:04.451  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=137 sourceTick=14210 localTick=14214 name=KatanaIdle.
+11-28 15:15:05.301  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=138 tick=14265 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:15:06.433  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=138 sourceTick=14328 localTick=14333 name=KatanaIdle.
+11-28 15:15:07.267  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=139 tick=14383 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:15:08.350  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=139 sourceTick=14446 localTick=14448 name=KatanaIdle.
+11-28 15:15:09.233  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=140 tick=14501 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:15:10.350  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=140 sourceTick=14564 localTick=14568 name=KatanaIdle.
+11-28 15:15:11.199  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=141 tick=14619 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:15:12.299  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=141 sourceTick=14682 localTick=14685 name=KatanaIdle.
+11-28 15:15:13.167  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=142 tick=14737 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:15:14.266  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=142 sourceTick=14800 localTick=14803 name=KatanaIdle.
+11-28 15:15:15.133  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=143 tick=14855 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:15:16.217  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=143 sourceTick=14918 localTick=14920 name=KatanaIdle.
+11-28 15:15:17.100  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=144 tick=14973 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:15:18.216  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=144 sourceTick=15036 localTick=15040 name=KatanaIdle.
+11-28 15:15:19.067  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=145 tick=15091 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:15:20.167  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=145 sourceTick=15154 localTick=15157 name=KatanaIdle.
+11-28 15:15:21.034  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=146 tick=15209 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:15:22.133  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=146 sourceTick=15272 localTick=15275 name=KatanaIdle.
+11-28 15:15:22.998  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=147 tick=15327 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:15:24.114  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=147 sourceTick=15390 localTick=15394 name=KatanaIdle.
+11-28 15:15:24.964  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=148 tick=15445 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:15:26.064  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=148 sourceTick=15508 localTick=15511 name=KatanaIdle.
+11-28 15:15:26.931  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=149 tick=15563 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:15:28.064  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=149 sourceTick=15626 localTick=15631 name=KatanaIdle.
+11-28 15:15:28.897  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=150 tick=15681 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:15:30.013  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=150 sourceTick=15744 localTick=15748 name=KatanaIdle.
+11-28 15:15:30.864  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=151 tick=15799 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:15:31.997  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=151 sourceTick=15862 localTick=15867 name=KatanaIdle.
+11-28 15:15:32.831  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=152 tick=15917 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:15:33.914  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=152 sourceTick=15980 localTick=15982 name=KatanaIdle.
+11-28 15:15:34.797  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=153 tick=16035 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:15:35.897  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=153 sourceTick=16098 localTick=16101 name=KatanaIdle.
+11-28 15:15:36.764  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=154 tick=16153 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:15:37.864  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=154 sourceTick=16216 localTick=16219 name=KatanaIdle.
+11-28 15:15:38.730  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=155 tick=16271 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:15:39.831  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=155 sourceTick=16334 localTick=16337 name=KatanaIdle.
+11-28 15:15:40.697  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=156 tick=16389 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:15:41.798  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=156 sourceTick=16452 localTick=16455 name=KatanaIdle.
+11-28 15:15:42.664  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=157 tick=16507 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:15:43.747  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=157 sourceTick=16570 localTick=16572 name=KatanaIdle.
+11-28 15:15:44.631  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=158 tick=16625 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:15:45.730  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=158 sourceTick=16688 localTick=16691 name=KatanaIdle.
+11-28 15:15:46.597  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=159 tick=16743 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:15:47.669  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=159 sourceTick=16806 localTick=16807 name=KatanaIdle.
+11-28 15:15:48.566  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=160 tick=16861 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:15:49.666  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=160 sourceTick=16924 localTick=16927 name=KatanaIdle.
+11-28 15:15:50.534  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=161 tick=16979 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:15:51.616  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=161 sourceTick=17042 localTick=17044 name=KatanaIdle.
+11-28 15:15:52.500  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=162 tick=17097 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:15:53.619  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=162 sourceTick=17160 localTick=17164 name=KatanaIdle.
+11-28 15:15:54.468  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=163 tick=17215 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:15:55.566  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=163 sourceTick=17278 localTick=17281 name=KatanaIdle.
+11-28 15:15:56.433  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=164 tick=17333 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:15:57.502  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=164 sourceTick=17396 localTick=17397 name=KatanaIdle.
+11-28 15:15:58.400  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=165 tick=17451 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:15:59.502  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=165 sourceTick=17514 localTick=17517 name=KatanaIdle.
+11-28 15:16:00.367  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=166 tick=17569 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:16:01.450  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=166 sourceTick=17632 localTick=17634 name=KatanaIdle.
+11-28 15:16:02.334  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=167 tick=17687 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:16:03.432  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=167 sourceTick=17750 localTick=17753 name=KatanaIdle.
+11-28 15:16:04.301  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=168 tick=17805 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:16:05.367  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=168 sourceTick=17868 localTick=17869 name=KatanaIdle.
+11-28 15:16:06.267  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=169 tick=17923 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:16:07.366  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=169 sourceTick=17986 localTick=17989 name=KatanaIdle.
+11-28 15:16:08.233  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=170 tick=18041 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:16:09.316  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=170 sourceTick=18104 localTick=18106 name=KatanaIdle.
+11-28 15:16:10.201  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=171 tick=18159 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:16:11.283  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=171 sourceTick=18222 localTick=18224 name=KatanaIdle.
+11-28 15:16:12.167  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=172 tick=18277 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:16:13.250  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=172 sourceTick=18340 localTick=18342 name=KatanaIdle.
+11-28 15:16:14.133  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=173 tick=18395 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:16:14.984  6520  6557 I SF2LAN-NATIVE: COMBAT_LIFECYCLE event=finish-before role=2 tick=18446 fight=0x7af45d9c4900 stage=2 requested=6 result=6 generation=1
+11-28 15:16:14.984  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=finish-before role=2 player=1 fighter=0x7af45d6ac000 cached=0x7af45d6ac000 profile=0x7af45d6f9960 controller=0x7af45d6d0380 action=0x7af4a14bac00 hp=1 wins=0
+11-28 15:16:14.984  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=finish-before role=2 player=2 fighter=0x7af4812caa80 cached=0x7af4812caa80 profile=0x7af45d6f9640 controller=0x7af45d6d01c0 action=0x7af4a14bac00 hp=0.98399967 wins=0
+11-28 15:16:14.985  6520  6557 I SF2LAN-NATIVE: COMBAT_LIFECYCLE event=stage-before role=2 tick=18446 fight=0x7af45d9c4900 stage=2 requested=3 result=6 generation=1
+11-28 15:16:14.985  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=stage-before role=2 player=1 fighter=0x7af45d6ac000 cached=0x7af45d6ac000 profile=0x7af45d6f9960 controller=0x7af45d6d0380 action=0x7af4a14bac00 hp=1 wins=1
+11-28 15:16:14.985  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=stage-before role=2 player=2 fighter=0x7af4812caa80 cached=0x7af4812caa80 profile=0x7af45d6f9640 controller=0x7af45d6d01c0 action=0x7af4a14bac00 hp=0.98399967 wins=0
+11-28 15:16:14.990  6520  6557 I SF2LAN-NATIVE: COMBAT_LIFECYCLE event=stage-after role=2 tick=18446 fight=0x7af45d9c4900 stage=3 requested=3 result=6 generation=1
+11-28 15:16:14.990  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=stage-after role=2 player=1 fighter=0x7af45d6ac000 cached=0x7af45d6ac000 profile=0x7af45d6f9960 controller=0x7af45d6d0380 action=0x7af4a14bac00 hp=1 wins=1
+11-28 15:16:14.990  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=stage-after role=2 player=2 fighter=0x7af4812caa80 cached=0x7af4812caa80 profile=0x7af45d6f9640 controller=0x7af45d6d01c0 action=0x7af4a14bac00 hp=0.98399967 wins=0
+11-28 15:16:14.990  6520  6557 I SF2LAN-NATIVE: COMBAT_LIFECYCLE event=finish-after role=2 tick=18446 fight=0x7af45d9c4900 stage=3 requested=6 result=6 generation=1
+11-28 15:16:14.990  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=finish-after role=2 player=1 fighter=0x7af45d6ac000 cached=0x7af45d6ac000 profile=0x7af45d6f9960 controller=0x7af45d6d0380 action=0x7af4a14bac00 hp=1 wins=1
+11-28 15:16:14.990  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=finish-after role=2 player=2 fighter=0x7af4812caa80 cached=0x7af4812caa80 profile=0x7af45d6f9640 controller=0x7af45d6d01c0 action=0x7af4a14bac00 hp=0.98399967 wins=0
+11-28 15:16:15.017  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=174 tick=18448 name=TimeoutLoss args=-1/1/0/-1.
+11-28 15:16:15.050  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=173 sourceTick=18446 localTick=18450 name=Win_Katana.
+11-28 15:16:15.667  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=174 sourceTick=18483 localTick=18487 name=KatanaStartStanceIdle.
+11-28 15:16:15.670  6520  6557 I SF2LAN-NATIVE: COMBAT_HP_WRITE role=2 player=2 tick=18487 before=0.98399967 requested=1 after=1 forceMax=0 dead=0
+11-28 15:16:17.367  6520  6557 I SF2LAN-NATIVE: COMBAT_LIFECYCLE event=stage-before role=2 tick=18586 fight=0x7af45d9c4900 stage=3 requested=1 result=0 generation=1
+11-28 15:16:17.367  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=stage-before role=2 player=1 fighter=0x7af45d6ac000 cached=0x7af45d6ac000 profile=0x7af45d6f9960 controller=0x7af45d6d0380 action=0x0 hp=1 wins=1
+11-28 15:16:17.367  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=stage-before role=2 player=2 fighter=0x7af4812caa80 cached=0x7af4812caa80 profile=0x7af45d6f9640 controller=0x7af45d6d01c0 action=0x0 hp=1 wins=0
+11-28 15:16:17.367  6520  6557 I SF2LAN-NATIVE: COMBAT_LIFECYCLE event=stage-after role=2 tick=18586 fight=0x7af45d9c4900 stage=1 requested=1 result=0 generation=1
+11-28 15:16:17.367  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=stage-after role=2 player=1 fighter=0x7af45d6ac000 cached=0x7af45d6ac000 profile=0x7af45d6f9960 controller=0x7af45d6d0380 action=0x0 hp=1 wins=1
+11-28 15:16:17.367  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=stage-after role=2 player=2 fighter=0x7af4812caa80 cached=0x7af4812caa80 profile=0x7af45d6f9640 controller=0x7af45d6d01c0 action=0x0 hp=1 wins=0
+11-28 15:16:17.397  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=175 sourceTick=18584 localTick=18588 name=KatanaStartStance-Left.
+11-28 15:16:17.398  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=175 tick=18588 name=KatanaStartStance-Right args=-1/0/0/-1.
+11-28 15:16:18.814  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=176 tick=18673 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:16:18.898  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=176 sourceTick=18675 localTick=18678 name=KatanaStartStanceIdle.
+11-28 15:16:20.731  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=177 tick=18788 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:16:20.814  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=177 sourceTick=18790 localTick=18793 name=KatanaStartStanceIdle.
+11-28 15:16:21.949  6520  6557 I SF2LAN-NATIVE: COMBAT_LIFECYCLE event=stage-before role=2 tick=18861 fight=0x7af45d9c4900 stage=1 requested=2 result=0 generation=1
+11-28 15:16:21.949  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=stage-before role=2 player=1 fighter=0x7af45d6ac000 cached=0x7af45d6ac000 profile=0x7af45d6f9960 controller=0x7af45d6d0380 action=0x7af48f103180 hp=1 wins=1
+11-28 15:16:21.949  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=stage-before role=2 player=2 fighter=0x7af4812caa80 cached=0x7af4812caa80 profile=0x7af45d6f9640 controller=0x7af45d6d01c0 action=0x7af48f103180 hp=1 wins=0
+11-28 15:16:21.954  6520  6557 I SF2LAN-NATIVE: COMBAT_LIFECYCLE event=stage-after role=2 tick=18861 fight=0x7af45d9c4900 stage=2 requested=2 result=0 generation=1
+11-28 15:16:21.954  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=stage-after role=2 player=1 fighter=0x7af45d6ac000 cached=0x7af45d6ac000 profile=0x7af45d6f9960 controller=0x7af45d6d0380 action=0x7af48f103180 hp=1 wins=1
+11-28 15:16:21.954  6520  6557 I SF2LAN-NATIVE: COMBAT_ACTOR event=stage-after role=2 player=2 fighter=0x7af4812caa80 cached=0x7af4812caa80 profile=0x7af45d6f9640 controller=0x7af45d6d01c0 action=0x7af48f103180 hp=1 wins=0
+11-28 15:16:22.647  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=178 tick=18903 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:16:22.747  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=178 sourceTick=18905 localTick=18909 name=KatanaStartStanceIdle.
+11-28 15:16:24.565  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=179 tick=19018 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:16:24.647  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=179 sourceTick=19020 localTick=19023 name=KatanaStartStanceIdle.
+11-28 15:16:26.483  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=180 tick=19133 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:16:26.597  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=180 sourceTick=19135 localTick=19140 name=KatanaStartStanceIdle.
+11-28 15:16:28.398  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=181 tick=19248 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:16:28.481  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=181 sourceTick=19250 localTick=19253 name=KatanaStartStanceIdle.
+11-28 15:16:30.314  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=182 tick=19363 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:16:30.431  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=182 sourceTick=19365 localTick=19370 name=KatanaStartStanceIdle.
+11-28 15:16:32.232  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=183 tick=19478 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:16:32.364  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=183 sourceTick=19480 localTick=19486 name=KatanaStartStanceIdle.
+11-28 15:16:34.147  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=184 tick=19593 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:16:34.248  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=184 sourceTick=19595 localTick=19599 name=KatanaStartStanceIdle.
+11-28 15:16:36.064  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=185 tick=19708 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:16:36.164  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=185 sourceTick=19710 localTick=19714 name=KatanaStartStanceIdle.
+11-28 15:16:37.981  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=186 tick=19823 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:16:38.097  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=186 sourceTick=19825 localTick=19830 name=KatanaStartStanceIdle.
+11-28 15:16:39.898  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=187 tick=19938 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:16:40.015  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=187 sourceTick=19940 localTick=19945 name=KatanaStartStanceIdle.
+11-28 15:16:41.815  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=188 tick=20053 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:16:41.914  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=188 sourceTick=20055 localTick=20059 name=KatanaStartStanceIdle.
+11-28 15:16:43.731  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=189 tick=20168 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:16:43.864  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=189 sourceTick=20170 localTick=20176 name=KatanaStartStanceIdle.
+11-28 15:16:45.648  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=190 tick=20283 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:16:45.764  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=190 sourceTick=20285 localTick=20290 name=KatanaStartStanceIdle.
+11-28 15:16:47.566  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=191 tick=20398 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:16:47.649  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=191 sourceTick=20400 localTick=20403 name=KatanaStartStanceIdle.
+11-28 15:16:49.481  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=192 tick=20513 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:16:49.597  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=192 sourceTick=20515 localTick=20520 name=KatanaStartStanceIdle.
+11-28 15:16:51.398  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=193 tick=20628 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:16:51.498  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=193 sourceTick=20630 localTick=20634 name=KatanaStartStanceIdle.
+11-28 15:16:53.315  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=194 tick=20743 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:16:53.397  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=194 sourceTick=20745 localTick=20748 name=KatanaStartStanceIdle.
+11-28 15:16:55.231  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=195 tick=20858 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:16:55.315  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=195 sourceTick=20860 localTick=20863 name=KatanaStartStanceIdle.
+11-28 15:16:57.148  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=196 tick=20973 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:16:57.231  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=196 sourceTick=20975 localTick=20978 name=KatanaStartStanceIdle.
+11-28 15:16:59.065  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=197 tick=21088 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:16:59.182  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=197 sourceTick=21090 localTick=21095 name=KatanaStartStanceIdle.
+11-28 15:17:00.982  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=198 tick=21203 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:17:01.081  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=198 sourceTick=21205 localTick=21209 name=KatanaStartStanceIdle.
+11-28 15:17:02.898  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=199 tick=21318 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:17:03.015  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=199 sourceTick=21320 localTick=21325 name=KatanaStartStanceIdle.
+11-28 15:17:04.815  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=200 tick=21433 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:17:04.915  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=200 sourceTick=21435 localTick=21439 name=KatanaStartStanceIdle.
+11-28 15:17:06.731  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=201 tick=21548 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:17:06.848  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=201 sourceTick=21550 localTick=21555 name=KatanaStartStanceIdle.
+11-28 15:17:08.648  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=202 tick=21663 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:17:08.731  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=202 sourceTick=21665 localTick=21668 name=KatanaStartStanceIdle.
+11-28 15:17:10.565  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=203 tick=21778 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:17:10.681  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=203 sourceTick=21780 localTick=21785 name=KatanaStartStanceIdle.
+11-28 15:17:12.481  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=204 tick=21893 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 15:17:12.598  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=204 sourceTick=21895 localTick=21900 name=KatanaStartStanceIdle.
+11-28 15:17:12.882  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=205 sourceTick=21912 localTick=21917 name=KatanaStepBack.
+11-28 15:17:13.631  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=206 sourceTick=21958 localTick=21962 name=KatanaIdle.
+11-28 15:17:13.882  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=205 tick=21977 name=KatanaStepForward args=-1/1/0/-1.
+11-28 15:17:14.548  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=206 tick=22017 name=KatanaIdle args=-1/1/0/-1.
+11-28 15:17:15.614  6520  6557 I SF2LAN-NATIVE: LAN action applied: player=1 seq=207 sourceTick=22076 localTick=22081 name=KatanaIdle.
+11-28 15:17:16.514  6520  6557 I SF2LAN-NATIVE: LAN action publish: player=2 seq=207 tick=22135 name=KatanaIdle args=-1/1/0/-1.
