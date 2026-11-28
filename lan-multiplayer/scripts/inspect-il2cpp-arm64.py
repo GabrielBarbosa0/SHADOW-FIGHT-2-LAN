@@ -7,6 +7,7 @@ command line are RVAs as printed by Il2CppDumper (for example, 0x3397400).
 from __future__ import annotations
 
 import argparse
+import struct
 from pathlib import Path
 
 from capstone import CS_ARCH_ARM64, CS_MODE_ARM, Cs
@@ -47,15 +48,19 @@ def main() -> None:
                     continue
                 start = int(segment["p_vaddr"])
                 code = segment.data()
-                for instruction in disassembler.disasm(code, start):
-                    if instruction.mnemonic not in {"b", "bl"}:
+                # Scan fixed-width branch encodings: linear disassembly can stop
+                # at embedded data/unsupported instructions before a real caller.
+                for offset in range(0, len(code) - 3, 4):
+                    word = struct.unpack_from("<I", code, offset)[0]
+                    if word & 0x7C000000 != 0x14000000:
                         continue
-                    try:
-                        target = int(instruction.op_str.lstrip("#"), 0)
-                    except ValueError:
-                        continue
+                    immediate = word & 0x03FFFFFF
+                    if immediate & 0x02000000:
+                        immediate -= 0x04000000
+                    address = start + offset
+                    target = address + immediate * 4
                     if target in references:
-                        references[target].append(instruction.address)
+                        references[target].append(address)
             for target in args.rva:
                 callers = ", ".join(f"0x{caller:X}" for caller in references[target])
                 print(f"XREF 0x{target:X}: {callers or '(none)'}")

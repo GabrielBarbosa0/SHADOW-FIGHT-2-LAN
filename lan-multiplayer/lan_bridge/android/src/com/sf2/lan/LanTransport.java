@@ -47,6 +47,7 @@ public final class LanTransport implements Runnable {
     private static final int TYPE_MATCH_CONFIG_ACK = 17;
     private static final int TYPE_ACTION = 18;
     private static final int TYPE_ACTION_ACK = 19;
+    private static final int TYPE_COMBAT_HP = 20;
     private static final int HEADER_SIZE = 36;
     private static final int INPUT_SIZE = 10;
     private static final int START_SIZE = 8;
@@ -362,6 +363,8 @@ public final class LanTransport implements Runnable {
             handleMatchConfigAck(payload);
         } else if (type == TYPE_ACTION || type == TYPE_ACTION_ACK) {
             handleAction(payload, type == TYPE_ACTION_ACK);
+        } else if (type == TYPE_COMBAT_HP) {
+            handleCombatHp(payload);
         } else if (type == TYPE_DISCONNECT) {
             connected = false;
             resetSession();
@@ -771,6 +774,13 @@ public final class LanTransport implements Runnable {
             payload.putFloat(value);
         }
         send(TYPE_STATE, payload.array(), peer);
+        int[] combat = LanNativeBridge.readCombat();
+        if (combat != null && combat.length == 6 && combat[0] > 0 && combat[3] == localPlayerRole) {
+            ByteBuffer hp = ByteBuffer.allocate(32).order(ByteOrder.BIG_ENDIAN)
+                .putInt(activeRoundId).putInt(1); // Session + schema, not the engine round.
+            for (int value : combat) hp.putInt(value);
+            send(TYPE_COMBAT_HP, hp.array(), peer);
+        }
         String actionRecord = LanNativeBridge.readAction();
         if (!actionRecord.isEmpty()) {
             byte[] action = actionRecord.getBytes(java.nio.charset.StandardCharsets.US_ASCII);
@@ -807,6 +817,16 @@ public final class LanTransport implements Runnable {
                 .putFloat(localFightAuthority.opponentZ);
             send(TYPE_FIGHT_AUTHORITY, authority.array(), peer);
         }
+    }
+
+    private void handleCombatHp(byte[] payload) {
+        if (controllerMode || !isSessionReady() || activeRoundId == 0 || payload.length != 32) return;
+        ByteBuffer hp = ByteBuffer.wrap(payload).order(ByteOrder.BIG_ENDIAN);
+        if (hp.getInt() != activeRoundId || hp.getInt() != 1) return;
+        int[] values = new int[6];
+        for (int i = 0; i < values.length; i++) values[i] = hp.getInt();
+        if (values[3] != 3 - localPlayerRole) return;
+        LanNativeBridge.receiveCombat(values);
     }
 
     private void handleAction(byte[] payload, boolean acknowledgement) {

@@ -132,6 +132,7 @@ def main() -> int:
                         PacketType.INPUT,
                         PacketType.STATE,
                         PacketType.FIGHT_AUTHORITY,
+                        PacketType.COMBAT_HP,
                     ):
                         continue
                     print(f"{event.name}: {event.address} {event.detail}".rstrip())

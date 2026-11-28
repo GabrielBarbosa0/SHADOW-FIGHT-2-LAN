@@ -299,6 +299,19 @@ public final class LanNativeBridge {
 
     private static native float[] nativeReadLocalFightState();
 
+    // Experimental real-HP channel. Keep separate from legacy magic/position packet.
+    public static int[] readCombat() {
+        if (!installed) return null;
+        try { return nativeReadCombat(); } catch (UnsatisfiedLinkError error) { return null; }
+    }
+
+    public static void receiveCombat(int[] state) {
+        if (!installed) return;
+        try { nativeReceiveCombat(state); } catch (UnsatisfiedLinkError error) { /* Older rollback library. */ }
+    }
+
+    private static native int[] nativeReadCombat();
+    private static native void nativeReceiveCombat(int[] state);
     private static native float[] nativeReadLocalFightAuthority();
 
     private static native void nativeUpdateRemoteFightClock(float framesPassed, long receivedAtMs);

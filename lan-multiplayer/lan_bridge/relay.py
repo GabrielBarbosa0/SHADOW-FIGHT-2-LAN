@@ -8,6 +8,7 @@ from collections import deque
 from dataclasses import dataclass
 
 from .equipment import EQUIPMENT_PRESET_NAMES, select_match_presets
+from .combat import CombatHealth
 from .protocol import (
     FighterProfile,
     FightConfig,
@@ -185,6 +186,15 @@ class LanRoomRelay:
         if self.fight_start_delay_ms is not None and packet.kind is PacketType.START_ACK:
             return [self._handle_start_ack(endpoint, packet)]
 
+        if packet.kind is PacketType.COMBAT_HP:
+            try:
+                combat = CombatHealth.decode(packet.payload)
+                if combat.owner != self._player_number(endpoint):
+                    raise ProtocolError("Combat snapshot does not belong to sender")
+                if self._active_start is not None and combat.session != self._active_start.round_id:
+                    raise ProtocolError("Combat snapshot belongs to an old session")
+            except ProtocolError as exc:
+                return [RelayEvent("rejected", address, packet, str(exc))]
         forwarded = self._forward(data, endpoint)
         return [RelayEvent("forwarded" if forwarded else "waiting", address, packet, packet.kind.name)]
 

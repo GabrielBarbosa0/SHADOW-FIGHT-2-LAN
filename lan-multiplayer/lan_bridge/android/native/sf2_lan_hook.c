@@ -104,6 +104,9 @@ static int32_t (*animation_current_frame)(void *, const void *);
 #define RVA_PRE_FIGHT_TIME_TOTAL_FRAMES 0x31E4194u
 #define RVA_PRE_FIGHT_TIME_LEFT 0x31E42A0u
 #define RVA_PRE_FIGHT_TIME_LEFT_FRAMES 0x31E51D4u
+// LEGACY MISIDENTIFICATION: these five RVAs below are MAGIC charge, NOT HP
+// or round results. See COMBAT-MAPPING-P152.md. Kept for wire compatibility
+// during read-only mapping; do not build new combat authority on these names.
 #define RVA_FIGHTER_APPLY_DAMAGE 0x339CF90u
 #define RVA_FIGHTER_DAMAGE_GET 0x33A6D0Cu
 #define RVA_FIGHTER_DAMAGE_SET 0x339B580u
@@ -2521,7 +2524,9 @@ static void hooked_node_position_copy(
         }
     }
 #endif
+#ifndef SF2LAN_EXPERIMENT_HEALTH_AUTHORITY
     apply_remote_combat_authority(authority_fighters);
+#endif
     uint32_t hook_log_index = atomic_fetch_add_explicit(
         &spatial_hook_log_count, 1, memory_order_relaxed);
     if (hook_log_index < 4) {
@@ -2673,6 +2678,8 @@ static void trace_hud_state(void *scene) {
 
 static void trace_selected_fighter_actions(void);
 
+#include "sf2_lan_combat_probe.h"
+
 #ifdef SF2LAN_EXPERIMENT_MODEL_TRANSLATION
 static void reconcile_remote_model(void *fight) {
     void *fighters[2] = {NULL, NULL};
@@ -2722,6 +2729,10 @@ static void hooked_fight_scene_fixed_update(void *self, const void *method) {
     if (lan_active) reconcile_remote_model(fight);
 #endif
     if (lan_active) trace_selected_fighter_actions();
+#if defined(SF2LAN_TRACE_COMBAT) || defined(SF2LAN_EXPERIMENT_HEALTH_AUTHORITY)
+    if (lan_active) combat_sync_step(fight);
+    if (lan_active) trace_combat_health(fight);
+#endif
 #ifdef SF2LAN_TRACE_ACTION_PHASE
     if (lan_active) trace_lan_action_phase();
 #endif
@@ -3039,6 +3050,9 @@ Java_com_sf2_lan_LanNativeBridge_nativeInstall(JNIEnv *env, jclass type) {
         location.base + RVA_PRE_FIGHT_TIME_LEFT_FRAMES);
     fighter_damage_get = (FighterFloatMethod)(
         location.base + RVA_FIGHTER_DAMAGE_GET);
+#if defined(SF2LAN_TRACE_COMBAT) || defined(SF2LAN_EXPERIMENT_HEALTH_AUTHORITY)
+    combat_health_get = (FighterFloatMethod)(location.base + 0x339A6ECu);
+#endif
     fighter_damage_set = (FighterSetFloatMethod)(
         location.base + RVA_FIGHTER_DAMAGE_SET);
     fighter_resolve_result = (InstanceMethod)(
@@ -3199,8 +3213,14 @@ Java_com_sf2_lan_LanNativeBridge_nativeInstall(JNIEnv *env, jclass type) {
             (void **)&original_pre_fight_create_vs},
         {RVA_NODE_POSITION_COPY, hooked_node_position_copy,
             (void **)&original_node_position_copy},
+#ifndef SF2LAN_EXPERIMENT_HEALTH_AUTHORITY
         {RVA_FIGHTER_APPLY_DAMAGE, hooked_fighter_apply_damage,
             (void **)&original_fighter_apply_damage},
+#endif
+#if defined(SF2LAN_TRACE_COMBAT) || defined(SF2LAN_EXPERIMENT_HEALTH_AUTHORITY)
+        {0x3168B04u, hooked_profile_health_set,
+            (void **)&original_profile_health_set},
+#endif
         {RVA_FIGHT_INPUT_PRESS, hooked_fight_input_deactivate,
             (void **)&original_fight_input_deactivate},
         {RVA_FIGHT_INPUT_RELEASE, hooked_fight_input_activate,

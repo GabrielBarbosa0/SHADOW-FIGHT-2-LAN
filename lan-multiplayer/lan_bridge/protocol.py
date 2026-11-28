@@ -54,6 +54,7 @@ class PacketType(IntEnum):
     MATCH_CONFIG_ACK = 17
     ACTION = 18
     ACTION_ACK = 19
+    COMBAT_HP = 20  # versioned real-HP snapshot; separate from legacy magic fields
 
 
 class PlayerRole(IntEnum):

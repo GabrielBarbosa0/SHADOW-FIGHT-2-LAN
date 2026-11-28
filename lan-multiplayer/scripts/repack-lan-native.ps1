@@ -7,6 +7,8 @@ param(
     [switch]$TraceAllFighterFloats,
     [switch]$TraceActionPhase,
     [switch]$TraceSpatial,
+    [switch]$TraceCombat,
+    [switch]$ExperimentalHealthAuthority,
     [switch]$ExperimentalModelTranslation
 )
 
@@ -55,6 +57,14 @@ try {
 
     Write-Output 'Compilando somente a instrumentacao ARM64 atualizada...'
 $diagnosticDefines = @()
+if ($ExperimentalHealthAuthority) {
+    $diagnosticDefines += '-DSF2LAN_EXPERIMENT_HEALTH_AUTHORITY'
+    Write-Warning 'Experimento HP: autoridade por dono no primeiro round; resultado/round ainda nao sincronizados.'
+}
+if ($TraceCombat) {
+    $diagnosticDefines += '-DSF2LAN_TRACE_COMBAT'
+    Write-Warning 'Diagnostico de combate: observa HP real; nao implementa autoridade de dano/round.'
+}
 if ($TraceSpatial) {
     $diagnosticDefines += '-DSF2LAN_TRACE_SPATIAL'
 }
@@ -91,8 +101,9 @@ if ($TraceAllFighterFloats) {
         # Only these known bases isolate com.sf2.lan in classes8.dex.
         if ($baseHash -notin @(
             'F1848F599F188984CBA9F0760CF91908DE54DAF631341EE9A76A145DCD140727',
-            'C9C9C7AF1235BB5BF2B42A16B376946D75655016EE32DB53F7EBEE74594CEE5C'
-        )) { throw 'RebuildBridge exige base p141 ou p146 verificada.' }
+            'C9C9C7AF1235BB5BF2B42A16B376946D75655016EE32DB53F7EBEE74594CEE5C',
+            'A5255F6033FD5FF8B954A60B9D1684607F5F75E5CC4E2B9CD18230D1A86DEB75'
+        )) { throw 'RebuildBridge exige base p141, p146 ou p151 verificada.' }
         $androidJar = Join-Path $env:LOCALAPPDATA 'Android\Sdk\platforms\android-36.1\android.jar'
         $classes = Join-Path $workPath 'classes'
         $dex = Join-Path $workPath 'dex'
