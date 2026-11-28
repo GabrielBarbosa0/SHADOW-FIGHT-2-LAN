@@ -1,0 +1,449 @@
+﻿11-28 11:18:06.929 22097 22142 I SF2LAN-NATIVE: Sincronismo espacial dividido: geracao=1 role=2 indiceRemoto=0 local=(867.85,-113.94,15.23).
+11-28 11:18:07.085 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=30 clock=0 p1=(867.854,-113.936,15.235) p2=(1067.854,-113.936,15.235) separation=200.000
+11-28 11:18:07.085 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=30 player=1 age=49 local=(867.854,-113.936,15.235) received=(867.854,-113.936,15.235) target=(867.854,-113.936,15.235) offset=(0.000,0.000,0.000)
+11-28 11:18:07.585 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=60 clock=0 p1=(867.854,-113.936,15.235) p2=(1067.854,-113.936,15.235) separation=200.000
+11-28 11:18:07.585 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=60 player=1 age=25 local=(867.854,-113.936,15.235) received=(867.854,-113.936,15.235) target=(867.854,-113.936,15.235) offset=(0.000,0.000,0.000)
+11-28 11:18:08.088 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=90 clock=0 p1=(867.854,-113.936,15.235) p2=(1067.854,-113.936,15.235) separation=200.000
+11-28 11:18:08.088 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=90 player=1 age=3 local=(867.854,-113.936,15.235) received=(867.854,-113.936,15.235) target=(867.854,-113.936,15.235) offset=(0.000,0.000,0.000)
+11-28 11:18:08.253 22097 22142 I SF2LAN-NATIVE: IA LAN suprimida #1: lado=remoto fighter=0x759f50ef8540 profile=0x759f91386c80 animation=0x759f94213d80.
+11-28 11:18:08.253 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=1 sourceTick=102 localTick=100 name=KatanaStartStance-Left.
+11-28 11:18:08.287 22097 22142 I SF2LAN-NATIVE: IA LAN suprimida #2: lado=local fighter=0x759f750b9a80 profile=0x75a1a84e5000 animation=0x759f94213c00.
+11-28 11:18:08.287 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=1 tick=102 name=KatanaStartStance-Right args=-1/0/0/-1.
+11-28 11:18:08.585 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=120 clock=0 p1=(886.928,-109.845,-0.271) p2=(1065.677,-102.721,13.819) separation=178.749
+11-28 11:18:08.586 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=120 player=1 age=24 local=(894.241,-107.498,-0.275) received=(886.928,-109.845,-0.271) target=(886.928,-109.845,-0.271) offset=(0.000,0.000,0.000)
+11-28 11:18:09.087 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=150 clock=0 p1=(831.676,-109.584,2.444) p2=(1117.843,-109.003,15.974) separation=286.166
+11-28 11:18:09.088 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=150 player=1 age=49 local=(838.874,-109.333,2.395) received=(831.676,-109.584,2.444) target=(831.676,-109.584,2.444) offset=(0.000,0.000,0.000)
+11-28 11:18:09.586 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=180 clock=0 p1=(812.311,-103.072,7.897) p2=(1138.349,-102.691,22.905) separation=326.037
+11-28 11:18:09.587 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=180 player=1 age=28 local=(819.134,-102.943,8.426) received=(812.311,-103.072,7.897) target=(812.311,-103.072,7.897) offset=(0.000,0.000,0.000)
+11-28 11:18:09.704 22097 22142 I SF2LAN-NATIVE: IA LAN suprimida #3: lado=local fighter=0x759f750b9a80 profile=0x75a1a84e5000 animation=0x759f977f0180.
+11-28 11:18:09.704 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=2 tick=187 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 11:18:09.771 22097 22142 I SF2LAN-NATIVE: IA LAN suprimida #4: lado=remoto fighter=0x759f50ef8540 profile=0x759f91386c80 animation=0x759f977f0180.
+11-28 11:18:09.771 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=2 sourceTick=193 localTick=191 name=KatanaStartStanceIdle.
+11-28 11:18:10.087 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=210 clock=0 p1=(809.392,-102.996,9.199) p2=(1138.251,-103.215,22.804) separation=328.859
+11-28 11:18:10.087 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=210 player=1 age=4 local=(809.387,-103.096,9.188) received=(809.386,-103.137,9.184) target=(809.386,-103.137,9.184) offset=(0.000,0.000,0.000)
+11-28 11:18:10.588 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=240 clock=0 p1=(809.375,-105.230,9.023) p2=(1138.256,-105.490,22.630) separation=328.882
+11-28 11:18:10.588 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=240 player=1 age=30 local=(809.375,-105.304,9.018) received=(809.375,-105.230,9.023) target=(809.375,-105.230,9.023) offset=(0.000,0.000,0.000)
+11-28 11:18:11.088 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=270 clock=10 p1=(809.405,-105.645,8.934) p2=(1138.226,-105.362,22.573) separation=328.821
+11-28 11:18:11.089 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=270 player=1 age=1 local=(809.406,-105.544,8.937) received=(809.407,-105.490,8.938) target=(809.407,-105.490,8.938) offset=(0.000,0.000,0.000)
+11-28 11:18:11.587 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=300 clock=40 p1=(809.412,-103.431,9.148) p2=(1138.222,-103.122,22.815) separation=328.810
+11-28 11:18:11.587 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=300 player=1 age=22 local=(809.412,-103.347,9.159) received=(809.412,-103.431,9.148) target=(809.412,-103.431,9.148) offset=(0.000,0.000,0.000)
+11-28 11:18:11.622 22097 22142 I SF2LAN-NATIVE: IA LAN suprimida #5: lado=local fighter=0x759f750b9a80 profile=0x75a1a84e5000 animation=0x759f977f0180.
+11-28 11:18:11.622 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=3 tick=302 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 11:18:11.671 22097 22142 I SF2LAN-NATIVE: IA LAN suprimida #6: lado=remoto fighter=0x759f50ef8540 profile=0x759f91386c80 animation=0x759f977f0180.
+11-28 11:18:11.671 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=3 sourceTick=308 localTick=305 name=KatanaStartStanceIdle.
+11-28 11:18:12.087 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=330 clock=70 p1=(809.381,-103.285,9.171) p2=(1138.257,-103.518,22.779) separation=328.876
+11-28 11:18:12.088 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=330 player=1 age=40 local=(809.379,-103.403,9.155) received=(809.381,-103.285,9.171) target=(809.381,-103.285,9.171) offset=(0.000,0.000,0.000)
+11-28 11:18:12.588 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=360 clock=100 p1=(809.377,-105.443,9.007) p2=(1138.251,-105.763,22.606) separation=328.874
+11-28 11:18:12.589 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=360 player=1 age=11 local=(809.381,-105.684,8.980) received=(809.380,-105.629,8.991) target=(809.380,-105.629,8.991) offset=(0.000,0.000,0.000)
+11-28 11:18:13.092 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=390 clock=130 p1=(809.409,-105.261,8.950) p2=(1138.224,-105.059,22.593) separation=328.815
+11-28 11:18:13.092 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=390 player=1 age=16 local=(809.410,-105.201,8.948) received=(809.409,-105.261,8.950) target=(809.409,-105.261,8.950) offset=(0.000,0.000,0.000)
+11-28 11:18:13.538 22097 22142 I SF2LAN-NATIVE: IA LAN suprimida #7: lado=local fighter=0x759f750b9a80 profile=0x75a1a84e5000 animation=0x759f977f0180.
+11-28 11:18:13.538 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=4 tick=417 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 11:18:13.574 22097 22142 I SF2LAN-NATIVE: IA LAN suprimida #8: lado=remoto fighter=0x759f50ef8540 profile=0x759f91386c80 animation=0x759f977f0180.
+11-28 11:18:13.574 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=4 sourceTick=423 localTick=419 name=KatanaStartStanceIdle.
+11-28 11:18:13.587 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=420 clock=160 p1=(809.411,-103.088,9.192) p2=(1138.223,-102.960,22.835) separation=328.812
+11-28 11:18:13.587 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=420 player=1 age=14 local=(809.412,-103.061,9.188) received=(809.412,-103.088,9.192) target=(809.412,-103.088,9.192) offset=(0.000,0.000,0.000)
+11-28 11:18:14.090 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=450 clock=190 p1=(809.377,-103.535,9.150) p2=(1138.261,-103.891,22.750) separation=328.884
+11-28 11:18:14.091 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=450 player=1 age=43 local=(809.374,-103.829,9.114) received=(809.377,-103.535,9.150) target=(809.377,-103.535,9.150) offset=(0.000,0.000,0.000)
+11-28 11:18:14.587 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=480 clock=220 p1=(809.382,-105.735,8.982) p2=(1138.245,-105.922,22.586) separation=328.863
+11-28 11:18:14.587 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=480 player=1 age=13 local=(809.389,-105.919,8.947) received=(809.386,-105.860,8.968) target=(809.386,-105.860,8.968) offset=(0.000,0.000,0.000)
+11-28 11:18:15.087 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=510 clock=250 p1=(809.411,-105.012,8.969) p2=(1138.222,-104.725,22.623) separation=328.812
+11-28 11:18:15.087 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=510 player=1 age=32 local=(809.412,-104.811,8.973) received=(809.411,-105.012,8.969) target=(809.411,-105.012,8.969) offset=(0.000,0.000,0.000)
+11-28 11:18:15.454 22097 22142 I SF2LAN-NATIVE: IA LAN suprimida #9: lado=local fighter=0x759f750b9a80 profile=0x75a1a84e5000 animation=0x759f977f0180.
+11-28 11:18:15.454 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=5 tick=532 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 11:18:15.488 22097 22142 I SF2LAN-NATIVE: IA LAN suprimida #10: lado=remoto fighter=0x759f50ef8540 profile=0x759f91386c80 animation=0x759f977f0180.
+11-28 11:18:15.488 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=5 sourceTick=538 localTick=534 name=KatanaStartStanceIdle.
+11-28 11:18:15.587 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=540 clock=280 p1=(809.411,-102.976,9.206) p2=(1138.228,-102.872,22.844) separation=328.817
+11-28 11:18:15.587 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=540 player=1 age=49 local=(809.408,-102.892,9.192) received=(809.411,-102.976,9.206) target=(809.411,-102.976,9.206) offset=(0.000,0.000,0.000)
+11-28 11:18:15.856 22097 22142 I SF2LAN-NATIVE: IA LAN suprimida #11: lado=remoto fighter=0x759f50ef8540 profile=0x759f91386c80 animation=0x759f94ab3180.
+11-28 11:18:15.856 22097 22142 I SF2LAN-NATIVE: LAN action timing: player=1 seq=6 name=KatanaStepBack age=3 period=3 start=3 requested=4 actual=4 fresh=2 relative=0.
+11-28 11:18:15.856 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=6 sourceTick=557 localTick=556 name=KatanaStepBack.
+11-28 11:18:16.087 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=570 clock=310 p1=(816.828,-108.597,4.350) p2=(1138.263,-104.306,22.720) separation=321.435
+11-28 11:18:16.088 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=570 player=1 age=14 local=(805.748,-107.360,3.841) received=(809.885,-107.327,3.948) target=(809.885,-107.327,3.948) offset=(0.000,0.000,0.000)
+11-28 11:18:16.586 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=600 clock=340 p1=(780.104,-115.836,4.721) p2=(1138.239,-105.942,22.571) separation=358.135
+11-28 11:18:16.587 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=600 player=1 age=45 local=(780.104,-115.836,4.721) received=(780.104,-115.836,4.721) target=(780.104,-115.836,4.721) offset=(0.000,0.000,0.000)
+11-28 11:18:16.605 22097 22142 I SF2LAN-NATIVE: IA LAN suprimida #12: lado=remoto fighter=0x759f50ef8540 profile=0x759f91386c80 animation=0x759f976e5c00.
+11-28 11:18:16.605 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=7 sourceTick=603 localTick=601 name=KatanaIdle.
+11-28 11:18:17.087 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=630 clock=370 p1=(779.349,-116.838,4.634) p2=(1138.222,-104.354,22.663) separation=358.873
+11-28 11:18:17.087 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=630 player=1 age=14 local=(779.383,-117.010,4.613) received=(779.348,-117.010,4.619) target=(779.348,-117.010,4.619) offset=(0.000,0.000,0.000)
+11-28 11:18:17.371 22097 22142 I SF2LAN-NATIVE: IA LAN suprimida #13: lado=local fighter=0x759f750b9a80 profile=0x75a1a84e5000 animation=0x759f977f0180.
+11-28 11:18:17.371 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=6 tick=647 name=KatanaStartStanceIdle args=-1/1/0/-1.
+11-28 11:18:17.588 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=660 clock=400 p1=(780.069,-118.080,4.519) p2=(1138.235,-102.898,22.838) separation=358.166
+11-28 11:18:17.588 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=660 player=1 age=43 local=(780.189,-118.068,4.516) received=(780.069,-118.080,4.519) target=(780.069,-118.080,4.519) offset=(0.000,0.000,0.000)
+11-28 11:18:18.086 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=690 clock=430 p1=(780.867,-116.773,4.647) p2=(1138.263,-104.731,22.689) separation=357.396
+11-28 11:18:18.087 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=690 player=1 age=16 local=(780.903,-116.773,4.642) received=(780.867,-116.773,4.647) target=(780.867,-116.773,4.647) offset=(0.000,0.000,0.000)
+11-28 11:18:18.553 22097 22142 I SF2LAN-NATIVE: IA LAN suprimida #14: lado=remoto fighter=0x759f50ef8540 profile=0x759f91386c80 animation=0x759f976e5c00.
+11-28 11:18:18.554 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=8 sourceTick=721 localTick=718 name=KatanaIdle.
+11-28 11:18:18.586 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=720 clock=460 p1=(780.104,-115.820,4.716) p2=(1138.234,-105.833,22.563) separation=358.130
+11-28 11:18:18.587 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=720 player=1 age=41 local=(780.013,-115.871,4.711) received=(780.104,-115.820,4.716) target=(780.104,-115.820,4.716) offset=(0.000,0.000,0.000)
+11-28 11:18:19.088 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=750 clock=490 p1=(779.357,-117.125,4.608) p2=(1138.222,-103.947,22.711) separation=358.864
+11-28 11:18:19.088 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=750 player=1 age=16 local=(779.420,-117.182,4.602) received=(779.357,-117.125,4.608) target=(779.357,-117.125,4.608) offset=(0.000,0.000,0.000)
+11-28 11:18:19.172 22097 22142 I SF2LAN-NATIVE: IA LAN suprimida #15: lado=local fighter=0x759f750b9a80 profile=0x75a1a84e5000 animation=0x759f94ab3180.
+11-28 11:18:19.172 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=7 tick=755 name=KatanaStepBack args=-1/1/0/-1.
+11-28 11:18:19.588 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=780 clock=520 p1=(780.153,-118.068,4.521) p2=(1156.627,-112.532,18.005) separation=376.474
+11-28 11:18:19.588 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=780 player=1 age=42 local=(780.333,-118.025,4.526) received=(780.153,-118.068,4.521) target=(780.153,-118.068,4.521) offset=(0.000,0.000,0.000)
+11-28 11:18:19.937 22097 22142 I SF2LAN-NATIVE: IA LAN suprimida #16: lado=local fighter=0x759f750b9a80 profile=0x75a1a84e5000 animation=0x759f976e5c00.
+11-28 11:18:19.937 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=8 tick=801 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:18:20.087 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=810 clock=550 p1=(780.837,-116.659,4.656) p2=(1168.044,-115.992,18.335) separation=387.207
+11-28 11:18:20.087 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=810 player=1 age=14 local=(780.873,-116.602,4.660) received=(780.837,-116.659,4.656) target=(780.837,-116.659,4.656) offset=(0.000,0.000,0.000)
+11-28 11:18:20.554 22097 22142 I SF2LAN-NATIVE: IA LAN suprimida #17: lado=remoto fighter=0x759f50ef8540 profile=0x759f91386c80 animation=0x759f976e5c00.
+11-28 11:18:20.554 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=9 sourceTick=839 localTick=838 name=KatanaIdle.
+11-28 11:18:20.585 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=840 clock=580 p1=(780.025,-115.841,4.716) p2=(1168.293,-117.467,18.203) separation=388.268
+11-28 11:18:20.585 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=840 player=1 age=37 local=(779.954,-115.865,4.714) received=(780.025,-115.841,4.716) target=(780.025,-115.841,4.716) offset=(0.000,0.000,0.000)
+11-28 11:18:21.086 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=870 clock=610 p1=(779.352,-117.067,4.613) p2=(1167.225,-117.810,18.178) separation=387.874
+11-28 11:18:21.086 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=870 player=1 age=9 local=(779.366,-117.182,4.603) received=(779.375,-117.239,4.597) target=(779.375,-117.239,4.597) offset=(0.000,0.000,0.000)
+11-28 11:18:21.586 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=900 clock=640 p1=(780.279,-118.025,4.527) p2=(1167.079,-116.240,18.315) separation=386.799
+11-28 11:18:21.587 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=900 player=1 age=31 local=(780.279,-118.025,4.527) received=(780.279,-118.025,4.527) target=(780.279,-118.025,4.527) offset=(0.000,0.000,0.000)
+11-28 11:18:21.905 22097 22142 I SF2LAN-NATIVE: IA LAN suprimida #18: lado=local fighter=0x759f750b9a80 profile=0x75a1a84e5000 animation=0x759f976e5c00.
+11-28 11:18:21.905 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=9 tick=919 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:18:21.991 22097 22142 I SF2LAN-NATIVE: IA LAN suprimida #19: lado=remoto fighter=0x759f50ef8540 profile=0x759f91386c80 animation=0x759f94911480.
+11-28 11:18:21.991 22097 22142 I SF2LAN-NATIVE: LAN action timing: player=1 seq=10 name=JumpUp age=1 period=3 start=2 requested=-1 actual=2 fresh=14 relative=0.
+11-28 11:18:21.991 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=10 sourceTick=926 localTick=924 name=JumpUp.
+11-28 11:18:22.087 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=930 clock=670 p1=(780.598,-110.087,4.391) p2=(1168.101,-116.056,18.330) separation=387.502
+11-28 11:18:22.087 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=930 player=1 age=4 local=(781.074,-98.670,3.473) received=(781.075,-98.670,3.477) target=(781.075,-98.670,3.477) offset=(0.000,0.000,0.000)
+11-28 11:18:22.586 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=960 clock=700 p1=(783.994,-266.591,6.041) p2=(1168.251,-117.568,18.193) separation=384.256
+11-28 11:18:22.587 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=960 player=1 age=36 local=(784.010,-267.158,6.109) received=(783.994,-266.591,6.041) target=(783.994,-266.591,6.041) offset=(0.000,0.000,0.000)
+11-28 11:18:23.089 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=990 clock=730 p1=(783.203,-93.377,9.182) p2=(1167.152,-117.733,18.187) separation=383.949
+11-28 11:18:23.092 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=990 player=1 age=36 local=(782.370,-90.699,9.016) received=(783.203,-93.377,9.182) target=(783.203,-93.377,9.182) offset=(0.000,0.000,0.000)
+11-28 11:18:23.389 22097 22142 I SF2LAN-NATIVE: IA LAN suprimida #20: lado=remoto fighter=0x759f50ef8540 profile=0x759f91386c80 animation=0x759f9783f900.
+11-28 11:18:23.389 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=11 sourceTick=1008 localTick=1007 name=KatanaTransition.
+11-28 11:18:23.619 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=1020 clock=760 p1=(780.075,-115.824,4.716) p2=(1167.140,-116.147,18.322) separation=387.064
+11-28 11:18:23.622 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=12 sourceTick=1024 localTick=1020 name=KatanaIdle.
+11-28 11:18:23.623 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=1020 player=1 age=7 local=(780.075,-115.826,4.716) received=(780.007,-115.849,4.715) target=(780.007,-115.849,4.715) offset=(0.000,0.000,0.000)
+11-28 11:18:23.886 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=10 tick=1037 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:18:24.083 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=1050 clock=790 p1=(779.354,-116.782,4.639) p2=(1168.156,-116.128,18.324) separation=388.802
+11-28 11:18:24.084 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=1050 player=1 age=11 local=(779.322,-117.067,4.612) received=(779.346,-116.953,4.624) target=(779.346,-116.953,4.624) offset=(0.000,0.000,0.000)
+11-28 11:18:24.597 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=1080 clock=820 p1=(780.028,-118.080,4.519) p2=(1168.201,-117.664,18.184) separation=388.173
+11-28 11:18:24.599 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=1080 player=1 age=3 local=(780.165,-118.057,4.522) received=(780.153,-118.068,4.521) target=(780.153,-118.068,4.521) offset=(0.000,0.000,0.000)
+11-28 11:18:24.747 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=11 tick=1088 name=JumpUp args=-1/1/0/-1.
+11-28 11:18:25.083 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=1110 clock=850 p1=(780.892,-116.949,4.634) p2=(1164.145,-200.286,18.760) separation=383.253
+11-28 11:18:25.084 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=1110 player=1 age=50 local=(780.824,-116.715,4.651) received=(780.892,-116.949,4.634) target=(780.892,-116.949,4.634) offset=(0.000,0.000,0.000)
+11-28 11:18:25.583 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=1140 clock=880 p1=(780.130,-115.822,4.716) p2=(1163.696,-208.993,20.885) separation=383.565
+11-28 11:18:25.584 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=13 sourceTick=1142 localTick=1140 name=KatanaIdle.
+11-28 11:18:25.584 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=1140 player=1 age=7 local=(780.029,-115.811,4.717) received=(780.075,-115.825,4.716) target=(780.075,-115.825,4.716) offset=(0.000,0.000,0.000)
+11-28 11:18:26.083 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=1170 clock=910 p1=(779.348,-117.010,4.619) p2=(1167.692,-116.508,19.017) separation=388.344
+11-28 11:18:26.084 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=1170 player=1 age=31 local=(779.379,-117.067,4.613) received=(779.348,-117.010,4.619) target=(779.348,-117.010,4.619) offset=(0.000,0.000,0.000)
+11-28 11:18:26.084 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=12 tick=1170 name=KatanaTransition args=-1/1/0/-1.
+11-28 11:18:26.351 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=13 tick=1186 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:18:26.583 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=1200 clock=940 p1=(780.069,-118.080,4.519) p2=(1168.182,-116.166,18.321) separation=388.113
+11-28 11:18:26.583 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=1200 player=1 age=4 local=(780.222,-118.057,4.523) received=(780.195,-118.057,4.523) target=(780.195,-118.057,4.523) offset=(0.000,0.000,0.000)
+11-28 11:18:27.017 22097 22142 I SF2LAN-NATIVE: LAN action timing: player=1 seq=14 name=KatanaSlash age=0 period=3 start=2 requested=-1 actual=2 fresh=14 relative=0.
+11-28 11:18:27.017 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=14 sourceTick=1229 localTick=1226 name=KatanaSlash.
+11-28 11:18:27.083 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=1230 clock=970 p1=(780.229,-115.825,5.062) p2=(1168.174,-117.709,18.180) separation=387.946
+11-28 11:18:27.084 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=1230 player=1 age=29 local=(779.694,-114.454,5.792) received=(780.229,-115.825,5.062) target=(780.229,-115.825,5.062) offset=(0.000,0.000,0.000)
+11-28 11:18:27.584 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=1260 clock=1000 p1=(849.173,-100.760,-4.026) p2=(1167.053,-117.603,18.200) separation=317.879
+11-28 11:18:27.584 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=1260 player=1 age=0 local=(850.216,-99.042,-5.359) received=(850.218,-99.042,-5.364) target=(850.218,-99.042,-5.364) offset=(0.000,0.000,0.000)
+11-28 11:18:28.083 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=1290 clock=1030 p1=(815.056,-121.000,-2.230) p2=(1167.238,-116.022,18.330) separation=352.182
+11-28 11:18:28.084 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=1290 player=1 age=59 local=(809.156,-120.125,1.328) received=(815.056,-121.000,-2.230) target=(815.056,-121.000,-2.230) offset=(0.000,0.000,0.000)
+11-28 11:18:28.251 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=15 sourceTick=1302 localTick=1300 name=KatanaIdle.
+11-28 11:18:28.319 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=14 tick=1304 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:18:28.584 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=1320 clock=1060 p1=(806.491,-116.337,4.679) p2=(1168.232,-116.247,18.314) separation=361.741
+11-28 11:18:28.584 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=1320 player=1 age=5 local=(806.459,-116.524,4.598) received=(806.430,-116.475,4.667) target=(806.430,-116.475,4.667) offset=(0.000,0.000,0.000)
+11-28 11:18:29.083 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=1350 clock=1090 p1=(806.726,-117.944,4.530) p2=(1168.117,-117.792,18.172) separation=361.391
+11-28 11:18:29.084 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=1350 player=1 age=27 local=(806.843,-117.999,4.460) received=(806.726,-117.944,4.530) target=(806.726,-117.944,4.530) offset=(0.000,0.000,0.000)
+11-28 11:18:29.101 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=15 tick=1351 name=KatanaSlash args=-1/1/0/-1.
+11-28 11:18:29.583 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=1380 clock=1120 p1=(807.801,-117.452,4.588) p2=(1099.312,-103.111,16.167) separation=291.510
+11-28 11:18:29.583 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=1380 player=1 age=49 local=(807.904,-117.290,4.538) received=(807.801,-117.452,4.588) target=(807.801,-117.452,4.588) offset=(0.000,0.000,0.000)
+11-28 11:18:30.083 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=1410 clock=1150 p1=(807.342,-115.912,4.709) p2=(1128.615,-121.034,9.706) separation=321.273
+11-28 11:18:30.084 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=1410 player=1 age=22 local=(807.324,-115.870,4.647) received=(807.342,-115.912,4.709) target=(807.342,-115.912,4.709) offset=(0.000,0.000,0.000)
+11-28 11:18:30.234 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=16 sourceTick=1420 localTick=1419 name=KatanaIdle.
+11-28 11:18:30.317 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=16 tick=1424 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:18:30.583 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=1440 clock=1180 p1=(806.429,-116.475,4.667) p2=(1141.232,-116.247,18.314) separation=334.802
+11-28 11:18:30.584 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=1440 player=1 age=43 local=(806.423,-116.574,4.658) received=(806.430,-116.475,4.667) target=(806.430,-116.475,4.667) offset=(0.000,0.000,0.000)
+11-28 11:18:31.084 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=1470 clock=1210 p1=(806.832,-118.022,4.523) p2=(1141.117,-117.792,18.172) separation=334.285
+11-28 11:18:31.084 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=1470 player=1 age=18 local=(806.859,-118.022,4.523) received=(806.832,-118.022,4.523) target=(806.832,-118.022,4.523) offset=(0.000,0.000,0.000)
+11-28 11:18:31.584 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=1500 clock=1240 p1=(807.841,-117.345,4.598) p2=(1139.995,-117.507,18.210) separation=332.154
+11-28 11:18:31.584 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=1500 player=1 age=45 local=(807.897,-117.234,4.608) received=(807.841,-117.345,4.598) target=(807.841,-117.345,4.598) offset=(0.000,0.000,0.000)
+11-28 11:18:32.083 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=1530 clock=1270 p1=(807.341,-115.912,4.709) p2=(1140.305,-115.951,18.335) separation=332.963
+11-28 11:18:32.083 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=1530 player=1 age=11 local=(807.272,-115.853,4.713) received=(807.246,-115.853,4.713) target=(807.246,-115.853,4.713) offset=(0.000,0.000,0.000)
+11-28 11:18:32.183 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=17 sourceTick=1538 localTick=1536 name=KatanaIdle.
+11-28 11:18:32.284 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=17 tick=1542 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:18:32.583 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=1560 clock=1300 p1=(806.396,-116.574,4.658) p2=(1141.277,-116.335,18.307) separation=334.881
+11-28 11:18:32.583 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=1560 player=1 age=39 local=(806.415,-116.728,4.643) received=(806.396,-116.574,4.658) target=(806.396,-116.574,4.658) offset=(0.000,0.000,0.000)
+11-28 11:18:33.084 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=1590 clock=1330 p1=(806.796,-117.999,4.525) p2=(1141.054,-117.864,18.165) separation=334.258
+11-28 11:18:33.084 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=1590 player=1 age=13 local=(807.002,-118.068,4.518) received=(806.908,-118.056,4.520) target=(806.908,-118.056,4.520) offset=(0.000,0.000,0.000)
+11-28 11:18:33.583 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=1620 clock=1360 p1=(807.870,-117.234,4.609) p2=(1139.946,-117.405,18.220) separation=332.075
+11-28 11:18:33.584 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=1620 player=1 age=43 local=(807.947,-117.066,4.623) received=(807.871,-117.234,4.609) target=(807.871,-117.234,4.609) offset=(0.000,0.000,0.000)
+11-28 11:18:34.083 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=1650 clock=1390 p1=(807.277,-115.870,4.712) p2=(1140.372,-115.891,18.339) separation=333.095
+11-28 11:18:34.084 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=1650 player=1 age=14 local=(807.212,-115.826,4.715) received=(807.186,-115.832,4.715) target=(807.186,-115.832,4.715) offset=(0.000,0.000,0.000)
+11-28 11:18:34.183 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=18 sourceTick=1656 localTick=1656 name=KatanaIdle.
+11-28 11:18:34.251 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=18 tick=1660 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:18:34.583 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=1680 clock=1420 p1=(806.371,-116.675,4.649) p2=(1141.317,-116.428,18.299) separation=334.947
+11-28 11:18:34.583 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=1680 player=1 age=45 local=(806.361,-116.728,4.644) received=(806.371,-116.675,4.649) target=(806.371,-116.675,4.649) offset=(0.000,0.000,0.000)
+11-28 11:18:35.083 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=1710 clock=1450 p1=(806.987,-118.076,4.519) p2=(1140.986,-117.926,18.159) separation=333.999
+11-28 11:18:35.083 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=1710 player=1 age=18 local=(806.947,-118.068,4.519) received=(806.987,-118.076,4.519) target=(806.987,-118.076,4.519) offset=(0.000,0.000,0.000)
+11-28 11:18:35.584 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=1740 clock=1480 p1=(807.889,-117.122,4.619) p2=(1139.906,-117.298,18.230) separation=332.017
+11-28 11:18:35.585 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=1740 player=1 age=48 local=(807.893,-117.066,4.624) received=(807.889,-117.122,4.619) target=(807.889,-117.122,4.619) offset=(0.000,0.000,0.000)
+11-28 11:18:36.084 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=1770 clock=1510 p1=(807.158,-115.826,4.716) p2=(1140.438,-115.842,18.343) separation=333.280
+11-28 11:18:36.084 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=1770 player=1 age=27 local=(807.158,-115.826,4.716) received=(807.158,-115.826,4.716) target=(807.158,-115.826,4.716) offset=(0.000,0.000,0.000)
+11-28 11:18:36.117 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=19 sourceTick=1774 localTick=1772 name=KatanaIdle.
+11-28 11:18:36.218 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=19 tick=1778 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:18:36.583 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=1800 clock=1540 p1=(806.361,-116.728,4.644) p2=(1141.350,-116.527,18.290) separation=334.989
+11-28 11:18:36.583 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=1800 player=1 age=4 local=(806.374,-116.953,4.624) received=(806.346,-116.896,4.629) target=(806.346,-116.896,4.629) offset=(0.000,0.000,0.000)
+11-28 11:18:37.084 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=1830 clock=1570 p1=(807.028,-118.080,4.519) p2=(1140.915,-117.975,18.155) separation=333.887
+11-28 11:18:37.084 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=1830 player=1 age=32 local=(807.138,-118.076,4.520) received=(807.028,-118.080,4.519) target=(807.028,-118.080,4.519) offset=(0.000,0.000,0.000)
+11-28 11:18:37.584 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=1860 clock=1600 p1=(807.886,-116.890,4.638) p2=(1139.876,-117.187,18.241) separation=331.990
+11-28 11:18:37.584 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=1860 player=1 age=15 local=(807.906,-116.831,4.642) received=(807.886,-116.890,4.638) target=(807.886,-116.890,4.638) offset=(0.000,0.000,0.000)
+11-28 11:18:38.083 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=1890 clock=1630 p1=(807.130,-115.822,4.716) p2=(1140.501,-115.807,18.345) separation=333.371
+11-28 11:18:38.083 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=1890 player=1 age=45 local=(807.130,-115.822,4.716) received=(807.130,-115.822,4.716) target=(807.130,-115.822,4.716) offset=(0.000,0.000,0.000)
+11-28 11:18:38.102 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=20 sourceTick=1892 localTick=1891 name=KatanaIdle.
+11-28 11:18:38.184 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=20 tick=1896 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:18:38.584 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=1920 clock=1660 p1=(806.349,-116.838,4.634) p2=(1141.376,-116.628,18.281) separation=335.027
+11-28 11:18:38.584 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=1920 player=1 age=16 local=(806.375,-117.010,4.618) received=(806.348,-117.010,4.619) target=(806.348,-117.010,4.619) offset=(0.000,0.000,0.000)
+11-28 11:18:39.083 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=1950 clock=1690 p1=(807.069,-118.080,4.519) p2=(1140.839,-118.010,18.152) separation=333.769
+11-28 11:18:39.083 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=1950 player=1 age=49 local=(807.180,-118.068,4.521) received=(807.069,-118.080,4.519) target=(807.069,-118.080,4.519) offset=(0.000,0.000,0.000)
+11-28 11:18:39.584 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=1980 clock=1720 p1=(807.892,-116.949,4.634) p2=(1139.858,-117.075,18.251) separation=331.966
+11-28 11:18:39.587 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=1980 player=1 age=13 local=(807.894,-116.773,4.647) received=(807.867,-116.773,4.647) target=(807.867,-116.773,4.647) offset=(0.000,0.000,0.000)
+11-28 11:18:40.050 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=21 sourceTick=2010 localTick=2008 name=KatanaIdle.
+11-28 11:18:40.083 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=2010 clock=1750 p1=(807.104,-115.820,4.716) p2=(1140.561,-115.785,18.347) separation=333.457
+11-28 11:18:40.084 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=2010 player=1 age=37 local=(807.008,-115.871,4.713) received=(807.104,-115.820,4.716) target=(807.104,-115.820,4.716) offset=(0.000,0.000,0.000)
+11-28 11:18:40.153 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=21 tick=2014 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:18:40.583 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=2040 clock=1780 p1=(806.346,-116.953,4.624) p2=(1141.393,-116.735,18.271) separation=335.047
+11-28 11:18:40.583 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=2040 player=1 age=7 local=(806.420,-117.182,4.602) received=(806.358,-117.125,4.608) target=(806.358,-117.125,4.608) offset=(0.000,0.000,0.000)
+11-28 11:18:41.083 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=2070 clock=1810 p1=(807.153,-118.068,4.521) p2=(1140.760,-118.029,18.151) separation=333.607
+11-28 11:18:41.083 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=2070 player=1 age=35 local=(807.333,-118.025,4.526) received=(807.153,-118.068,4.521) target=(807.153,-118.068,4.521) offset=(0.000,0.000,0.000)
+11-28 11:18:41.583 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=2100 clock=1840 p1=(807.878,-116.831,4.643) p2=(1139.853,-116.961,18.261) separation=331.975
+11-28 11:18:41.583 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=2100 player=1 age=11 local=(807.873,-116.602,4.660) received=(807.837,-116.659,4.656) target=(807.837,-116.659,4.656) offset=(0.000,0.000,0.000)
+11-28 11:18:42.052 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=22 sourceTick=2128 localTick=2128 name=KatanaIdle.
+11-28 11:18:42.084 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=2130 clock=1870 p1=(807.025,-115.841,4.716) p2=(1140.616,-115.775,18.348) separation=333.591
+11-28 11:18:42.084 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=2130 player=1 age=36 local=(806.954,-115.865,4.714) received=(807.025,-115.841,4.716) target=(807.025,-115.841,4.716) offset=(0.000,0.000,0.000)
+11-28 11:18:42.118 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=22 tick=2132 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:18:42.584 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=2160 clock=1900 p1=(806.352,-117.067,4.613) p2=(1141.400,-116.849,18.261) separation=335.049
+11-28 11:18:42.585 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=2160 player=1 age=56 local=(806.366,-117.182,4.603) received=(806.352,-117.067,4.613) target=(806.352,-117.067,4.613) offset=(0.000,0.000,0.000)
+11-28 11:18:43.083 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=2190 clock=1930 p1=(807.279,-118.025,4.527) p2=(1140.677,-118.033,18.151) separation=333.398
+11-28 11:18:43.083 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=2190 player=1 age=26 local=(807.279,-118.025,4.527) received=(807.279,-118.025,4.527) target=(807.279,-118.025,4.527) offset=(0.000,0.000,0.000)
+11-28 11:18:43.583 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=2220 clock=1960 p1=(807.854,-116.715,4.652) p2=(1139.860,-116.843,18.270) separation=332.007
+11-28 11:18:43.583 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=2220 player=1 age=1 local=(807.819,-116.602,4.660) received=(807.798,-116.547,4.665) target=(807.798,-116.547,4.665) offset=(0.000,0.000,0.000)
+11-28 11:18:44.150 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=2250 clock=1990 p1=(807.130,-115.822,4.716) p2=(1140.643,-115.773,18.348) separation=333.513
+11-28 11:18:44.151 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=23 sourceTick=2246 localTick=2250 name=KatanaIdle.
+11-28 11:18:44.152 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=2250 player=1 age=4 local=(807.013,-115.793,4.719) received=(807.025,-115.841,4.716) target=(807.025,-115.841,4.716) offset=(0.000,0.000,0.000)
+11-28 11:18:44.154 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=23 tick=2250 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:18:44.650 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=2280 clock=2020 p1=(806.346,-116.896,4.629) p2=(1141.399,-116.963,18.251) separation=335.053
+11-28 11:18:44.650 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=2280 player=1 age=12 local=(806.378,-117.067,4.613) received=(806.352,-117.067,4.613) target=(806.352,-117.067,4.613) offset=(0.000,0.000,0.000)
+11-28 11:18:45.150 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=2310 clock=2050 p1=(807.111,-118.076,4.520) p2=(1140.594,-118.022,18.153) separation=333.483
+11-28 11:18:45.151 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=2310 player=1 age=43 local=(807.222,-118.057,4.523) received=(807.111,-118.076,4.520) target=(807.111,-118.076,4.520) offset=(0.000,0.000,0.000)
+11-28 11:18:45.650 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=2340 clock=2080 p1=(807.867,-116.773,4.647) p2=(1139.880,-116.726,18.279) separation=332.013
+11-28 11:18:45.651 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=2340 player=1 age=20 local=(807.880,-116.715,4.651) received=(807.867,-116.773,4.647) target=(807.867,-116.773,4.647) offset=(0.000,0.000,0.000)
+11-28 11:18:46.117 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=24 sourceTick=2364 localTick=2368 name=KatanaIdle.
+11-28 11:18:46.118 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=24 tick=2368 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:18:46.150 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=2370 clock=2110 p1=(807.075,-115.825,4.716) p2=(1140.721,-115.794,18.348) separation=333.646
+11-28 11:18:46.151 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=2370 player=1 age=45 local=(806.995,-115.871,4.714) received=(807.075,-115.825,4.716) target=(807.075,-115.825,4.716) offset=(0.000,0.000,0.000)
+11-28 11:18:46.651 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=2400 clock=2140 p1=(806.365,-117.182,4.603) p2=(1141.389,-117.078,18.240) separation=335.024
+11-28 11:18:46.651 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=2400 player=1 age=18 local=(806.392,-117.182,4.602) received=(806.365,-117.182,4.603) target=(806.365,-117.182,4.603) offset=(0.000,0.000,0.000)
+11-28 11:18:47.150 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=2430 clock=2170 p1=(807.195,-118.057,4.523) p2=(1140.510,-117.996,18.157) separation=333.315
+11-28 11:18:47.150 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=2430 player=1 age=47 local=(807.306,-118.025,4.527) received=(807.195,-118.057,4.523) target=(807.195,-118.057,4.523) offset=(0.000,0.000,0.000)
+11-28 11:18:47.650 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=2460 clock=2200 p1=(807.819,-116.602,4.660) p2=(1139.909,-116.612,18.288) separation=332.091
+11-28 11:18:47.650 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=2460 player=1 age=14 local=(807.845,-116.602,4.660) received=(807.819,-116.602,4.660) target=(807.819,-116.602,4.660) offset=(0.000,0.000,0.000)
+11-28 11:18:48.084 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=25 sourceTick=2482 localTick=2486 name=KatanaIdle.
+11-28 11:18:48.085 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=25 tick=2486 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:18:48.150 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=2490 clock=2230 p1=(806.882,-115.903,4.712) p2=(1140.865,-115.856,18.344) separation=333.983
+11-28 11:18:48.151 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=2490 player=1 age=29 local=(806.855,-115.932,4.710) received=(806.882,-115.903,4.712) target=(806.882,-115.903,4.712) offset=(0.000,0.000,0.000)
+11-28 11:18:48.651 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=2520 clock=2260 p1=(806.358,-117.125,4.608) p2=(1141.371,-117.192,18.229) separation=335.013
+11-28 11:18:48.651 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=2520 player=1 age=6 local=(806.414,-117.295,4.592) received=(806.388,-117.295,4.592) target=(806.388,-117.295,4.592) offset=(0.000,0.000,0.000)
+11-28 11:18:49.150 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=2550 clock=2290 p1=(807.321,-118.004,4.530) p2=(1140.426,-117.957,18.162) separation=333.105
+11-28 11:18:49.150 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=2550 player=1 age=25 local=(807.389,-117.980,4.532) received=(807.321,-118.004,4.530) target=(807.321,-118.004,4.530) offset=(0.000,0.000,0.000)
+11-28 11:18:49.650 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=2580 clock=2320 p1=(807.798,-116.547,4.665) p2=(1139.949,-116.500,18.297) separation=332.151
+11-28 11:18:49.650 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=2580 player=1 age=29 local=(807.802,-116.492,4.668) received=(807.798,-116.547,4.665) target=(807.798,-116.547,4.665) offset=(0.000,0.000,0.000)
+11-28 11:18:50.051 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=26 sourceTick=2600 localTick=2604 name=KatanaIdle.
+11-28 11:18:50.052 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=26 tick=2604 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:18:50.149 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=2610 clock=2350 p1=(806.827,-115.932,4.711) p2=(1140.958,-115.911,18.341) separation=334.131
+11-28 11:18:50.150 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=2610 player=1 age=45 local=(806.787,-115.983,4.707) received=(806.827,-115.932,4.711) target=(806.827,-115.932,4.711) offset=(0.000,0.000,0.000)
+11-28 11:18:50.651 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=2640 clock=2380 p1=(806.388,-117.295,4.592) p2=(1141.345,-117.304,18.219) separation=334.958
+11-28 11:18:50.652 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=2640 player=1 age=5 local=(806.443,-117.406,4.581) received=(806.417,-117.406,4.581) target=(806.417,-117.406,4.581) offset=(0.000,0.000,0.000)
+11-28 11:18:51.151 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=2670 clock=2410 p1=(807.403,-117.954,4.536) p2=(1140.344,-117.907,18.167) separation=332.940
+11-28 11:18:51.151 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=2670 player=1 age=31 local=(807.470,-117.924,4.539) received=(807.403,-117.954,4.536) target=(807.403,-117.954,4.536) offset=(0.000,0.000,0.000)
+11-28 11:18:51.650 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=2700 clock=2440 p1=(807.751,-116.439,4.673) p2=(1139.996,-116.392,18.304) separation=332.245
+11-28 11:18:51.651 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=2700 player=1 age=33 local=(807.751,-116.387,4.676) received=(807.751,-116.439,4.673) target=(807.751,-116.439,4.673) offset=(0.000,0.000,0.000)
+11-28 11:18:52.000 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=27 sourceTick=2718 localTick=2721 name=KatanaIdle.
+11-28 11:18:52.017 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=27 tick=2722 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:18:52.150 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=2730 clock=2470 p1=(806.760,-115.983,4.707) p2=(1141.015,-115.963,18.337) separation=334.255
+11-28 11:18:52.151 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=2730 player=1 age=46 local=(806.729,-116.070,4.700) received=(806.760,-115.983,4.707) target=(806.760,-115.983,4.707) offset=(0.000,0.000,0.000)
+11-28 11:18:52.649 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=2760 clock=2500 p1=(806.417,-117.406,4.581) p2=(1141.313,-117.413,18.208) separation=334.896
+11-28 11:18:52.650 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=2760 player=1 age=46 local=(806.528,-117.565,4.565) received=(806.417,-117.406,4.581) target=(806.417,-117.406,4.581) offset=(0.000,0.000,0.000)
+11-28 11:18:53.150 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=2790 clock=2530 p1=(807.403,-117.954,4.536) p2=(1140.264,-117.845,18.174) separation=332.861
+11-28 11:18:53.150 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=2790 player=1 age=57 local=(807.613,-117.820,4.550) received=(807.403,-117.954,4.536) target=(807.403,-117.954,4.536) offset=(0.000,0.000,0.000)
+11-28 11:18:53.650 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=2820 clock=2560 p1=(807.725,-116.387,4.676) p2=(1140.050,-116.289,18.312) separation=332.325
+11-28 11:18:53.650 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=2820 player=1 age=42 local=(807.692,-116.240,4.686) received=(807.725,-116.387,4.676) target=(807.725,-116.387,4.676) offset=(0.000,0.000,0.000)
+11-28 11:18:53.984 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=28 tick=2840 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:18:54.001 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=28 sourceTick=2836 localTick=2841 name=KatanaIdle.
+11-28 11:18:54.150 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=2850 clock=2590 p1=(806.703,-116.039,4.703) p2=(1141.073,-116.023,18.333) separation=334.370
+11-28 11:18:54.151 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=2850 player=1 age=43 local=(806.674,-116.070,4.701) received=(806.703,-116.039,4.703) target=(806.703,-116.039,4.703) offset=(0.000,0.000,0.000)
+11-28 11:18:54.651 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=2880 clock=2620 p1=(806.474,-117.565,4.566) p2=(1141.273,-117.518,18.198) separation=334.799
+11-28 11:18:54.652 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=2880 player=1 age=31 local=(806.474,-117.565,4.566) received=(806.474,-117.565,4.566) target=(806.474,-117.565,4.566) offset=(0.000,0.000,0.000)
+11-28 11:18:55.152 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=2910 clock=2650 p1=(807.521,-117.857,4.546) p2=(1140.188,-117.773,18.182) separation=332.667
+11-28 11:18:55.153 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=2910 player=1 age=48 local=(807.559,-117.820,4.551) received=(807.521,-117.857,4.546) target=(807.521,-117.857,4.546) offset=(0.000,0.000,0.000)
+11-28 11:18:55.651 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=2940 clock=2680 p1=(807.697,-116.336,4.680) p2=(1140.109,-116.193,18.319) separation=332.411
+11-28 11:18:55.652 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=2940 player=1 age=59 local=(807.638,-116.240,4.687) received=(807.697,-116.336,4.680) target=(807.697,-116.336,4.680) offset=(0.000,0.000,0.000)
+11-28 11:18:55.933 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=29 sourceTick=2954 localTick=2957 name=KatanaIdle.
+11-28 11:18:55.952 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=29 tick=2958 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:18:56.150 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=2970 clock=2710 p1=(806.674,-116.070,4.701) p2=(1141.129,-116.091,18.327) separation=334.454
+11-28 11:18:56.151 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=2970 player=1 age=56 local=(806.592,-116.213,4.689) received=(806.674,-116.070,4.701) target=(806.674,-116.070,4.701) offset=(0.000,0.000,0.000)
+11-28 11:18:56.650 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=3000 clock=2740 p1=(806.474,-117.565,4.566) p2=(1141.227,-117.617,18.189) separation=334.753
+11-28 11:18:56.650 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=3000 player=1 age=6 local=(806.600,-117.755,4.547) received=(806.545,-117.711,4.552) target=(806.545,-117.711,4.552) offset=(0.000,0.000,0.000)
+11-28 11:18:57.150 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=3030 clock=2770 p1=(807.629,-117.739,4.559) p2=(1140.117,-117.692,18.191) separation=332.488
+11-28 11:18:57.151 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=3030 player=1 age=27 local=(807.722,-117.650,4.568) received=(807.629,-117.739,4.559) target=(807.629,-117.739,4.559) offset=(0.000,0.000,0.000)
+11-28 11:18:57.534 22097 22142 I SF2LAN-NATIVE: LAN action timing: player=1 seq=30 name=KatanaStepBack age=0 period=3 start=3 requested=-1 actual=3 fresh=13 relative=0.
+11-28 11:18:57.534 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=30 sourceTick=3050 localTick=3053 name=KatanaStepBack.
+11-28 11:18:57.651 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=3060 clock=2800 p1=(796.399,-113.514,4.996) p2=(1140.172,-116.103,18.325) separation=343.773
+11-28 11:18:57.651 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=3060 player=1 age=29 local=(791.306,-112.126,4.872) received=(796.399,-113.514,4.996) target=(796.399,-113.514,4.996) offset=(0.000,0.000,0.000)
+11-28 11:18:57.917 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=30 tick=3076 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:18:58.151 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=3090 clock=2830 p1=(743.868,-116.414,4.656) p2=(1141.182,-116.166,18.321) separation=397.314
+11-28 11:18:58.151 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=3090 player=1 age=46 local=(742.855,-116.279,4.627) received=(743.868,-116.414,4.656) target=(743.868,-116.414,4.656) offset=(0.000,0.000,0.000)
+11-28 11:18:58.335 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=31 sourceTick=3096 localTick=3101 name=KatanaIdle.
+11-28 11:18:58.651 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=3120 clock=2860 p1=(740.419,-116.475,4.674) p2=(1141.174,-117.709,18.180) separation=400.755
+11-28 11:18:58.651 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=3120 player=1 age=22 local=(740.455,-116.475,4.669) received=(740.419,-116.475,4.674) target=(740.419,-116.475,4.674) offset=(0.000,0.000,0.000)
+11-28 11:18:59.150 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=3150 clock=2890 p1=(740.750,-117.973,4.534) p2=(1140.052,-117.603,18.200) separation=399.302
+11-28 11:18:59.151 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=3150 player=1 age=33 local=(740.786,-117.973,4.529) received=(740.750,-117.973,4.534) target=(740.750,-117.973,4.534) offset=(0.000,0.000,0.000)
+11-28 11:18:59.585 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=31 tick=3176 name=KatanaStepBack args=-1/1/0/-1.
+11-28 11:18:59.652 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=3180 clock=2920 p1=(741.791,-117.452,4.595) p2=(1146.373,-114.720,18.601) separation=404.582
+11-28 11:18:59.652 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=3180 player=1 age=11 local=(741.867,-117.345,4.600) received=(741.847,-117.290,4.610) target=(741.847,-117.290,4.610) offset=(0.000,0.000,0.000)
+11-28 11:19:00.151 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=3210 clock=2950 p1=(741.331,-115.912,4.716) p2=(1203.555,-116.347,18.292) separation=462.224
+11-28 11:19:00.152 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=3210 player=1 age=42 local=(741.334,-115.889,4.712) received=(741.331,-115.912,4.716) target=(741.331,-115.912,4.716) offset=(0.000,0.000,0.000)
+11-28 11:19:00.283 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=32 sourceTick=3214 localTick=3218 name=KatanaIdle.
+11-28 11:19:00.351 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=32 tick=3222 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:19:00.651 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=3240 clock=2980 p1=(740.386,-116.574,4.665) p2=(1207.288,-116.335,18.314) separation=466.901
+11-28 11:19:00.651 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=3240 player=1 age=27 local=(740.399,-116.624,4.660) received=(740.386,-116.574,4.665) target=(740.386,-116.574,4.665) offset=(0.000,0.000,0.000)
+11-28 11:19:01.150 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=3270 clock=3010 p1=(740.786,-117.999,4.532) p2=(1207.064,-117.864,18.172) separation=466.279
+11-28 11:19:01.151 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=3270 player=1 age=39 local=(740.886,-118.041,4.528) received=(740.786,-117.999,4.532) target=(740.786,-117.999,4.532) offset=(0.000,0.000,0.000)
+11-28 11:19:01.452 22097 22142 I SF2LAN-NATIVE: LAN action timing: player=1 seq=33 name=KatanaStepBack age=1 period=3 start=3 requested=-1 actual=3 fresh=2 relative=0.
+11-28 11:19:01.452 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=33 sourceTick=3285 localTick=3288 name=KatanaStepBack.
+11-28 11:19:01.651 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=3300 clock=3040 p1=(719.748,-110.629,4.719) p2=(1205.956,-117.405,18.227) separation=486.207
+11-28 11:19:01.651 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=3300 player=1 age=42 local=(711.731,-108.597,4.356) received=(719.748,-110.629,4.719) target=(719.748,-110.629,4.719) offset=(0.000,0.000,0.000)
+11-28 11:19:02.151 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=3330 clock=3070 p1=(675.622,-116.029,4.661) p2=(1206.382,-115.891,18.346) separation=530.761
+11-28 11:19:02.151 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=3330 player=1 age=22 local=(675.115,-115.877,4.710) received=(675.622,-116.029,4.661) target=(675.622,-116.029,4.661) offset=(0.000,0.000,0.000)
+11-28 11:19:02.233 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=34 sourceTick=3331 localTick=3335 name=KatanaIdle.
+11-28 11:19:02.317 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=33 tick=3340 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:19:02.651 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=3360 clock=3100 p1=(674.362,-116.624,4.668) p2=(1207.328,-116.428,18.306) separation=532.965
+11-28 11:19:02.651 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=3360 player=1 age=0 local=(674.369,-116.782,4.648) received=(674.328,-116.838,4.648) target=(674.328,-116.838,4.648) offset=(0.000,0.000,0.000)
+11-28 11:19:03.149 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=3390 clock=3130 p1=(674.927,-118.068,4.533) p2=(1206.997,-117.926,18.166) separation=532.070
+11-28 11:19:03.150 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=3390 player=1 age=32 local=(675.002,-118.076,4.527) received=(674.927,-118.068,4.533) target=(674.927,-118.068,4.533) offset=(0.000,0.000,0.000)
+11-28 11:19:03.352 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=34 tick=3402 name=KatanaStepBack args=-1/1/0/-1.
+11-28 11:19:03.650 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=3420 clock=3160 p1=(675.861,-117.179,4.628) p2=(1247.033,-107.312,17.481) separation=571.172
+11-28 11:19:03.650 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=3420 player=1 age=5 local=(675.909,-117.008,4.637) received=(675.873,-117.008,4.643) target=(675.873,-117.008,4.643) offset=(0.000,0.000,0.000)
+11-28 11:19:04.117 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=35 tick=3448 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:19:04.150 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=3450 clock=3190 p1=(675.137,-115.826,4.729) p2=(1272.775,-115.788,18.373) separation=597.638
+11-28 11:19:04.150 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=3450 player=1 age=29 local=(675.146,-115.822,4.724) received=(675.137,-115.826,4.729) target=(675.137,-115.826,4.729) offset=(0.000,0.000,0.000)
+11-28 11:19:04.184 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=35 sourceTick=3449 localTick=3452 name=KatanaIdle.
+11-28 11:19:04.652 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=3480 clock=3220 p1=(674.340,-116.728,4.658) p2=(1273.410,-117.078,18.254) separation=599.069
+11-28 11:19:04.652 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=3480 player=1 age=8 local=(674.380,-116.953,4.637) received=(674.326,-116.896,4.643) target=(674.326,-116.896,4.643) offset=(0.000,0.000,0.000)
+11-28 11:19:05.151 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=3510 clock=3250 p1=(675.007,-118.080,4.533) p2=(1272.530,-117.996,18.171) separation=597.523
+11-28 11:19:05.151 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=3510 player=1 age=28 local=(675.145,-118.076,4.533) received=(675.007,-118.080,4.533) target=(675.007,-118.080,4.533) offset=(0.000,0.000,0.000)
+11-28 11:19:05.234 22097 22142 I SF2LAN-NATIVE: LAN action timing: player=1 seq=36 name=KatanaStepBack age=0 period=3 start=3 requested=-1 actual=3 fresh=7 relative=0.
+11-28 11:19:05.234 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=36 sourceTick=3512 localTick=3515 name=KatanaStepBack.
+11-28 11:19:05.650 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=3540 clock=3280 p1=(626.180,-109.735,4.088) p2=(1271.930,-116.612,18.302) separation=645.750
+11-28 11:19:05.651 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=3540 player=1 age=3 local=(618.322,-113.450,4.465) received=(618.449,-113.450,4.470) target=(618.449,-113.450,4.470) offset=(0.000,0.000,0.000)
+11-28 11:19:06.034 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=37 sourceTick=3558 localTick=3563 name=KatanaIdle.
+11-28 11:19:06.085 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=36 tick=3566 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:19:06.151 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=3570 clock=3310 p1=(608.701,-116.010,4.726) p2=(1272.885,-115.856,18.358) separation=664.185
+11-28 11:19:06.151 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=3570 player=1 age=26 local=(608.701,-116.010,4.726) received=(608.701,-116.010,4.726) target=(608.701,-116.010,4.726) offset=(0.000,0.000,0.000)
+11-28 11:19:06.650 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=3600 clock=3340 p1=(608.370,-117.351,4.607) p2=(1273.392,-117.192,18.243) separation=665.021
+11-28 11:19:06.650 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=3600 player=1 age=2 local=(608.403,-117.460,4.597) received=(608.443,-117.565,4.587) target=(608.443,-117.565,4.587) offset=(0.000,0.000,0.000)
+11-28 11:19:07.151 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=3630 clock=3370 p1=(609.452,-117.892,4.563) p2=(1272.446,-117.957,18.175) separation=662.994
+11-28 11:19:07.151 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=3630 player=1 age=18 local=(609.452,-117.892,4.563) received=(609.452,-117.892,4.563) target=(609.452,-117.892,4.563) offset=(0.000,0.000,0.000)
+11-28 11:19:07.152 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=37 tick=3630 name=KatanaStepBack args=-1/1/0/-1.
+11-28 11:19:07.650 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=3660 clock=3400 p1=(609.694,-116.387,4.697) p2=(1333.671,-115.715,18.270) separation=723.977
+11-28 11:19:07.650 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=3660 player=1 age=45 local=(609.666,-116.336,4.701) received=(609.694,-116.387,4.697) target=(609.694,-116.387,4.697) offset=(0.000,0.000,0.000)
+11-28 11:19:07.918 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=38 tick=3676 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:19:07.983 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=38 sourceTick=3676 localTick=3680 name=KatanaIdle.
+11-28 11:19:08.150 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=3690 clock=3430 p1=(608.643,-116.070,4.721) p2=(1339.213,-116.166,18.342) separation=730.569
+11-28 11:19:08.150 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=3690 player=1 age=21 local=(608.642,-116.103,4.718) received=(608.643,-116.070,4.721) target=(608.643,-116.070,4.721) offset=(0.000,0.000,0.000)
+11-28 11:19:08.651 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=3720 clock=3460 p1=(608.422,-117.513,4.592) p2=(1339.206,-117.709,18.201) separation=730.783
+11-28 11:19:08.652 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=3720 player=1 age=0 local=(608.492,-117.615,4.582) received=(608.489,-117.664,4.577) target=(608.489,-117.664,4.577) offset=(0.000,0.000,0.000)
+11-28 11:19:09.150 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=3750 clock=3490 p1=(609.528,-117.820,4.571) p2=(1338.084,-117.603,18.221) separation=728.556
+11-28 11:19:09.151 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=3750 player=1 age=30 local=(609.591,-117.780,4.575) received=(609.528,-117.820,4.571) target=(609.528,-117.820,4.571) offset=(0.000,0.000,0.000)
+11-28 11:19:09.650 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=3780 clock=3520 p1=(609.666,-116.336,4.701) p2=(1338.269,-116.022,18.351) separation=728.602
+11-28 11:19:09.651 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=3780 player=1 age=1 local=(609.603,-116.194,4.710) received=(609.544,-116.150,4.714) target=(609.544,-116.150,4.714) offset=(0.000,0.000,0.000)
+11-28 11:19:09.885 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=39 tick=3794 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:19:09.967 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=39 sourceTick=3794 localTick=3799 name=KatanaIdle.
+11-28 11:19:10.150 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=3810 clock=3550 p1=(608.587,-116.138,4.716) p2=(1339.263,-116.247,18.335) separation=730.676
+11-28 11:19:10.151 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=3810 player=1 age=27 local=(608.587,-116.138,4.716) received=(608.587,-116.138,4.716) target=(608.587,-116.138,4.716) offset=(0.000,0.000,0.000)
+11-28 11:19:10.650 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=3840 clock=3580 p1=(608.465,-117.615,4.582) p2=(1339.148,-117.792,18.193) separation=730.682
+11-28 11:19:10.650 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=3840 player=1 age=43 local=(608.489,-117.664,4.577) received=(608.465,-117.615,4.582) target=(608.465,-117.615,4.582) offset=(0.000,0.000,0.000)
+11-28 11:19:11.150 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=3870 clock=3610 p1=(609.599,-117.739,4.580) p2=(1338.026,-117.507,18.231) separation=728.427
+11-28 11:19:11.150 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=3870 player=1 age=22 local=(609.599,-117.739,4.580) received=(609.599,-117.739,4.580) target=(609.599,-117.739,4.580) offset=(0.000,0.000,0.000)
+11-28 11:19:11.651 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=3900 clock=3640 p1=(609.576,-116.194,4.711) p2=(1338.336,-115.951,18.356) separation=728.760
+11-28 11:19:11.651 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=3900 player=1 age=53 local=(609.544,-116.150,4.714) received=(609.576,-116.194,4.711) target=(609.576,-116.194,4.711) offset=(0.000,0.000,0.000)
+11-28 11:19:11.852 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=40 tick=3912 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:19:11.917 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=40 sourceTick=3912 localTick=3916 name=KatanaIdle.
+11-28 11:19:12.150 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=3930 clock=3670 p1=(608.534,-116.213,4.710) p2=(1339.308,-116.335,18.328) separation=730.774
+11-28 11:19:12.150 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=3930 player=1 age=24 local=(608.535,-116.253,4.706) received=(608.534,-116.213,4.710) target=(608.534,-116.213,4.710) offset=(0.000,0.000,0.000)
+11-28 11:19:12.652 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=3960 clock=3700 p1=(608.489,-117.664,4.577) p2=(1339.085,-117.864,18.186) separation=730.596
+11-28 11:19:12.652 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=3960 player=1 age=54 local=(608.596,-117.798,4.564) received=(608.489,-117.664,4.577) target=(608.489,-117.664,4.577) offset=(0.000,0.000,0.000)
+11-28 11:19:13.151 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=3990 clock=3730 p1=(609.663,-117.650,4.589) p2=(1337.976,-117.405,18.241) separation=728.313
+11-28 11:19:13.152 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=3990 player=1 age=33 local=(609.720,-117.603,4.594) received=(609.663,-117.650,4.589) target=(609.663,-117.650,4.589) offset=(0.000,0.000,0.000)
+11-28 11:19:13.650 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=4020 clock=3760 p1=(609.544,-116.150,4.714) p2=(1338.403,-115.891,18.360) separation=728.859
+11-28 11:19:13.652 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=4020 player=1 age=6 local=(609.472,-116.032,4.721) received=(609.445,-116.032,4.722) target=(609.445,-116.032,4.722) offset=(0.000,0.000,0.000)
+11-28 11:19:13.818 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=41 tick=4030 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:19:13.867 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=41 sourceTick=4030 localTick=4033 name=KatanaIdle.
+11-28 11:19:14.151 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=4050 clock=3790 p1=(608.508,-116.253,4.707) p2=(1339.348,-116.428,18.320) separation=730.840
+11-28 11:19:14.152 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=4050 player=1 age=37 local=(608.439,-116.382,4.696) received=(608.508,-116.253,4.707) target=(608.508,-116.253,4.707) offset=(0.000,0.000,0.000)
+11-28 11:19:14.649 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=4080 clock=3820 p1=(608.630,-117.876,4.557) p2=(1339.017,-117.926,18.180) separation=730.387
+11-28 11:19:14.650 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=4080 player=1 age=16 local=(608.662,-117.911,4.554) received=(608.630,-117.876,4.557) target=(608.630,-117.876,4.557) offset=(0.000,0.000,0.000)
+11-28 11:19:15.150 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=4110 clock=3850 p1=(609.693,-117.603,4.594) p2=(1337.937,-117.298,18.251) separation=728.243
+11-28 11:19:15.150 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=4110 player=1 age=42 local=(609.770,-117.452,4.609) received=(609.693,-117.603,4.594) target=(609.693,-117.603,4.594) offset=(0.000,0.000,0.000)
+11-28 11:19:15.650 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=4140 clock=3880 p1=(609.445,-116.032,4.722) p2=(1338.469,-115.842,18.364) separation=729.024
+11-28 11:19:15.650 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=4140 player=1 age=42 local=(609.344,-115.938,4.728) received=(609.445,-116.032,4.722) target=(609.445,-116.032,4.722) offset=(0.000,0.000,0.000)
+11-28 11:19:15.785 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=42 tick=4148 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:19:15.834 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=42 sourceTick=4148 localTick=4151 name=KatanaIdle.
+11-28 11:19:16.150 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=4170 clock=3910 p1=(608.484,-116.294,4.703) p2=(1339.382,-116.527,18.311) separation=730.898
+11-28 11:19:16.150 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=4170 player=1 age=14 local=(608.481,-116.475,4.686) received=(608.418,-116.428,4.692) target=(608.418,-116.428,4.692) offset=(0.000,0.000,0.000)
+11-28 11:19:16.651 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=4200 clock=3940 p1=(608.630,-117.876,4.557) p2=(1338.946,-117.975,18.176) separation=730.316
+11-28 11:19:16.651 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=4200 player=1 age=47 local=(608.812,-117.973,4.547) received=(608.630,-117.876,4.557) target=(608.630,-117.876,4.557) offset=(0.000,0.000,0.000)
+11-28 11:19:17.152 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=4230 clock=3970 p1=(609.792,-117.399,4.614) p2=(1337.907,-117.187,18.261) separation=728.115
+11-28 11:19:17.152 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=4230 player=1 age=18 local=(609.893,-117.345,4.618) received=(609.792,-117.399,4.614) target=(609.792,-117.399,4.614) offset=(0.000,0.000,0.000)
+11-28 11:19:17.651 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=4260 clock=4000 p1=(609.378,-115.966,4.726) p2=(1338.532,-115.807,18.366) separation=729.155
+11-28 11:19:17.651 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=4260 player=1 age=49 local=(609.361,-115.889,4.730) received=(609.378,-115.966,4.726) target=(609.378,-115.966,4.726) offset=(0.000,0.000,0.000)
+11-28 11:19:17.752 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=43 tick=4266 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:19:17.820 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=43 sourceTick=4266 localTick=4270 name=KatanaIdle.
+11-28 11:19:18.151 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=4290 clock=4030 p1=(608.399,-116.475,4.688) p2=(1339.407,-116.628,18.302) separation=731.008
+11-28 11:19:18.151 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=4290 player=1 age=27 local=(608.408,-116.524,4.683) received=(608.399,-116.475,4.688) target=(608.399,-116.475,4.688) offset=(0.000,0.000,0.000)
+11-28 11:19:18.650 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=4320 clock=4060 p1=(608.662,-117.911,4.554) p2=(1338.870,-118.010,18.173) separation=730.208
+11-28 11:19:18.651 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=4320 player=1 age=2 local=(608.792,-117.999,4.545) received=(608.801,-118.022,4.544) target=(608.801,-118.022,4.544) offset=(0.000,0.000,0.000)
+11-28 11:19:19.151 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=4350 clock=4090 p1=(609.810,-117.345,4.619) p2=(1337.889,-117.075,18.271) separation=728.079
+11-28 11:19:19.151 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=4350 player=1 age=27 local=(609.853,-117.290,4.624) received=(609.810,-117.345,4.619) target=(609.810,-117.345,4.619) offset=(0.000,0.000,0.000)
+11-28 11:19:19.652 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=4380 clock=4120 p1=(609.344,-115.938,4.728) p2=(1338.592,-115.785,18.368) separation=729.248
+11-28 11:19:19.652 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=4380 player=1 age=2 local=(609.273,-115.870,4.733) received=(609.246,-115.870,4.733) target=(609.246,-115.870,4.733) offset=(0.000,0.000,0.000)
+11-28 11:19:19.718 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=44 tick=4384 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:19:19.754 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=44 sourceTick=4384 localTick=4386 name=KatanaIdle.
+11-28 11:19:20.151 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=4410 clock=4150 p1=(608.366,-116.574,4.679) p2=(1339.424,-116.735,18.292) separation=731.058
+11-28 11:19:20.152 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=4410 player=1 age=32 local=(608.358,-116.728,4.664) received=(608.366,-116.574,4.679) target=(608.366,-116.574,4.679) offset=(0.000,0.000,0.000)
+11-28 11:19:20.651 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=4440 clock=4180 p1=(608.729,-117.973,4.548) p2=(1338.790,-118.029,18.172) separation=730.061
+11-28 11:19:20.652 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=4440 player=1 age=10 local=(608.944,-118.068,4.540) received=(608.839,-118.041,4.542) target=(608.839,-118.041,4.542) offset=(0.000,0.000,0.000)
+11-28 11:19:21.152 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=4470 clock=4210 p1=(609.840,-117.234,4.629) p2=(1337.884,-116.961,18.281) separation=728.044
+11-28 11:19:21.152 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=4470 player=1 age=34 local=(609.890,-117.066,4.644) received=(609.840,-117.234,4.629) target=(609.840,-117.234,4.629) offset=(0.000,0.000,0.000)
+11-28 11:19:21.650 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=4500 clock=4240 p1=(609.185,-115.841,4.735) p2=(1338.647,-115.775,18.369) separation=729.463
+11-28 11:19:21.651 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=4500 player=1 age=16 local=(609.155,-115.826,4.736) received=(609.185,-115.841,4.735) target=(609.185,-115.841,4.735) offset=(0.000,0.000,0.000)
+11-28 11:19:21.683 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=45 tick=4502 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:19:21.751 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=45 sourceTick=4502 localTick=4506 name=KatanaIdle.
+11-28 11:19:22.151 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=4530 clock=4270 p1=(608.352,-116.624,4.675) p2=(1339.431,-116.849,18.282) separation=731.080
+11-28 11:19:22.151 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=4530 player=1 age=41 local=(608.357,-116.728,4.664) received=(608.352,-116.624,4.675) target=(608.352,-116.624,4.675) offset=(0.000,0.000,0.000)
+11-28 11:19:22.684 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=4560 clock=4300 p1=(608.956,-118.076,4.540) p2=(1338.709,-118.033,18.172) separation=729.752
+11-28 11:19:22.685 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=4560 player=1 age=32 local=(608.943,-118.068,4.540) received=(608.956,-118.076,4.540) target=(608.956,-118.076,4.540) offset=(0.000,0.000,0.000)
+11-28 11:19:23.183 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=4590 clock=4330 p1=(609.858,-117.122,4.640) p2=(1337.892,-116.843,18.291) separation=728.034
+11-28 11:19:23.184 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=4590 player=1 age=5 local=(609.889,-117.066,4.644) received=(609.861,-116.949,4.654) target=(609.861,-116.949,4.654) offset=(0.000,0.000,0.000)
+11-28 11:19:23.683 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=4620 clock=4360 p1=(609.155,-115.832,4.736) p2=(1338.674,-115.773,18.369) separation=729.519
+11-28 11:19:23.684 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=4620 player=1 age=12 local=(609.154,-115.826,4.736) received=(609.073,-115.820,4.737) target=(609.073,-115.820,4.737) offset=(0.000,0.000,0.000)
+11-28 11:19:23.684 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=46 tick=4620 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:19:23.734 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=46 sourceTick=4620 localTick=4623 name=KatanaIdle.
+11-28 11:19:24.184 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=4650 clock=4390 p1=(608.318,-116.838,4.655) p2=(1339.430,-116.963,18.272) separation=731.112
+11-28 11:19:24.184 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=4650 player=1 age=46 local=(608.316,-116.896,4.650) received=(608.318,-116.838,4.655) target=(608.318,-116.838,4.655) offset=(0.000,0.000,0.000)
+11-28 11:19:24.684 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=4680 clock=4420 p1=(608.957,-118.076,4.540) p2=(1338.625,-118.022,18.174) separation=729.668
+11-28 11:19:24.684 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=4680 player=1 age=55 local=(609.038,-118.080,4.540) received=(608.956,-118.076,4.540) target=(608.956,-118.076,4.540) offset=(0.000,0.000,0.000)
+11-28 11:19:25.183 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=4710 clock=4450 p1=(609.861,-116.949,4.654) p2=(1337.911,-116.726,18.300) separation=728.050
+11-28 11:19:25.184 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=4710 player=1 age=46 local=(609.856,-116.890,4.659) received=(609.861,-116.949,4.654) target=(609.861,-116.949,4.654) offset=(0.000,0.000,0.000)
+11-28 11:19:25.652 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=47 tick=4738 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:19:25.684 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=4740 clock=4480 p1=(609.044,-115.825,4.737) p2=(1338.752,-115.794,18.368) separation=729.708
+11-28 11:19:25.685 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=47 sourceTick=4738 localTick=4740 name=KatanaIdle.
+11-28 11:19:25.685 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=4740 player=1 age=16 local=(609.002,-115.827,4.737) received=(609.044,-115.825,4.737) target=(609.044,-115.825,4.737) offset=(0.000,0.000,0.000)
+11-28 11:19:26.184 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=4770 clock=4510 p1=(608.315,-116.953,4.645) p2=(1339.420,-117.078,18.261) separation=731.105
+11-28 11:19:26.184 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=4770 player=1 age=48 local=(608.292,-117.067,4.634) received=(608.315,-116.953,4.645) target=(608.315,-116.953,4.645) offset=(0.000,0.000,0.000)
+11-28 11:19:26.684 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=4800 clock=4540 p1=(609.122,-118.068,4.542) p2=(1338.541,-117.996,18.177) separation=729.419
+11-28 11:19:26.684 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=4800 player=1 age=21 local=(609.136,-118.057,4.543) received=(609.122,-118.068,4.542) target=(609.122,-118.068,4.542) offset=(0.000,0.000,0.000)
+11-28 11:19:27.184 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=4830 clock=4570 p1=(609.855,-116.890,4.659) p2=(1337.940,-116.612,18.309) separation=728.085
+11-28 11:19:27.184 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=4830 player=1 age=4 local=(609.794,-116.715,4.672) received=(609.822,-116.715,4.673) target=(609.822,-116.715,4.673) offset=(0.000,0.000,0.000)
+11-28 11:19:27.617 22097 22142 I SF2LAN-NATIVE: LAN action publish: player=2 seq=48 tick=4856 name=KatanaIdle args=-1/1/0/-1.
+11-28 11:19:27.668 22097 22142 I SF2LAN-NATIVE: LAN action applied: player=1 seq=48 sourceTick=4856 localTick=4859 name=KatanaIdle.
+11-28 11:19:27.683 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=4860 clock=4600 p1=(608.995,-115.841,4.736) p2=(1338.896,-115.856,18.365) separation=729.901
+11-28 11:19:27.684 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=4860 player=1 age=30 local=(608.993,-115.843,4.736) received=(608.995,-115.841,4.736) target=(608.995,-115.841,4.736) offset=(0.000,0.000,0.000)
+11-28 11:19:28.183 22097 22142 I SF2LAN-NATIVE: LAN spatial sample: role=2 generation=1 tick=4890 clock=4630 p1=(608.317,-117.010,4.640) p2=(1339.402,-117.192,18.250) separation=731.085
+11-28 11:19:28.183 22097 22142 I SF2LAN-NATIVE: LAN spatial target: role=2 generation=1 tick=4890 player=1 age=6 local=(608.327,-117.125,4.629) received=(608.335,-117.182,4.623) target=(608.335,-117.182,4.623) offset=(0.000,0.000,0.000)

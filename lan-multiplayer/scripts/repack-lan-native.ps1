@@ -5,7 +5,9 @@ param(
     [switch]$RebuildBridge,
     [switch]$AllowRemoteAiForDiagnostics,
     [switch]$TraceAllFighterFloats,
-    [switch]$TraceActionPhase
+    [switch]$TraceActionPhase,
+    [switch]$TraceSpatial,
+    [switch]$ExperimentalModelTranslation
 )
 
 $ErrorActionPreference = 'Stop'
@@ -53,6 +55,13 @@ try {
 
     Write-Output 'Compilando somente a instrumentacao ARM64 atualizada...'
 $diagnosticDefines = @()
+if ($TraceSpatial) {
+    $diagnosticDefines += '-DSF2LAN_TRACE_SPATIAL'
+}
+if ($ExperimentalModelTranslation) {
+    $diagnosticDefines += '-DSF2LAN_EXPERIMENT_MODEL_TRANSLATION'
+    Write-Warning 'Experimento espacial: translacao do esqueleto remoto completo apos FixedUpdate; nao validado para combate.'
+}
 if ($TraceActionPhase) {
     $diagnosticDefines += '-DSF2LAN_TRACE_ACTION_PHASE'
     Write-Warning 'Diagnostico de fase: leitura do frame real a cada seis ticks, sem correcao de estado.'

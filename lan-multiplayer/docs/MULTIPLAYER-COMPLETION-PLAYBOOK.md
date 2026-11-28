@@ -14,6 +14,11 @@ marco funcional.
 
 Atualizações verificadas:
 
+- p151 experimental: [reconciliacao do modelo completo](SPATIAL-MODEL-P151.md).
+  Translacao nativa de todos os nos apos simulacao, em vez de escrita isolada
+  no root. Dois ensaios MuMu com melhora visual; biblioteca final com 96 acoes
+  entregues/aplicadas, IA suprimida e controles preservados. Opcional na build;
+  nao valida colisao, jitter nem sincronizacao perfeita. P150 preservada.
 - p150: [compensação do início atrasado](ACTION-START-CATCHUP-P150.md).
   Injeção seletiva de 600 ms reproduziu o problema; espada, recuo e salto agora
   entram no frame calculado usando o relógio de origem. Controle normal validado

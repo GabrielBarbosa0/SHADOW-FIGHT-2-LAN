@@ -2495,11 +2495,6 @@ static void hooked_node_position_copy(
     const void *method
 ) {
     original_node_position_copy(node, source_position, method);
-#ifdef SF2LAN_EXPERIMENT_MODEL_TRANSLATION
-    // Experimental path corrects the complete skeleton after simulation,
-    // rather than replacing only root+0x38 while children are still updating.
-    return;
-#endif
     if (node == NULL || !atomic_load_explicit(
         &lan_fight_active, memory_order_acquire)) return;
 
@@ -2519,11 +2514,13 @@ static void hooked_node_position_copy(
     // LODMPBBLOPJ acabou de copiar a posicao calculada para o no apresentado.
     // Sobrescrever apenas o Fighter remoto neste ponto faz a renderizacao
     // observar a autoridade dividida sem apagar o movimento do jogador local.
+#ifndef SF2LAN_EXPERIMENT_MODEL_TRANSLATION
     for (size_t index = 0; index < 2; index++) {
         if (authority_fighters[index] != NULL) {
             set_fighter_position(authority_fighters[index], authority_targets[index]);
         }
     }
+#endif
     apply_remote_combat_authority(authority_fighters);
     uint32_t hook_log_index = atomic_fetch_add_explicit(
         &spatial_hook_log_count, 1, memory_order_relaxed);
@@ -2712,8 +2709,9 @@ static void hooked_fight_scene_fixed_update(void *self, const void *method) {
             &fight_start_method_invoked, memory_order_acquire)) {
             hooked_fight_scene_start_fight(self, NULL);
         }
-        // Mantem o fluxo estavel: snapshot e entrada antes da simulacao. A
-        // autoridade espacial e aplicada no getter fisico do lutador.
+        // Mantem o fluxo estavel: snapshot e entrada antes da simulacao.
+        // A build padrao corrige no root-copy; o experimento desloca o modelo
+        // inteiro depois da simulacao. Nenhum deles altera a entrada local.
         sample_local_fight_state(self);
         inject_remote_input(fight);
         apply_received_lan_action();
