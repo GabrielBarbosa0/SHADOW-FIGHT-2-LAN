@@ -73,11 +73,26 @@ class LanRoomRelay:
         self.token = token
         self.name = encoded_name
         self.sockets: list[socket.socket] = []
-        for listen_port in (port,) if second_port is None else (port, second_port):
-            listener = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-            listener.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-            listener.bind((bind_host, listen_port))
-            self.sockets.append(listener)
+        try:
+            for listen_port in (port,) if second_port is None else (port, second_port):
+                listener = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+                try:
+                    # Windows otherwise allows two UDP relays to bind the same port and
+                    # distributes datagrams unpredictably between different room tokens.
+                    # Fail loudly instead so the GUI can report that the port is in use.
+                    if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+                        listener.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+                    else:
+                        listener.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+                    listener.bind((bind_host, listen_port))
+                except Exception:
+                    listener.close()
+                    raise
+                self.sockets.append(listener)
+        except Exception:
+            for listener in self.sockets:
+                listener.close()
+            raise
         self.socket = self.sockets[0]
         self._participants: dict[tuple[int, tuple[str, int]], float] = {}
         self._sequence = 0
