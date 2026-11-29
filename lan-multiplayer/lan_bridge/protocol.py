@@ -57,6 +57,8 @@ class PacketType(IntEnum):
     COMBAT_HP = 20  # versioned real-HP snapshot; separate from legacy magic fields
     HIT_NOTICE = 21  # reliable cosmetic critical/shock/head-hit/combo event
     HIT_NOTICE_ACK = 22
+    ARENA_OPEN = 23  # host requests the independent LAN arena
+    ARENA_OPEN_ACK = 24  # peer confirms that it accepted the same request
 
 
 class PlayerRole(IntEnum):

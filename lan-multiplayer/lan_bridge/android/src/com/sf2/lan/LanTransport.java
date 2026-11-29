@@ -50,6 +50,8 @@ public final class LanTransport implements Runnable {
     private static final int TYPE_COMBAT_HP = 20;
     private static final int TYPE_HIT_NOTICE = 21;
     private static final int TYPE_HIT_NOTICE_ACK = 22;
+    private static final int TYPE_ARENA_OPEN = 23;
+    private static final int TYPE_ARENA_OPEN_ACK = 24;
     private static final int HEADER_SIZE = 36;
     private static final int INPUT_SIZE = 10;
     private static final int START_SIZE = 8;
@@ -65,6 +67,7 @@ public final class LanTransport implements Runnable {
     private static final long MATCH_CONFIG_INTERVAL_MS = 1000;
     private static final long START_RETRY_INTERVAL_MS = 250;
     private static final long STATE_INTERVAL_MS = 50;
+    private static final long ARENA_OPEN_RETRY_INTERVAL_MS = 250;
     private static final AtomicBoolean STARTED = new AtomicBoolean(false);
     private static volatile LanInputState remoteInput = LanInputState.NEUTRAL;
     private static volatile LanTransport activeTransport;
@@ -77,10 +80,29 @@ public final class LanTransport implements Runnable {
         LanTransport current = activeTransport;
         if (current == null) return lastRoomStatus;
         return "P" + current.localPlayerRole + " • " + current.roomStatus
-            + (current.roomReady ? "\nConexão pronta. A abertura independente da arena ainda está em implementação." : "");
+            + (current.roomReady ? "\nConexão pronta." : "");
     }
 
     static boolean hasRoom() { return STARTED.get(); }
+
+    static boolean canStartFight() {
+        LanTransport current = activeTransport;
+        return current != null && current.localPlayerRole == 1
+            && current.roomReady && current.pendingArenaRequest == 0;
+    }
+
+    static String startFightHint() {
+        LanTransport current = activeTransport;
+        if (current == null || !current.roomReady) return "Aguarde os dois jogadores conectarem.";
+        if (current.localPlayerRole != 1) return "O jogador que criou a sala inicia a luta.";
+        if (current.pendingArenaRequest != 0) return "A arena LAN ja esta sendo aberta.";
+        return "";
+    }
+
+    static boolean requestFightStart() {
+        LanTransport current = activeTransport;
+        return current != null && current.queueArenaStart();
+    }
 
     // Called by the lobby worker, never by the Android UI thread.
     static synchronized void openRoom(Context context, Properties properties) {
@@ -163,6 +185,10 @@ public final class LanTransport implements Runnable {
     private boolean matchConfigApplied;
     private boolean matchConfigConfirmed;
     private long lastMatchConfigSend;
+    private volatile int pendingArenaRequest;
+    private volatile int lastRemoteArenaRequest;
+    private volatile boolean arenaRequestAcked;
+    private long lastArenaRequestSend;
 
     private LanTransport(Context context, Properties properties) {
         this.context = context;
@@ -284,6 +310,7 @@ public final class LanTransport implements Runnable {
                 long now = System.currentTimeMillis();
                 updateMatchHandshake(now);
                 updateFightHandshake(now);
+                updateArenaStartHandshake(now);
                 if (mode.equals("client") && !connected && now - lastSend >= 1000) {
                     send(TYPE_HELLO, deviceName, peer);
                 } else if (connected && !remoteReady && localProfile != null
@@ -415,6 +442,8 @@ public final class LanTransport implements Runnable {
             handleCombatHp(payload);
         } else if (type == TYPE_HIT_NOTICE || type == TYPE_HIT_NOTICE_ACK) {
             handleHitNotice(payload, type == TYPE_HIT_NOTICE_ACK);
+        } else if (type == TYPE_ARENA_OPEN || type == TYPE_ARENA_OPEN_ACK) {
+            handleArenaOpen(payload, type == TYPE_ARENA_OPEN_ACK);
         } else if (type == TYPE_DISCONNECT) {
             connected = false;
             resetSession();
@@ -451,6 +480,57 @@ public final class LanTransport implements Runnable {
         remoteInput = new LanInputState(horizontal, vertical, buttons, packetSequence, System.currentTimeMillis());
         LanNativeBridge.update(remoteInput);
         writeStatus("connected", peer, "input recebido");
+    }
+
+    private synchronized boolean queueArenaStart() {
+        if (localPlayerRole != 1 || !isSessionReady() || pendingArenaRequest != 0) {
+            return false;
+        }
+        int request = new SecureRandom().nextInt() & 0x7fffffff;
+        pendingArenaRequest = request == 0 ? 1 : request;
+        arenaRequestAcked = false;
+        lastArenaRequestSend = 0;
+        roomStatus = "Preparando arena LAN...";
+        return true;
+    }
+
+    private void updateArenaStartHandshake(long now) throws Exception {
+        if (localPlayerRole != 1 || pendingArenaRequest == 0 || arenaRequestAcked
+            || peer == null || !connected || !isSessionReady()
+            || now - lastArenaRequestSend < ARENA_OPEN_RETRY_INTERVAL_MS) {
+            return;
+        }
+        byte[] payload = ByteBuffer.allocate(4).order(ByteOrder.BIG_ENDIAN)
+            .putInt(pendingArenaRequest).array();
+        send(TYPE_ARENA_OPEN, payload, peer);
+        lastArenaRequestSend = now;
+    }
+
+    private void handleArenaOpen(byte[] payload, boolean acknowledgement) throws Exception {
+        if (payload.length != 4 || !isSessionReady()) {
+            Log.w(TAG, "ARENA_OPEN rejeitado: estado ou tamanho invalido.");
+            return;
+        }
+        int request = ByteBuffer.wrap(payload).order(ByteOrder.BIG_ENDIAN).getInt();
+        if (request <= 0) return;
+        if (acknowledgement) {
+            if (localPlayerRole != 1 || request != pendingArenaRequest || arenaRequestAcked) return;
+            arenaRequestAcked = true;
+            roomStatus = "Abrindo arena LAN...";
+            if (!LanNativeBridge.requestArenaStart()) {
+                arenaRequestAcked = false;
+                pendingArenaRequest = 0;
+                roomStatus = "Hook nativo indisponivel";
+            }
+            return;
+        }
+        if (localPlayerRole != 2) return;
+        send(TYPE_ARENA_OPEN_ACK, payload, peer);
+        if (request != lastRemoteArenaRequest) {
+            lastRemoteArenaRequest = request;
+            roomStatus = "Abrindo arena LAN...";
+            LanNativeBridge.requestArenaStart();
+        }
     }
 
     private synchronized byte[] encodeLocalInput() {
@@ -1015,6 +1095,10 @@ public final class LanTransport implements Runnable {
         matchConfigApplied = false;
         matchConfigConfirmed = false;
         lastMatchConfigSend = 0;
+        pendingArenaRequest = 0;
+        lastRemoteArenaRequest = 0;
+        arenaRequestAcked = false;
+        lastArenaRequestSend = 0;
         lastProfileSend = 0;
         lastReadySend = 0;
         lastFightGeneration = 0;
@@ -1051,7 +1135,9 @@ public final class LanTransport implements Runnable {
 
     private void publishSessionState() {
         roomReady = isSessionReady();
-        LanNativeBridge.setSessionReady(isSessionReady());
+        // Conexao pronta nao arma os hooks: o Duelo original precisa continuar
+        // intacto. A sessao nativa so e armada pelo comando INICIAR LUTA.
+        if (!roomReady) LanNativeBridge.setSessionReady(false);
     }
 
     private boolean sendsLocalInput() {

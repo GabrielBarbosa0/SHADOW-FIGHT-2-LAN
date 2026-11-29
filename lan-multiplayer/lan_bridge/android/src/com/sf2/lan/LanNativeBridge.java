@@ -157,6 +157,15 @@ public final class LanNativeBridge {
         }
     }
 
+    /** Enfileira a transicao para a arena na thread Unity do dojo. */
+    public static boolean requestArenaStart() {
+        if (!installed) {
+            return false;
+        }
+        nativeRequestArenaStart();
+        return true;
+    }
+
     public static LanInputState readLocalInput() {
         if (!installed) {
             return LanInputState.NEUTRAL;
@@ -262,6 +271,8 @@ public final class LanNativeBridge {
     private static native int nativeAppliedAction();
 
     private static native void nativeSetSessionReady(boolean ready);
+
+    private static native void nativeRequestArenaStart();
 
     private static native void nativeSetPlayerRole(int role);
 

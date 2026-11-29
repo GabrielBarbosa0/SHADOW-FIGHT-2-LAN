@@ -1,0 +1,23 @@
+Build p178 — teste exclusivo nos MuMu 127.0.0.1:5555 e 127.0.0.1:5557
+
+Ambas as instâncias:
+  Pedido de abertura da arena LAN entregue a thread do Unity.
+  FightConfig LAN localizado: indice=0 mapa=mountain tamanho=400 original=<ptr> clone=<ptr>.
+  Pedido de arena LAN consumido no DojoScene: aceito=1 config=<ptr>.
+
+Unity:
+  GoToModule ModuleFight
+  LoaderScene::LoadLevelFight: scene: ModuleFight
+  GoToModule: ok!
+
+Falha reproduzida nas duas instâncias antes de FightScene.CreateFight:
+  System.NullReferenceException
+  Nekki.SF2.Core.Fights.Controls.ActionButtons.Init()
+  Nekki.SF2.Core.Fights.Controls.Stick.Start()
+
+Diagnóstico p179:
+  Contexto de luta atual indisponivel para preparar a arena LAN.
+
+Conclusão: handshake, clone e transição foram provados; a arena independente
+ainda não é jogável porque falta registrar um descritor de luta válido no
+preparador interno.

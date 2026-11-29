@@ -223,8 +223,13 @@ final class LanRoomOverlay {
         };
         create.setOnClickListener(connect); join.setOnClickListener(connect);
         startFight.setOnClickListener(view -> {
-            warning.setVisibility(android.view.View.VISIBLE);
-            warning.setText("A abertura independente da arena LAN ainda esta sendo conectada. O modo Duelo original nao sera usado como atalho.");
+            if (LanTransport.requestFightStart()) {
+                warning.setVisibility(android.view.View.GONE);
+                dialog.dismiss();
+            } else {
+                warning.setVisibility(android.view.View.VISIBLE);
+                warning.setText(LanTransport.startFightHint());
+            }
         });
         leave.setOnClickListener(view -> new AlertDialog.Builder(activity)
             .setMessage("Desconectar da sala? Faça isso após sair da luta pelo jogo; abandonar uma luta ainda não está implementado.")
@@ -236,10 +241,7 @@ final class LanRoomOverlay {
                 boolean active = LanTransport.hasRoom();
                 status.setText(LanTransport.roomStatus());
                 create.setEnabled(!active && !busy.get()); join.setEnabled(!active && !busy.get());
-                // O botao ja ocupa seu lugar definitivo, mas permanece bloqueado
-                // ate existir um comando nativo independente da arena. Isso evita
-                // consumir cooldown/recompensas do Duelo ou simular sucesso.
-                startFight.setEnabled(false);
+                startFight.setEnabled(LanTransport.canStartFight());
                 leave.setEnabled(active); host.setEnabled(!active); code.setEnabled(!active);
                 create.setAlpha(create.isEnabled() ? 1f : 0.48f);
                 join.setAlpha(join.isEnabled() ? 1f : 0.48f);
