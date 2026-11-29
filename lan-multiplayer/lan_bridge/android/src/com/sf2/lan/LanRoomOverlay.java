@@ -84,7 +84,6 @@ final class LanRoomOverlay {
         LinearLayout column = new LinearLayout(activity);
         column.setOrientation(LinearLayout.VERTICAL);
         column.setPadding(dp(activity, 20), dp(activity, 8), dp(activity, 20), dp(activity, 8));
-        label(activity, column, "Sala LAN • 2 jogadores\nMesmo Wi-Fi. Shadow e Espada Ninja fixos.");
         TextView addresses = label(activity, column, "Consultando IP local...");
         new Thread(() -> {
             String value = localAddresses();
@@ -94,14 +93,13 @@ final class LanRoomOverlay {
         EditText host = field(activity, column, "IP de quem criou a sala", prefs.getString("host", ""));
         EditText code = field(activity, column, "Código da sala (igual nos dois aparelhos)", prefs.getString("code", ""));
         TextView status = label(activity, column, LanTransport.roomStatus());
-        TextView warning = label(activity, column,
-            "Prévia: conecta os jogadores, mas ainda não abre uma arena independente. " +
-            "O bloqueio Completed não é contornado por estes botões. Saia da sala somente fora de uma luta.");
+        TextView warning = label(activity, column, "");
+        warning.setVisibility(android.view.View.GONE);
         Button create = new Button(activity); create.setText("CRIAR SALA"); column.addView(create);
         Button join = new Button(activity); join.setText("ENTRAR NA SALA"); column.addView(join);
         Button leave = new Button(activity); leave.setText("SAIR DA SALA"); column.addView(leave);
         ScrollView scroll = new ScrollView(activity); scroll.addView(column);
-        AlertDialog dialog = new AlertDialog.Builder(activity).setTitle("Shadow Fight 2 • LAN")
+        AlertDialog dialog = new AlertDialog.Builder(activity).setTitle("Shadow Fight 2 LAN")
             .setView(scroll).setNegativeButton("VOLTAR AO JOGO", null).create();
         AtomicBoolean busy = new AtomicBoolean();
         android.view.View.OnClickListener connect = view -> {
@@ -110,6 +108,7 @@ final class LanRoomOverlay {
             String roomCode = code.getText().toString().trim();
             if (roomCode.length() < 4 || roomCode.length() > 32 || !roomCode.matches("[A-Za-z0-9-]+")
                 || (view == join && !ip.matches("[0-9]{1,3}(\\.[0-9]{1,3}){3}"))) {
+                warning.setVisibility(android.view.View.VISIBLE);
                 warning.setText("Use um código de 4–32 letras/números/hífens e, para entrar, o IPv4 do criador.");
                 busy.set(false); return;
             }
@@ -122,7 +121,10 @@ final class LanRoomOverlay {
             prefs.edit().putString("host", ip).putString("code", roomCode).apply();
             new Thread(() -> {
                 try { LanTransport.openRoom(activity.getApplicationContext(), properties); }
-                catch (Exception error) { MAIN.post(() -> warning.setText("Não foi possível abrir a sala: " + error.getMessage())); }
+                catch (Exception error) { MAIN.post(() -> {
+                    warning.setVisibility(android.view.View.VISIBLE);
+                    warning.setText("Não foi possível abrir a sala: " + error.getMessage());
+                }); }
                 finally { busy.set(false); }
             }, "sf2-lan-room-open").start();
         };
