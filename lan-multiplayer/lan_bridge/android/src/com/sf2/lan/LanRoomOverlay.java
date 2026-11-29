@@ -164,7 +164,7 @@ final class LanRoomOverlay {
         title.setPadding(dp(activity, 20), dp(activity, 10), dp(activity, 20), dp(activity, 8));
         title.setBackgroundColor(TITLE_BROWN);
         AlertDialog dialog = new AlertDialog.Builder(activity).setCustomTitle(title)
-            .setView(scroll).setNegativeButton("VOLTAR AO JOGO", null).create();
+            .setView(scroll).create();
         AtomicBoolean busy = new AtomicBoolean();
         android.view.View.OnClickListener connect = view -> {
             if (!busy.compareAndSet(false, true)) return;
@@ -212,20 +212,11 @@ final class LanRoomOverlay {
         };
         dialog.setOnDismissListener(d -> MAIN.removeCallbacks(refresh));
         dialog.show();
+        dialog.setCanceledOnTouchOutside(true);
         for (String dividerName : new String[] { "titleDivider", "titleDividerNoCustom" }) {
             int dividerId = activity.getResources().getIdentifier(dividerName, "id", "android");
             android.view.View divider = dividerId == 0 ? null : dialog.findViewById(dividerId);
             if (divider != null) divider.setBackgroundColor(BORDER);
-        }
-        int buttonPanelId = activity.getResources().getIdentifier("buttonPanel", "id", "android");
-        android.view.View buttonPanel = buttonPanelId == 0 ? null : dialog.findViewById(buttonPanelId);
-        if (buttonPanel != null) buttonPanel.setBackgroundColor(PARCHMENT);
-        Button back = dialog.getButton(AlertDialog.BUTTON_NEGATIVE);
-        if (back != null) {
-            back.setTypeface(typeface(activity));
-            back.setTextSize(18);
-            back.setTextColor(BUTTON_TEXT);
-            back.setBackground(background(activity, BUTTON_LIGHT, BUTTON_DARK));
         }
         MAIN.post(refresh);
     }
