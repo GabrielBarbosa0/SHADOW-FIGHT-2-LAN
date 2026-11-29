@@ -25,10 +25,70 @@ static _Thread_local bool combat_applying_terminal;
 static _Thread_local int32_t combat_remote_terminal_owner;
 static void (*original_combat_stage_set)(void *, int32_t, const void *);
 static void (*original_combat_round_finish)(void *, void *, void *, int32_t, const void *);
+static void (*original_combat_match_finish)(void *, bool, const void *);
+static void (*original_combat_result_ready)(void *, void *, const void *);
+static void (*original_combat_result_open)(void *, void *, const void *);
 #include "sf2_combat_epoch.h"
 #include "sf2_combat_terminal.h"
 
 static int combat_profile_side(void *profile);
+
+// GDJANKNJPDE (0x34E80B8) calls 0x33C8BDC when its bool is true.
+// p161 proved that bypassing this quest gate still reached OpenEndFightScreen
+// with an empty screen. Keep the native argument; trace the real UI dispatch.
+static void hooked_combat_match_finish(void *fight, bool run_quests, const void *method) {
+    bool lan = fight && atomic_load(&lan_fight_active) &&
+        (uintptr_t)fight == atomic_load(&lan_active_fight);
+    if (lan) LOGI("COMBAT_MATCH_FINISH role=%d runQuests=%d", atomic_load(&lan_player_role), run_quests);
+    original_combat_match_finish(fight, run_quests, method);
+    if (lan) LOGI("COMBAT_MATCH_FINISH_RETURN role=%d", atomic_load(&lan_player_role));
+}
+
+// JKDJHCCNADL (0x34F4B5C) -> PreFight.OpenEndFightScreen (0x31E4A90).
+static void hooked_combat_result_ready(void *fight, void *result, const void *method) {
+    if ((uintptr_t)fight == atomic_load(&lan_active_fight))
+        LOGI("COMBAT_RESULT_READY role=%d result=%p prefight=%p", atomic_load(&lan_player_role),
+            result, fight ? *(void **)((uint8_t *)fight + 0x198u) : NULL);
+    original_combat_result_ready(fight, result, method);
+}
+
+static void hooked_combat_result_open(void *prefight, void *result, const void *method) {
+    void *fight = (void *)atomic_load(&lan_active_fight);
+    bool lan = prefight && result && fight && atomic_load(&lan_fight_active) &&
+        *(void **)((uint8_t *)fight + 0x198u) == prefight;
+    if (lan) {
+        LOGI("COMBAT_RESULT_OPEN role=%d prefight=%p result=%p mode=%d outcome=%d normalPrefab=%p pvpPrefab=%p",
+            atomic_load(&lan_player_role), prefight, result,
+            *(int32_t *)((uint8_t *)result + 0x20u), *(int32_t *)((uint8_t *)result + 0x10u),
+            *(void **)((uint8_t *)prefight + 0x50u), *(void **)((uint8_t *)prefight + 0x58u));
+#ifdef SF2LAN_EXPERIMENT_HEALTH_AUTHORITY
+        // 0x31E4B08 selects EndPvpFightScreen for LIJACBBJKKH+0x20 == 17.
+        // The LAN reuses the campaign PreFight, not the native local-PVP UI.
+        // Select the ordinary result presentation only. FightConfig remains 17:
+        // do NOT turn it back into periodic duel (7), which awards campaign
+        // progression and writes its cooldown in 0x33BB0B4..0x33BB1B0.
+        if (*(int32_t *)((uint8_t *)result + 0x20u) == 17) {
+            *(int32_t *)((uint8_t *)result + 0x20u) = 11; // FightFriendly UI
+            int wins[2] = {-1, -1};
+            for (int side = 0; side < 2; ++side) {
+                void *fighter = *(void **)((uint8_t *)fight +
+                    (side ? FIGHT_OPPONENT_OFFSET : FIGHT_PLAYER_OFFSET));
+                void *profile = fighter ? *(void **)((uint8_t *)fighter + FIGHTER_PROFILE_OFFSET) : NULL;
+                if (profile) wins[side] = *(int32_t *)((uint8_t *)profile + 0x118u);
+            }
+            int role = atomic_load(&lan_player_role);
+            if ((role == 1 || role == 2) && wins[0] >= 0 && wins[1] >= 0 && wins[0] != wins[1])
+                *(int32_t *)((uint8_t *)result + 0x10u) = wins[role - 1] > wins[2 - role] ? 1 : 0;
+            LOGI("COMBAT_RESULT_PRESENTATION role=%d wins=%d/%d mode=11 outcome=%d",
+                role, wins[0], wins[1], *(int32_t *)((uint8_t *)result + 0x10u));
+        }
+#endif
+    }
+    original_combat_result_open(prefight, result, method);
+    if (lan) LOGI("COMBAT_RESULT_OPEN_RETURN role=%d normalScreen=%p pvpScreen=%p",
+        atomic_load(&lan_player_role), *(void **)((uint8_t *)prefight + 0x98u),
+        *(void **)((uint8_t *)prefight + 0xA0u));
+}
 
 static uint32_t combat_current_epoch(void) {
     uint32_t generation = atomic_load_explicit(
@@ -124,7 +184,13 @@ static void hooked_combat_round_finish(void *fight, void *winner, void *loser,
         return;
     }
 #endif
+    // Native end choreography may select animations before setting stage=3.
+    // It must not be rejected as remote input prediction (p162 loser hang).
+    bool previous_terminal_actions = resolving_lan_terminal_actions;
+    if (fight && (uintptr_t)fight == atomic_load(&lan_active_fight))
+        resolving_lan_terminal_actions = true;
     original_combat_round_finish(fight, winner, loser, result, method);
+    resolving_lan_terminal_actions = previous_terminal_actions;
     if (lan_combat_is_authoritative_terminal(canonical_result)) {
         int32_t owner_role = combat_applying_terminal
             ? combat_remote_terminal_owner : role;

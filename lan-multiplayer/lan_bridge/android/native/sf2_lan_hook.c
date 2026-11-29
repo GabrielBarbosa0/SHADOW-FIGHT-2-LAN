@@ -2731,13 +2731,13 @@ static void hooked_fight_scene_fixed_update(void *self, const void *method) {
         // A build padrao corrige no root-copy; o experimento desloca o modelo
         // inteiro depois da simulacao. Nenhum deles altera a entrada local.
         sample_local_fight_state(self);
-        inject_remote_input(fight);
+        if (lan_gameplay_actions_active()) inject_remote_input(fight);
         apply_received_lan_action();
     }
 
     original_fight_scene_fixed_update(self, method);
 #ifdef SF2LAN_EXPERIMENT_MODEL_TRANSLATION
-    if (lan_active) reconcile_remote_model(fight);
+    if (lan_active && lan_gameplay_actions_active()) reconcile_remote_model(fight);
 #endif
     if (lan_active) trace_selected_fighter_actions();
 #if defined(SF2LAN_TRACE_COMBAT) || defined(SF2LAN_EXPERIMENT_HEALTH_AUTHORITY)
@@ -3235,6 +3235,12 @@ Java_com_sf2_lan_LanNativeBridge_nativeInstall(JNIEnv *env, jclass type) {
             (void **)&original_combat_stage_set},
         {0x34EDC50u, hooked_combat_round_finish,
             (void **)&original_combat_round_finish},
+        {0x34E80B8u, hooked_combat_match_finish,
+            (void **)&original_combat_match_finish},
+        {0x34F4B5Cu, hooked_combat_result_ready,
+            (void **)&original_combat_result_ready},
+        {0x31E4A90u, hooked_combat_result_open,
+            (void **)&original_combat_result_open},
 #endif
         {RVA_FIGHT_INPUT_PRESS, hooked_fight_input_deactivate,
             (void **)&original_fight_input_deactivate},

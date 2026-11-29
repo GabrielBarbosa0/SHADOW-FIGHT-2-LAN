@@ -3,6 +3,7 @@
 // once and acknowledged only after the native selector succeeds.
 #define LAN_ACTION_CAPACITY 128u
 #include "sf2_action_timing.h"
+#include "sf2_action_lifecycle.h"
 struct lan_action_event {
     uint32_t sequence, tick;
     int32_t parameter, last_parameter;
@@ -18,7 +19,15 @@ static struct lan_action_event incoming_action;
 static bool incoming_action_valid;
 static bool action_overflow_logged;
 static _Thread_local bool replaying_lan_action;
+static _Thread_local bool resolving_lan_terminal_actions;
 static _Atomic bool remote_action_authority;
+
+static bool lan_gameplay_actions_active(void) {
+    void *fight = (void *)atomic_load(&lan_active_fight);
+    return fight && atomic_load(&lan_fight_active) && lan_action_gameplay_active(
+        *(int32_t *)((uint8_t *)fight + 0x190u),
+        *(int32_t *)((uint8_t *)fight + 0xD8u), resolving_lan_terminal_actions);
+}
 
 #ifdef SF2LAN_TRACE_ACTION_PHASE
 static void trace_lan_action_phase(void) {
@@ -64,14 +73,15 @@ static bool hooked_select_animation(void *controller, void *action, int32_t para
     bool flag_one, bool flag_two, int32_t last_parameter, const void *method) {
     int side = atomic_load(&lan_fight_active) ? action_controller_side(controller) : 0;
     int role = atomic_load(&lan_player_role);
-    if (side && side != role && atomic_load(&remote_action_authority) && !replaying_lan_action) {
+    bool gameplay = lan_gameplay_actions_active();
+    if (gameplay && side && side != role && atomic_load(&remote_action_authority) && !replaying_lan_action) {
         // The owner publishes actual decisions. Input prediction must not start
         // a second animation on the remote Fighter after authority is acquired.
         return false;
     }
     bool success = original_select_animation(controller, action, parameter,
         flag_one, flag_two, last_parameter, method);
-    if (!success || !action || side != role || side == 0 || replaying_lan_action) return success;
+    if (!gameplay || !success || !action || side != role || side == 0 || replaying_lan_action) return success;
     struct lan_action_event event = {0};
     managed_string_to_ascii(*(void **)((uint8_t *)action + 0x68u), event.name, sizeof(event.name));
     if (!event.name[0]) return success;
@@ -108,6 +118,18 @@ static void apply_received_lan_action(void) {
     event = incoming_action;
     pthread_mutex_unlock(&lan_action_mutex);
     if (!valid) return;
+    if (!lan_gameplay_actions_active()) {
+        // ACK but do not replay late attacks over Victory/Loss/start stance.
+        // Keep sequence monotonic so retransmission cannot block the queue.
+        pthread_mutex_lock(&lan_action_mutex);
+        if (incoming_action_valid && incoming_action.sequence == event.sequence) {
+            applied_action_sequence = event.sequence;
+            incoming_action_valid = false;
+        }
+        pthread_mutex_unlock(&lan_action_mutex);
+        LOGI("LAN action lifecycle discard: seq=%u name=%s.", event.sequence, event.name);
+        return;
+    }
     int role = atomic_load(&lan_player_role);
     uintptr_t fighter = atomic_load(role == 1 ? &lan_remote_fighter : &lan_local_fighter);
     if (!fighter) return;
