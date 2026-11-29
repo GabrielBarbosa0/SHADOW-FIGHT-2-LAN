@@ -310,8 +310,35 @@ public final class LanNativeBridge {
         try { nativeReceiveCombat(state); } catch (UnsatisfiedLinkError error) { /* Older rollback library. */ }
     }
 
+    /** Reliable cosmetic hit notice; it never changes HP or combat authority. */
+    static int[] readHitNotice() {
+        if (!installed) return null;
+        try { return nativeReadHitNotice(); } catch (UnsatisfiedLinkError error) { return null; }
+    }
+
+    static void receiveHitNotice(int sequence, int kind, int side, int value) {
+        if (!installed) return;
+        try {
+            nativeReceiveHitNotice(sequence, kind, side, value);
+        } catch (UnsatisfiedLinkError error) { /* Older rollback library. */ }
+    }
+
+    static void ackHitNotice(int sequence) {
+        if (!installed) return;
+        try { nativeAckHitNotice(sequence); } catch (UnsatisfiedLinkError error) { /* rollback */ }
+    }
+
+    static int appliedHitNotice() {
+        if (!installed) return 0;
+        try { return nativeAppliedHitNotice(); } catch (UnsatisfiedLinkError error) { return 0; }
+    }
+
     private static native int[] nativeReadCombat();
     private static native void nativeReceiveCombat(int[] state);
+    private static native int[] nativeReadHitNotice();
+    private static native void nativeReceiveHitNotice(int sequence, int kind, int side, int value);
+    private static native void nativeAckHitNotice(int sequence);
+    private static native int nativeAppliedHitNotice();
     private static native float[] nativeReadLocalFightAuthority();
 
     private static native void nativeUpdateRemoteFightClock(float framesPassed, long receivedAtMs);

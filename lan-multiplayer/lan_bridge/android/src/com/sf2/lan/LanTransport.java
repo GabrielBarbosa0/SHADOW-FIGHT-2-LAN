@@ -48,6 +48,8 @@ public final class LanTransport implements Runnable {
     private static final int TYPE_ACTION = 18;
     private static final int TYPE_ACTION_ACK = 19;
     private static final int TYPE_COMBAT_HP = 20;
+    private static final int TYPE_HIT_NOTICE = 21;
+    private static final int TYPE_HIT_NOTICE_ACK = 22;
     private static final int HEADER_SIZE = 36;
     private static final int INPUT_SIZE = 10;
     private static final int START_SIZE = 8;
@@ -147,6 +149,8 @@ public final class LanTransport implements Runnable {
     private long lastFightReadySend;
     private long lastStartSend;
     private long lastStateSend;
+    private int lastHitNoticeAck;
+    private long lastHitNoticeAckSend;
     private LanFightState localFightState = LanFightState.EMPTY;
     private LanFightState remoteFightState = LanFightState.EMPTY;
     private LanFightAuthority localFightAuthority = LanFightAuthority.EMPTY;
@@ -409,6 +413,8 @@ public final class LanTransport implements Runnable {
             handleAction(payload, type == TYPE_ACTION_ACK);
         } else if (type == TYPE_COMBAT_HP) {
             handleCombatHp(payload);
+        } else if (type == TYPE_HIT_NOTICE || type == TYPE_HIT_NOTICE_ACK) {
+            handleHitNotice(payload, type == TYPE_HIT_NOTICE_ACK);
         } else if (type == TYPE_DISCONNECT) {
             connected = false;
             resetSession();
@@ -825,6 +831,25 @@ public final class LanTransport implements Runnable {
             for (int value : combat) hp.putInt(value);
             send(TYPE_COMBAT_HP, hp.array(), peer);
         }
+        int[] hitNotice = LanNativeBridge.readHitNotice();
+        if (hitNotice != null && hitNotice.length == 4 && hitNotice[0] > 0
+            && hitNotice[2] == localPlayerRole) {
+            send(TYPE_HIT_NOTICE, ByteBuffer.allocate(20).order(ByteOrder.BIG_ENDIAN)
+                .putInt(activeRoundId)
+                .putInt(hitNotice[0])
+                .putInt(hitNotice[1])
+                .putInt(hitNotice[2])
+                .putInt(hitNotice[3])
+                .array(), peer);
+        }
+        int appliedHitNotice = LanNativeBridge.appliedHitNotice();
+        if (appliedHitNotice > 0 && (appliedHitNotice != lastHitNoticeAck
+            || now - lastHitNoticeAckSend >= 250L)) {
+            send(TYPE_HIT_NOTICE_ACK, ByteBuffer.allocate(8).order(ByteOrder.BIG_ENDIAN)
+                .putInt(activeRoundId).putInt(appliedHitNotice).array(), peer);
+            lastHitNoticeAck = appliedHitNotice;
+            lastHitNoticeAckSend = now;
+        }
         String actionRecord = LanNativeBridge.readAction();
         if (!actionRecord.isEmpty()) {
             byte[] action = actionRecord.getBytes(java.nio.charset.StandardCharsets.US_ASCII);
@@ -871,6 +896,29 @@ public final class LanTransport implements Runnable {
         for (int i = 0; i < values.length; i++) values[i] = hp.getInt();
         if (values[3] != 3 - localPlayerRole) return;
         LanNativeBridge.receiveCombat(values);
+    }
+
+    private void handleHitNotice(byte[] payload, boolean acknowledgement) {
+        if (controllerMode || !isSessionReady() || activeRoundId == 0
+            || payload.length != (acknowledgement ? 8 : 20)) return;
+        ByteBuffer notice = ByteBuffer.wrap(payload).order(ByteOrder.BIG_ENDIAN);
+        if (notice.getInt() != activeRoundId) return;
+        int sequence = notice.getInt();
+        if (sequence <= 0) return;
+        if (acknowledgement) {
+            LanNativeBridge.ackHitNotice(sequence);
+            return;
+        }
+        int kind = notice.getInt();
+        int side = notice.getInt();
+        int value = notice.getInt();
+        boolean validKind = kind >= 1 && kind <= 4;
+        boolean validValue = kind == 4 ? value >= 2 && value <= 100 : value == 0;
+        if (!validKind || !validValue || side != 3 - localPlayerRole) {
+            Log.w(TAG, "HIT_NOTICE rejeitado: tipo, lado ou valor invalido.");
+            return;
+        }
+        LanNativeBridge.receiveHitNotice(sequence, kind, side, value);
     }
 
     private void handleAction(byte[] payload, boolean acknowledgement) {
@@ -979,6 +1027,8 @@ public final class LanTransport implements Runnable {
         lastFightReadySend = 0;
         lastStartSend = 0;
         lastStateSend = 0;
+        lastHitNoticeAck = 0;
+        lastHitNoticeAckSend = 0;
         localFightState = LanFightState.EMPTY;
         remoteFightState = LanFightState.EMPTY;
         localFightAuthority = LanFightAuthority.EMPTY;

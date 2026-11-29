@@ -117,6 +117,11 @@ static int32_t (*animation_current_frame)(void *, const void *);
 #define RVA_NODE_POSITION_COPY 0x3321460u
 #define RVA_BACKGROUND_RENDER 0x318A060u
 #define RVA_GROUND_MARKER_RENDER 0x318A730u
+#define RVA_SCREEN_MODEL_RENDER 0x336BCE8u
+#define RVA_COMBO_CREATE_CRITICAL 0x333C438u
+#define RVA_COMBO_CREATE_SHOCK 0x333BFCCu
+#define RVA_COMBO_CREATE_HEAD 0x333C4B4u
+#define RVA_COMBO_CREATE_COMBO 0x333B914u
 #define RVA_VECTOR3_POSITION_SET 0x2FA6690u
 
 #if SF2_LAN_DIAGNOSTIC_TRACE_ALL_FLOATS
@@ -1848,6 +1853,7 @@ static struct attack_inventory_audit audit_fighter_equipment(
 }
 
 #include "sf2_lan_actions.h"
+#include "sf2_lan_hit_notices.h"
 
 static void hooked_fight_scene_create_fight(
     void *self,
@@ -1894,6 +1900,7 @@ static void hooked_fight_scene_create_fight(
 
     constructing_lan_fight = lan_configured;
     reset_lan_actions();
+    reset_lan_hit_notices();
     original_fight_scene_create_fight(
         self, effective_config, effective_player_profile, opponents, method);
     constructing_lan_fight = false;
@@ -3234,6 +3241,16 @@ Java_com_sf2_lan_LanNativeBridge_nativeInstall(JNIEnv *env, jclass type) {
     } hooks[] = {
         {RVA_BACKGROUND_RENDER, hooked_background_render, (void **)&original_background_render},
         {RVA_GROUND_MARKER_RENDER, hooked_ground_marker_render, (void **)&original_ground_marker_render},
+        {RVA_SCREEN_MODEL_RENDER, hooked_screen_model_render,
+            (void **)&original_screen_model_render},
+        {RVA_COMBO_CREATE_CRITICAL, hooked_combo_create_critical,
+            (void **)&original_combo_create_critical},
+        {RVA_COMBO_CREATE_SHOCK, hooked_combo_create_shock,
+            (void **)&original_combo_create_shock},
+        {RVA_COMBO_CREATE_HEAD, hooked_combo_create_head,
+            (void **)&original_combo_create_head},
+        {RVA_COMBO_CREATE_COMBO, hooked_combo_create_combo,
+            (void **)&original_combo_create_combo},
         {RVA_GET_AXIS_UP, hooked_get_axis_up, (void **)&original_get_axis_up},
         {RVA_GET_AXIS_DOWN, hooked_get_axis_down, (void **)&original_get_axis_down},
         {RVA_GET_KEY, hooked_get_key, (void **)&original_get_key},
@@ -3486,6 +3503,7 @@ Java_com_sf2_lan_LanNativeBridge_nativeSetSessionReady(
         atomic_store_explicit(&fight_start_method_invoked, false, memory_order_release);
         atomic_store_explicit(&fight_wakeup_input_sent, false, memory_order_release);
         atomic_store_explicit(&lan_fight_active, false, memory_order_release);
+        reset_lan_hit_notices();
         atomic_store_explicit(&lan_local_fighter, 0, memory_order_release);
         atomic_store_explicit(&lan_remote_fighter, 0, memory_order_release);
         atomic_store_explicit(&lan_remote_ai_planner, 0, memory_order_release);

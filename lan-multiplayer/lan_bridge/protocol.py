@@ -55,6 +55,8 @@ class PacketType(IntEnum):
     ACTION = 18
     ACTION_ACK = 19
     COMBAT_HP = 20  # versioned real-HP snapshot; separate from legacy magic fields
+    HIT_NOTICE = 21  # reliable cosmetic critical/shock/head-hit/combo event
+    HIT_NOTICE_ACK = 22
 
 
 class PlayerRole(IntEnum):
