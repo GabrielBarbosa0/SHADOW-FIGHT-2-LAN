@@ -20,6 +20,9 @@ __pycache__/
 **/obj/
 artifacts/
 assets/*
+!assets/fonts/
+assets/fonts/*
+!assets/fonts/sakkal-majalla-bold.ttf
 !assets/marketing/
 assets/marketing/*
 !assets/marketing/shadow-fight-lan.png

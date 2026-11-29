@@ -1,13 +1,18 @@
 from __future__ import annotations
 
 import argparse
+import atexit
+import ctypes
+import os
 import queue
 import socket
 import threading
 import time
 import tkinter as tk
 from dataclasses import dataclass
+from pathlib import Path
 from tkinter import messagebox, ttk
+from tkinter import font as tkfont
 
 from .protocol import PacketType
 from .relay import LanRoomRelay, RelayEvent
@@ -17,6 +22,9 @@ APP_TITLE = "Shadow Fight 2 LAN — Relay"
 DEFAULT_TOKEN = "sf2-lan"
 DEFAULT_PORT = 24190
 DEFAULT_START_DELAY_MS = 2000
+CUSTOM_FONT_FAMILY = "Sakkal Majalla"
+CUSTOM_FONT_PATH = Path(__file__).resolve().parents[2] / "assets" / "fonts" / "sakkal-majalla-bold.ttf"
+FR_PRIVATE = 0x10
 
 PARCHMENT = "#bb9564"
 PARCHMENT_LIGHT = "#e8cf9d"
@@ -27,6 +35,17 @@ TITLE = "#673e24"
 GOLD = "#f8f880"
 GREEN = "#477346"
 RED = "#8a4d2e"
+
+
+def load_private_font(path: Path = CUSTOM_FONT_PATH) -> bool:
+    """Load the repository font only for this process on Windows."""
+
+    if os.name != "nt" or not path.is_file():
+        return False
+    added = bool(ctypes.windll.gdi32.AddFontResourceExW(str(path), FR_PRIVATE, 0))
+    if added:
+        atexit.register(ctypes.windll.gdi32.RemoveFontResourceExW, str(path), FR_PRIVATE, 0)
+    return added
 
 
 @dataclass(slots=True)
@@ -140,7 +159,14 @@ class RelayApp(tk.Tk):
     }
 
     def __init__(self, *, token: str, port: int, autostart: bool = True) -> None:
+        custom_font_loaded = load_private_font()
         super().__init__()
+        available_fonts = {family.casefold(): family for family in tkfont.families(self)}
+        self.ui_font = (
+            available_fonts[CUSTOM_FONT_FAMILY.casefold()]
+            if custom_font_loaded and CUSTOM_FONT_FAMILY.casefold() in available_fonts
+            else "Segoe UI"
+        )
         self.title(APP_TITLE)
         self.geometry("820x610")
         self.minsize(720, 560)
@@ -178,17 +204,17 @@ class RelayApp(tk.Tk):
         style.theme_use("clam")
         style.configure("TFrame", background=PARCHMENT_LIGHT)
         style.configure("Card.TFrame", background=PARCHMENT)
-        style.configure("TLabel", background=PARCHMENT_LIGHT, foreground=INK, font=("Segoe UI", 10))
-        style.configure("Title.TLabel", background=PARCHMENT_LIGHT, foreground=TITLE, font=("Segoe UI", 20, "bold"))
-        style.configure("Subtitle.TLabel", background=PARCHMENT_LIGHT, foreground=PARCHMENT_DARK, font=("Segoe UI", 10))
-        style.configure("CardTitle.TLabel", background=PARCHMENT, foreground=TITLE, font=("Segoe UI", 14, "bold"))
-        style.configure("Card.TLabel", background=PARCHMENT, foreground=INK, font=("Segoe UI", 10))
-        style.configure("CardStatus.TLabel", background=PARCHMENT, foreground=GREEN, font=("Segoe UI", 10, "bold"))
-        style.configure("Accent.TButton", background=PARCHMENT_DARK, foreground=GOLD, font=("Segoe UI", 10, "bold"), padding=8)
+        style.configure("TLabel", background=PARCHMENT_LIGHT, foreground=INK, font=(self.ui_font, 12, "bold"))
+        style.configure("Title.TLabel", background=PARCHMENT_LIGHT, foreground=TITLE, font=(self.ui_font, 24, "bold"))
+        style.configure("Subtitle.TLabel", background=PARCHMENT_LIGHT, foreground=PARCHMENT_DARK, font=(self.ui_font, 12, "bold"))
+        style.configure("CardTitle.TLabel", background=PARCHMENT, foreground=TITLE, font=(self.ui_font, 17, "bold"))
+        style.configure("Card.TLabel", background=PARCHMENT, foreground=INK, font=(self.ui_font, 12, "bold"))
+        style.configure("CardStatus.TLabel", background=PARCHMENT, foreground=GREEN, font=(self.ui_font, 12, "bold"))
+        style.configure("Accent.TButton", background=PARCHMENT_DARK, foreground=GOLD, font=(self.ui_font, 12, "bold"), padding=8)
         style.map("Accent.TButton", background=[("active", TITLE), ("disabled", "#8c7c68")])
-        style.configure("Stop.TButton", background=RED, foreground="#ffffd9", font=("Segoe UI", 10, "bold"), padding=8)
+        style.configure("Stop.TButton", background=RED, foreground="#ffffd9", font=(self.ui_font, 12, "bold"), padding=8)
         style.map("Stop.TButton", background=[("active", "#bc804a"), ("disabled", "#8c7c68")])
-        style.configure("TEntry", fieldbackground="#ffffd9", foreground=INK, padding=6)
+        style.configure("TEntry", fieldbackground="#ffffd9", foreground=INK, font=(self.ui_font, 12, "bold"), padding=6)
 
     def _create_widgets(self) -> None:
         outer = tk.Frame(self, background=BORDER, padx=2, pady=2)
@@ -229,7 +255,7 @@ class RelayApp(tk.Tk):
             textvariable=self.status_var,
             background=PARCHMENT_LIGHT,
             foreground=RED,
-            font=("Segoe UI", 11, "bold"),
+            font=(self.ui_font, 13, "bold"),
         )
         self.status_label.pack(side="right")
 
@@ -257,7 +283,7 @@ class RelayApp(tk.Tk):
             background="#ffffd9",
             foreground=INK,
             relief="flat",
-            font=("Consolas", 9),
+            font=(self.ui_font, 11, "bold"),
             padx=8,
             pady=8,
         )

@@ -54,6 +54,8 @@ automaticamente o relay UDP na porta `24190` e mostra:
 Os dois celulares devem usar o mesmo IP do computador, código de sala e porta.
 O iniciador usa `pythonw`, portanto não mantém uma janela de terminal aberta. Se
 o Firewall do Windows solicitar autorização, permita o Python em redes privadas.
+A interface carrega privadamente `assets/fonts/sakkal-majalla-bold.ttf`, a mesma
+fonte utilizada pelo lobby LAN dentro do APK, sem instalá-la globalmente no Windows.
 
 Antes de gerar uma build, consulte
 [`docs/LAN-MODE-DEVELOPMENT.md`](docs/LAN-MODE-DEVELOPMENT.md). O APK original,
