@@ -13,6 +13,7 @@
 #include <sys/mman.h>
 #include <time.h>
 #include <unistd.h>
+#include "sf2_local_marker.h"
 
 #define TAG "SF2LAN-NATIVE"
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, TAG, __VA_ARGS__)
@@ -114,6 +115,8 @@ static int32_t (*animation_current_frame)(void *, const void *);
 #define RVA_FIGHTER_ROUNDS_LOST_GET 0x33A8604u
 #define RVA_FIGHTER_POSITION_GET 0x339FB0Cu
 #define RVA_NODE_POSITION_COPY 0x3321460u
+#define RVA_BACKGROUND_RENDER 0x318A060u
+#define RVA_GROUND_MARKER_RENDER 0x318A730u
 #define RVA_VECTOR3_POSITION_SET 0x2FA6690u
 
 #if SF2_LAN_DIAGNOSTIC_TRACE_ALL_FLOATS
@@ -393,6 +396,68 @@ static _Thread_local bool dispatching_remote_control;
 static _Thread_local bool forwarding_remote_ai_initialization;
 static _Thread_local bool constructing_lan_fight;
 static _Thread_local bool applying_remote_damage;
+
+// BJAHDOHJIKI: +0x10 primary pointer SpriteRenderer; +0x90 stage model.
+// FPCGLHGCLJP's fourth explicit argument is the right fighter scalar (+0x10).
+// Scope the pointer to this synchronous render; do not retain managed objects.
+static void (*original_background_render)(void *, void *, void *, void *, void *, float, const void *);
+static void (*original_ground_marker_render)(void *, void *, float, float, const void *);
+static _Thread_local void *marker_render_owner;
+static _Thread_local void *marker_right_coordinate;
+static void *(*marker_component_game_object)(void *, const void *);
+static void (*marker_game_object_active)(void *, bool, const void *);
+static void *(*marker_sprite_get)(void *, const void *);
+static void (*marker_sprite_set)(void *, void *, const void *);
+
+static void hooked_background_render(void *self, void *center, void *bounds,
+    void *left, void *right, float zoom, const void *method) {
+    void *previous_owner = marker_render_owner;
+    void *previous_right = marker_right_coordinate;
+    marker_render_owner = self;
+    marker_right_coordinate = right;
+    original_background_render(self, center, bounds, left, right, zoom, method);
+    if (self != NULL && atomic_load_explicit(&lan_fight_active, memory_order_acquire)) {
+        void *primary = *(void **)((uint8_t *)self + 0x10u);
+        void *secondary = *(void **)((uint8_t *)self + 0x18u);
+        if (primary != NULL && secondary != NULL) {
+            // Dual-controller mode changes the primary texture to arrowSecondPlayer
+            // (0x318AB34) and enables the secondary golden arrow. Keep one gold
+            // local pointer without touching the dual input mode or camera flags.
+            void *gold = marker_sprite_get(secondary, NULL);
+            if (gold != NULL && marker_sprite_get(primary, NULL) != gold)
+                marker_sprite_set(primary, gold, NULL);
+            void *first_object = marker_component_game_object(primary, NULL);
+            void *second_object = marker_component_game_object(secondary, NULL);
+            if (first_object != NULL) marker_game_object_active(first_object, true, NULL);
+            if (second_object != NULL) marker_game_object_active(second_object, false, NULL);
+        }
+    }
+    marker_render_owner = previous_owner;
+    marker_right_coordinate = previous_right;
+}
+
+static void hooked_ground_marker_render(void *self, void *sprite,
+    float x, float y, const void *method) {
+    if (self != NULL && self == marker_render_owner && marker_right_coordinate != NULL &&
+        atomic_load_explicit(&lan_fight_active, memory_order_acquire)) {
+        void *stage = *(void **)((uint8_t *)self + 0x90u);
+        bool primary = sprite == *(void **)((uint8_t *)self + 0x10u);
+        int role = atomic_load_explicit(&lan_player_role, memory_order_acquire);
+        if (stage != NULL && primary) {
+            float old_x = x;
+            x = lan_local_marker_x(true, role, primary, x,
+                *(float *)((uint8_t *)stage + 0x40u),
+                *(float *)((uint8_t *)marker_right_coordinate + 0x10u),
+                *(float *)((uint8_t *)self + 0x64u),
+                *(float *)((uint8_t *)self + 0x7cu));
+            static unsigned marker_samples;
+            if ((marker_samples++ % 600u) == 0u)
+                LOGI("LAN local marker: role=%d side=%s originalX=%.2f localX=%.2f y=%.2f.",
+                    role, role == 2 ? "right" : "left", old_x, x, y);
+        }
+    }
+    original_ground_marker_render(self, sprite, x, y, method);
+}
 static _Atomic uint32_t profile_item_trace_count;
 static _Atomic bool profile_item_trace_enabled;
 static _Atomic uint32_t profile_item_set_override_count;
@@ -3038,6 +3103,10 @@ Java_com_sf2_lan_LanNativeBridge_nativeInstall(JNIEnv *env, jclass type) {
     struct library_location location = {0};
     dl_iterate_phdr(find_il2cpp, &location);
     if (!location.base) return JNI_FALSE;
+    marker_component_game_object = (void *(*)(void *, const void *))(location.base + 0x3B7C5F8u);
+    marker_game_object_active = (void (*)(void *, bool, const void *))(location.base + 0x3B7F8E4u);
+    marker_sprite_get = (void *(*)(void *, const void *))(location.base + 0x3B8A048u);
+    marker_sprite_set = (void (*)(void *, void *, const void *))(location.base + 0x3B8A084u);
 
 #if SF2_LAN_DIAGNOSTIC_TRACE_ALL_FLOATS
     const uintptr_t diagnostic_fighter_float_rvas[] = {
@@ -3163,6 +3232,8 @@ Java_com_sf2_lan_LanNativeBridge_nativeInstall(JNIEnv *env, jclass type) {
         const void *replacement;
         void **original;
     } hooks[] = {
+        {RVA_BACKGROUND_RENDER, hooked_background_render, (void **)&original_background_render},
+        {RVA_GROUND_MARKER_RENDER, hooked_ground_marker_render, (void **)&original_ground_marker_render},
         {RVA_GET_AXIS_UP, hooked_get_axis_up, (void **)&original_get_axis_up},
         {RVA_GET_AXIS_DOWN, hooked_get_axis_down, (void **)&original_get_axis_down},
         {RVA_GET_KEY, hooked_get_key, (void **)&original_get_key},
