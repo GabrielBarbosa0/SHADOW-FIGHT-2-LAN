@@ -1,5 +1,7 @@
 # Shadow Fight 2: Definitive Edition — LAN Multiplayer
 
+![Banner do Shadow Fight 2 LAN](assets/marketing/shadow-fight-lan.png)
+
 Projeto comunitário e experimental para adicionar multiplayer local via LAN ao
 APK Android ARM64 de **Shadow Fight 2: Definitive Edition 2.41.9**.
 

@@ -19,7 +19,10 @@ __pycache__/
 **/bin/
 **/obj/
 artifacts/
-assets/
+assets/*
+!assets/marketing/
+assets/marketing/*
+!assets/marketing/shadow-fight-lan.png
 AppPackages/
 *.user
 *.suo
