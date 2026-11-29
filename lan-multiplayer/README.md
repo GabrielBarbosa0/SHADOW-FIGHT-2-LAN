@@ -41,6 +41,20 @@ Set-Location .\lan-multiplayer
 python -m unittest discover -s tests -v
 ```
 
+## Iniciar o relay com interface gráfica
+
+No Windows, abra `INICIAR-RELAY-LAN.bat` na raiz do repositório. A janela inicia
+automaticamente o relay UDP na porta `24190` e mostra:
+
+- os endereços IP que podem ser usados pelos celulares;
+- o código compartilhado da sala;
+- P1 e P2, com nome, IP, porta e atividade;
+- configuração da partida, início da luta e eventuais erros de conexão.
+
+Os dois celulares devem usar o mesmo IP do computador, código de sala e porta.
+O iniciador usa `pythonw`, portanto não mantém uma janela de terminal aberta. Se
+o Firewall do Windows solicitar autorização, permita o Python em redes privadas.
+
 Antes de gerar uma build, consulte
 [`docs/LAN-MODE-DEVELOPMENT.md`](docs/LAN-MODE-DEVELOPMENT.md). O APK original,
 builds, saves, backups e artefatos temporários permanecem fora do Git.

@@ -69,6 +69,14 @@ Detalhes técnicos:
 - Python 3 para relay e testes;
 - APK local compatível da Definitive Edition.
 
+## Relay LAN com interface gráfica
+
+Para conectar dois celulares nesta versão alfa, execute
+[`INICIAR-RELAY-LAN.bat`](INICIAR-RELAY-LAN.bat). O aplicativo inicia o relay sem
+manter um CMD aberto e mostra o IP do computador, código da sala, porta UDP e o
+estado dos jogadores P1 e P2. Os dois aparelhos devem estar na mesma rede Wi-Fi
+e informar os mesmos dados exibidos na janela.
+
 | Propriedade | APK de referência |
 | --- | --- |
 | Pacote | `com.sf2.de` |
