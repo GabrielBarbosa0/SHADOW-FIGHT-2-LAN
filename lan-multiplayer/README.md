@@ -1,5 +1,21 @@
 # Módulo multiplayer LAN
 
+## Atualização: interface de sala (p164/p165)
+
+A candidata atual adiciona o botão **LAN** no Android: criar sala, entrar por
+IPv4/código, visualizar conexão e desconectar. O bootstrap não conecta mais
+automaticamente ao antigo `sf2lan.properties`. Equipamentos continuam fixos.
+
+**Ainda não é o fluxo completo de jogar pela sala:** abrir arena independente,
+revanche após `Completed` e abandonar combate seguem pendentes. A UI mostra
+esse limite explicitamente. O teste nos dois MuMu validou conexão via relay e
+saída/reentrada; não valida conexão direta em celulares nem nova partida.
+Veja [evidências e próximos pontos nativos](docs/ROOM-UI-P164.md).
+
+Os parágrafos abaixo são históricos de desenvolvimento, não o estado atual
+consolidado. A p163 corrigiu apresentação de vitória/derrota e retorno ao mapa;
+consulte [resultado da investigação](docs/RESULT-FLOW-P161.md).
+
 Pesquisa e implementação experimental de multiplayer local para o APK Android
 ARM64 de Shadow Fight 2: Definitive Edition. Este componente contém a ponte UDP,
 o hook IL2CPP, o relay, os scripts de build e a documentação da engenharia reversa.

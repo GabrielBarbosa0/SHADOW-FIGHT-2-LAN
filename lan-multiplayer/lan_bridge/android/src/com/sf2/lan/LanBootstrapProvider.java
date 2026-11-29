@@ -9,7 +9,9 @@ public final class LanBootstrapProvider extends ContentProvider {
     @Override
     public boolean onCreate() {
         if (getContext() != null) {
-            LanTransport.start(getContext().getApplicationContext());
+            // Manual lobby: do not silently reconnect to an old debugging relay.
+            LanNativeBridge.start();
+            LanRoomOverlay.start(getContext().getApplicationContext());
         }
         return true;
     }

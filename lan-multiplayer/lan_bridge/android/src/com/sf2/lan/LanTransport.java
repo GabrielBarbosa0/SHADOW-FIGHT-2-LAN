@@ -66,6 +66,48 @@ public final class LanTransport implements Runnable {
     private static final AtomicBoolean STARTED = new AtomicBoolean(false);
     private static volatile LanInputState remoteInput = LanInputState.NEUTRAL;
     private static volatile LanTransport activeTransport;
+    private static volatile String lastRoomStatus = "Fora da sala";
+    private volatile boolean stopRequested;
+    private volatile String roomStatus = "Conectando...";
+    private volatile boolean roomReady;
+
+    static String roomStatus() {
+        LanTransport current = activeTransport;
+        if (current == null) return lastRoomStatus;
+        return "P" + current.localPlayerRole + " • " + current.roomStatus
+            + (current.roomReady ? "\nConexão pronta. A abertura independente da arena ainda está em implementação." : "");
+    }
+
+    static boolean hasRoom() { return STARTED.get(); }
+
+    // Called by the lobby worker, never by the Android UI thread.
+    static synchronized void openRoom(Context context, Properties properties) {
+        if (!STARTED.compareAndSet(false, true))
+            throw new IllegalStateException("Saia da sala atual antes de criar ou entrar em outra.");
+        try {
+            LanTransport transport = new LanTransport(context.getApplicationContext(), properties);
+            transport.validate();
+            if (transport.localProfile == null)
+                throw new IllegalStateException("Perfil do jogo indisponível. Abra o dojo primeiro.");
+            // A new connection must not replay the previous arena generation.
+            transport.lastFightGeneration = LanNativeBridge.getFightGeneration();
+            activeTransport = transport;
+            lastRoomStatus = "Fora da sala";
+            LanNativeBridge.start();
+            Thread thread = new Thread(transport, "sf2-lan-room");
+            thread.setDaemon(true);
+            thread.start();
+        } catch (RuntimeException error) {
+            activeTransport = null;
+            STARTED.set(false);
+            throw error;
+        }
+    }
+
+    static void leaveRoom() {
+        LanTransport current = activeTransport;
+        if (current != null) current.stopRequested = true;
+    }
 
     private final Context context;
     private final String mode;
@@ -109,7 +151,7 @@ public final class LanTransport implements Runnable {
     private LanFightState remoteFightState = LanFightState.EMPTY;
     private LanFightAuthority localFightAuthority = LanFightAuthority.EMPTY;
     private LanFightAuthority remoteFightAuthority = LanFightAuthority.EMPTY;
-    private int localPlayerRole;
+    private volatile int localPlayerRole;
     private LanFightConfig localFightConfig;
     private LanFightConfig remoteFightConfig;
     private long lastFightConfigSend;
@@ -234,7 +276,7 @@ public final class LanTransport implements Runnable {
             Log.i(TAG, "Transporte iniciado em modo " + mode + " na porta " + port + ".");
 
             byte[] receiveBuffer = new byte[HEADER_SIZE + MAX_PAYLOAD];
-            while (!Thread.currentThread().isInterrupted()) {
+            while (!Thread.currentThread().isInterrupted() && !stopRequested) {
                 long now = System.currentTimeMillis();
                 updateMatchHandshake(now);
                 updateFightHandshake(now);
@@ -280,8 +322,10 @@ public final class LanTransport implements Runnable {
                     // O timeout curto permite enviar heartbeat e detectar desconexao.
                 }
             }
+            if (connected && peer != null) send(TYPE_DISCONNECT, new byte[0], peer);
         } catch (Exception error) {
             Log.e(TAG, "Transporte LAN encerrado por erro.", error);
+            lastRoomStatus = "Erro de conexão: " + error.getMessage();
             writeStatus("error", peer, error.toString());
         } finally {
             resetSession();
@@ -956,6 +1000,7 @@ public final class LanTransport implements Runnable {
     }
 
     private void publishSessionState() {
+        roomReady = isSessionReady();
         LanNativeBridge.setSessionReady(isSessionReady());
     }
 
@@ -995,6 +1040,12 @@ public final class LanTransport implements Runnable {
     }
 
     private void writeStatus(String state, InetSocketAddress address, String detail) {
+        roomReady = isSessionReady();
+        if (state.equals("waiting")) roomStatus = mode.equals("host") ? "Aguardando jogador..." : "Procurando sala...";
+        else if (state.equals("connected")) roomStatus = roomReady ? "Jogadores conectados" : "Negociando conexão...";
+        else if (state.equals("timeout")) roomStatus = "Conexão perdida; aguardando jogador";
+        else if (state.equals("disconnected")) roomStatus = "O outro jogador saiu";
+        else if (state.equals("error")) roomStatus = "Erro de conexão: " + detail;
         try {
             File status = externalFile(context, "sf2lan-status.json");
             String peerText = address == null ? "" : address.getAddress().getHostAddress() + ":" + address.getPort();
