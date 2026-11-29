@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import socket
+import time
 import unittest
 
 from lan_bridge.__main__ import mirror_fight_state, profile_with_equipment, pulse_buttons
@@ -548,6 +549,25 @@ class RelayTests(unittest.TestCase):
         second_ack = self.relay.poll(1.0)[0]
         self.assertEqual(second_ack.name, "start-confirmed")
         self.assertIn("acknowledgements=2/2", second_ack.detail)
+
+    def test_arena_request_resets_old_start_but_duplicate_keeps_new_config(self) -> None:
+        self.connect(self.player_one)
+        self.connect(self.player_two)
+        self.relay._active_start = FightStart(123, 1500)
+        self.relay._start_acked.update(self.relay._participants)
+        self.relay._start_sent_at = time.monotonic() - 10
+        payload = (456).to_bytes(4, "big")
+        self.player_one._send(PacketType.ARENA_OPEN, payload, self.player_one.peer_address)
+        self.relay.poll(1.0)
+        self.player_two.poll(1.0)
+        self.assertIsNone(self.relay._active_start)
+        config = FightConfig(7, 1234, "mountain")
+        endpoint = next(iter(self.relay._participants))
+        self.relay._fight_configs[endpoint] = config
+        self.player_one._send(PacketType.ARENA_OPEN, payload, self.player_one.peer_address)
+        self.relay.poll(1.0)
+        self.player_two.poll(1.0)
+        self.assertEqual(self.relay._fight_configs[endpoint], config)
 
     def test_relay_blocks_start_when_fight_configs_differ(self) -> None:
         self.relay.close()

@@ -245,6 +245,8 @@ static InstanceMethod original_fight_scene_fixed_update;
 static InstanceMethod original_fight_fixed_update;
 static InstanceMethod original_fight_simulation_step;
 static InstanceMethod original_dojo_scene_fixed_update;
+static InstanceMethod original_map_scene_update;
+static void (*original_map_scene_activate)(void *, void *, const void *);
 static GetSingletonMethod scene_manager_current;
 static SceneManagerOpenMethod scene_manager_open;
 static FightFlowLaunchMethod fight_flow_launch;
@@ -650,7 +652,7 @@ static void *first_list_item(void *list) {
     return *(void **)((uint8_t *)items + 0x20u);
 }
 
-static void *resolve_managed_class(const char *name) {
+static void *resolve_managed_class_in_namespace(const char *namespace_name, const char *name) {
     if (il2cpp_domain_get == NULL || il2cpp_domain_get_assemblies == NULL ||
         il2cpp_assembly_get_image == NULL || il2cpp_class_from_name == NULL) return NULL;
 
@@ -661,10 +663,14 @@ static void *resolve_managed_class(const char *name) {
     for (size_t i = 0; assemblies != NULL && i < assembly_count; i++) {
         void *image = il2cpp_assembly_get_image(assemblies[i]);
         if (image == NULL) continue;
-        void *klass = il2cpp_class_from_name(image, "", name);
+        void *klass = il2cpp_class_from_name(image, namespace_name, name);
         if (klass != NULL) return klass;
     }
     return NULL;
+}
+
+static void *resolve_managed_class(const char *name) {
+    return resolve_managed_class_in_namespace("", name);
 }
 
 static void *clone_player_profile(void *source) {
@@ -1081,7 +1087,8 @@ static bool managed_string_equals_ascii(void *managed_string, const char *ascii)
 // ListSF keeps every parsed FightConfig in HONJLEOFCHE+0xB0.  The original
 // Duel used by the prototype is uniquely identified by these three stable
 // strings.  Resolve it from the base list and copy the managed instance so the
-// LAN scene cannot mutate the campaign/Duel definition kept by the save.  The
+// top-level LAN fields are independent. Nested objects are STILL SHARED;
+// this is NOT sufficient isolation for launching a campaign fight. The
 // ListSF lookup method expects an external resource key, not the empty optional
 // name at +0x30 observed in this build, so it cannot clone this parsed object.
 static void *clone_canonical_lan_fight_config(void) {
@@ -1089,6 +1096,8 @@ static void *clone_canonical_lan_fight_config(void) {
         il2cpp_object_get_size == NULL) return NULL;
     void *manager = fight_config_manager_current(NULL);
     if (manager == NULL) return NULL;
+    void *expected_class = resolve_managed_class("GKNKCLFAOGJ");
+    if (expected_class == NULL) return NULL;
     void *list = *(void **)((uint8_t *)manager + 0xB0u);
     if (list == NULL) return NULL;
     void *items = *(void **)((uint8_t *)list + 0x10u);
@@ -1097,7 +1106,7 @@ static void *clone_canonical_lan_fight_config(void) {
     for (int32_t index = 0; index < count; index++) {
         void *config = *(void **)((uint8_t *)items + 0x20u +
             (size_t)index * sizeof(void *));
-        if (config == NULL ||
+        if (config == NULL || *(void **)config != expected_class ||
             !managed_string_equals_ascii(*(void **)((uint8_t *)config + 0x38u), "mountain") ||
             !managed_string_equals_ascii(*(void **)((uint8_t *)config + 0x118u), "samurai_spirit") ||
             !managed_string_equals_ascii(*(void **)((uint8_t *)config + 0x150u), "RANDOM_EQUIPMENT")) {
@@ -1122,37 +1131,10 @@ static void *clone_canonical_lan_fight_config(void) {
     return NULL;
 }
 
-static void *clone_current_fight_descriptor(void *config) {
-    if (config == NULL || il2cpp_image_base == 0 || il2cpp_object_new == NULL ||
-        il2cpp_object_get_size == NULL) return NULL;
-    void **class_reference = *(void ***)(
-        il2cpp_image_base + RVA_FIGHT_FLOW_CLASS_SLOT);
-    void *klass = class_reference == NULL ? NULL : *class_reference;
-    void *static_fields = klass == NULL ? NULL
-        : *(void **)((uint8_t *)klass + 0xB8u);
-    void *original = static_fields == NULL ? NULL
-        : *(void **)((uint8_t *)static_fields + 0x2C8u);
-    if (original == NULL) {
-        LOGE("Contexto de luta atual indisponivel para preparar a arena LAN.");
-        return NULL;
-    }
-    uint32_t object_size = il2cpp_object_get_size(original);
-    void *clone = object_size >= 0x48u && object_size <= 0x10000u
-        ? il2cpp_object_new(*(void **)original) : NULL;
-    if (clone == NULL) {
-        LOGE("Descritor de luta LAN nao pode ser clonado: original=%p tamanho=%u.",
-            original, object_size);
-        return NULL;
-    }
-    memcpy((uint8_t *)clone + 0x10u, (uint8_t *)original + 0x10u,
-        (size_t)object_size - 0x10u);
-    set_managed_field(clone, (void **)((uint8_t *)clone + 0x40u), config);
-    LOGI("Descritor de luta LAN clonado: original=%p clone=%p tamanho=%u config=%p.",
-        original, clone, object_size, config);
-    return clone;
-}
+#include "sf2_lan_arena.h"
 
 static void disarm_lan_after_return_to_dojo(void) {
+    arena_release();
     atomic_store_explicit(&session_ready, false, memory_order_release);
     atomic_store_explicit(&lan_fight_active, false, memory_order_release);
     atomic_store_explicit(&lan_local_fighter, 0, memory_order_release);
@@ -1165,9 +1147,7 @@ static void disarm_lan_after_return_to_dojo(void) {
     LOGI("Arena LAN desarmada ao retornar ao dojo; Duelo original preservado.");
 }
 
-static void hooked_dojo_scene_fixed_update(void *self, const void *method) {
-    original_dojo_scene_fixed_update(self, method);
-
+static void pump_lan_arena_request(void) {
     if (atomic_load_explicit(&lan_fight_active, memory_order_acquire) &&
         !atomic_load_explicit(&lan_arena_start_requested, memory_order_acquire)) {
         disarm_lan_after_return_to_dojo();
@@ -1176,22 +1156,56 @@ static void hooked_dojo_scene_fixed_update(void *self, const void *method) {
         &lan_arena_start_requested, false, memory_order_acq_rel)) return;
 
     // Only this Unity-thread callback may touch managed scene/config objects.
-    atomic_store_explicit(&session_ready, true, memory_order_release);
+    atomic_store_explicit(&session_ready, false, memory_order_release);
     void *config = clone_canonical_lan_fight_config();
-    void *fight_descriptor = clone_current_fight_descriptor(config);
-    if (config == NULL || fight_descriptor == NULL || fight_flow_launch == NULL) {
-        atomic_store_explicit(&session_ready, false, memory_order_release);
-        LOGE("Arena LAN abortada antes da transicao: config=%p descriptor=%p preparador=%p.",
-            config, fight_descriptor, fight_flow_launch);
+    if (config == NULL) {
+        LOGE("Arena LAN abortada: definicao GKNKCLFAOGJ indisponivel.");
+        atomic_store(&arena_phase, -1);
         return;
     }
-    // Mirrors InfoBattle.HCHGCPBGNDD: false, optionalConfig=null,
-    // prepare=true, transition=true, progression=false.  The internal route
-    // installs the fight/control context before loading ModuleFight.
-    fight_flow_launch(
-        fight_descriptor, false, NULL, true, true, false, NULL);
-    LOGI("Pedido de arena LAN entregue ao preparador interno: descriptor=%p config=%p.",
-        fight_descriptor, config);
+    arena_release();
+    arena_config_handle = arena_root(config);
+    void *manager = scene_manager_current ? scene_manager_current(NULL) : NULL;
+    if (!arena_config_handle || !arena_detach_lists(config) ||
+        !arena_prepare_controls() || !manager || !scene_manager_open) {
+        LOGE("Arena LAN: falha ao preparar contexto temporario.");
+        arena_release();
+        atomic_store(&arena_phase, -1);
+        return;
+    }
+    // Keep the template's profile-selection mode until the loader has produced
+    // its two independent profile bases. PVP here makes CBGFNOBBKEM index the
+    // still-empty player list (p181). prepare_pvp_fight_config changes ONLY
+    // this detached config to PVP before FightScene creates the combat object.
+    // This does not call the campaign launcher, energy or cooldown setters.
+    atomic_store(&independent_arena, true);
+    atomic_store(&arena_phase, 2);
+    atomic_store(&session_ready, true);
+    bool accepted = scene_manager_open(manager, 6, config, NULL, true, NULL);
+    LOGI("LAN independent arena: accepted=%d config=%p listsDetached=1.", accepted, config);
+    if (!accepted) {
+        atomic_store(&session_ready, false);
+        arena_release();
+        atomic_store(&arena_phase, -1);
+    }
+}
+
+static void hooked_dojo_scene_fixed_update(void *self, const void *method) {
+    original_dojo_scene_fixed_update(self, method);
+    pump_lan_arena_request();
+}
+
+static void hooked_map_scene_activate(void *self, void *payload, const void *method) {
+    // EndFightScreen returns to the map, not necessarily the dojo. Disarm
+    // before map UI builds previews so no LAN factory overrides leak to Duel.
+    if (atomic_load(&independent_arena) && atomic_load(&lan_fight_active))
+        disarm_lan_after_return_to_dojo();
+    original_map_scene_activate(self, payload, method);
+}
+
+static void hooked_map_scene_update(void *self, const void *method) {
+    original_map_scene_update(self, method);
+    pump_lan_arena_request();
 }
 
 static void *canonical_profile_item_for_slot(void *slot) {
@@ -2012,6 +2026,7 @@ static void hooked_fight_scene_create_fight(
             fight_config, player_profile, opponents, &effective_player_profile)
         : NULL;
     bool lan_configured = activate_lan_fight && pvp_config != NULL;
+    if (lan_configured && atomic_load(&independent_arena)) atomic_store(&arena_phase, 3);
     void *effective_config = pvp_config == NULL ? fight_config : pvp_config;
     LOGI(
         "FightScene: sessaoPronta=%d modo original=%d configOriginal=%p configEfetiva=%p.",
@@ -3418,12 +3433,20 @@ Java_com_sf2_lan_LanNativeBridge_nativeInstall(JNIEnv *env, jclass type) {
             (void **)&original_fight_simulation_step},
         {RVA_DOJO_SCENE_FIXED_UPDATE, hooked_dojo_scene_fixed_update,
             (void **)&original_dojo_scene_fixed_update},
+        {0x35212C0u, hooked_map_scene_update, (void **)&original_map_scene_update},
+        {0x352314Cu, hooked_map_scene_activate, (void **)&original_map_scene_activate},
         {RVA_REGISTER_INPUT_BINDING, hooked_register_input_binding,
             (void **)&original_register_input_binding},
         {RVA_RESOLVE_INPUT_FIGHTER, hooked_resolve_input_fighter,
             (void **)&original_resolve_input_fighter},
         {RVA_FIGHTER_AI_ANIMATION_EVENT, hooked_fighter_ai_animation_event,
             (void **)&original_fighter_ai_animation_event},
+        {0x1E4B248u, hooked_arena_config_resolve,
+            (void **)&original_config_resolve},
+        {0x3192AB4u, hooked_arena_action_buttons_init,
+            (void **)&original_action_buttons_init},
+        {0x3572818u, hooked_arena_stick_start,
+            (void **)&original_stick_start},
         {RVA_AI_PLANNER_SELECT_ACTION, hooked_ai_planner_select_action,
             (void **)&original_ai_planner_select_action},
         {RVA_FIGHT_CONFIG_EQUIPMENT_RULE_GET,
@@ -3475,6 +3498,7 @@ Java_com_sf2_lan_LanNativeBridge_nativeInstall(JNIEnv *env, jclass type) {
             (void **)&original_combat_round_finish},
         {0x34E80B8u, hooked_combat_match_finish,
             (void **)&original_combat_match_finish},
+        {0x33BAAD4u, hooked_arena_settlement, (void **)&original_arena_settlement},
         {0x34F4B5Cu, hooked_combat_result_ready,
             (void **)&original_combat_result_ready},
         {0x31E4A90u, hooked_combat_result_open,
@@ -3703,8 +3727,16 @@ Java_com_sf2_lan_LanNativeBridge_nativeRequestArenaStart(
 ) {
     (void)env;
     (void)type;
+    if (atomic_load(&arena_phase) > 0) return;
+    atomic_store(&arena_phase, 1);
     atomic_store_explicit(&lan_arena_start_requested, true, memory_order_release);
     LOGI("Pedido de abertura da arena LAN entregue a thread do Unity.");
+}
+
+JNIEXPORT jint JNICALL
+Java_com_sf2_lan_LanNativeBridge_nativeGetArenaPhase(JNIEnv *env, jclass type) {
+    (void)env; (void)type;
+    return atomic_load(&arena_phase);
 }
 
 JNIEXPORT void JNICALL

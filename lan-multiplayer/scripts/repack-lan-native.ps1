@@ -39,6 +39,10 @@ $keystore = Join-Path $repoRoot '.tools\shadow-fight-lan-debug.keystore'
 $buildTools = Join-Path $env:LOCALAPPDATA 'Android\Sdk\build-tools\36.1.0'
 $zipalign = Join-Path $buildTools 'zipalign.exe'
 $apksigner = Join-Path $buildTools 'apksigner.bat'
+$lobbyFont = Join-Path $repoRoot 'assets\fonts\sakkal-majalla-bold.ttf'
+if ($RebuildBridge -and -not (Test-Path -LiteralPath $lobbyFont -PathType Leaf)) {
+    throw "Fonte do lobby ausente: $lobbyFont"
+}
 foreach ($required in @($ndkClang, $keystore, $zipalign, $apksigner)) {
     if (-not (Test-Path -LiteralPath $required)) {
         throw "Dependencia de build ausente: $required"
@@ -118,8 +122,13 @@ if ($TraceAllFighterFloats) {
         & (Join-Path $buildTools 'd8.bat') --release --min-api 24 --lib $androidJar --output $dex $bridgeJar
         if ($LASTEXITCODE -ne 0) { throw 'd8 falhou.' }
         Copy-Item -LiteralPath (Join-Path $dex 'classes.dex') -Destination (Join-Path $stage 'classes8.dex')
-        & jar --update --file $unsignedApk -C $stage classes8.dex
-        if ($LASTEXITCODE -ne 0) { throw 'Atualizacao de classes8.dex falhou.' }
+        # Old bridge bases predate the themed lobby. Rebuilding Java must also
+        # include its font instead of silently falling back to Android sans.
+        $fontDirectory = Join-Path $stage 'assets\sf2lan\fonts'
+        New-Item -ItemType Directory -Path $fontDirectory -Force | Out-Null
+        Copy-Item -LiteralPath $lobbyFont -Destination (Join-Path $fontDirectory 'sakkal-majalla-bold.ttf')
+        & jar --update --file $unsignedApk -C $stage classes8.dex -C $stage 'assets/sf2lan/fonts/sakkal-majalla-bold.ttf'
+        if ($LASTEXITCODE -ne 0) { throw 'Atualizacao do bridge e fonte do lobby falhou.' }
     }
 
     & $zipalign -p -f 4 $unsignedApk $alignedApk

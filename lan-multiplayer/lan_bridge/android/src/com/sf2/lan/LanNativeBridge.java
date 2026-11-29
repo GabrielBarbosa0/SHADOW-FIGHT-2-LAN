@@ -166,6 +166,14 @@ public final class LanNativeBridge {
         return true;
     }
 
+    static int arenaPhase() {
+        if (!installed) return 0;
+        try { return nativeGetArenaPhase(); }
+        catch (UnsatisfiedLinkError error) { return 0; }
+    }
+
+    private static native int nativeGetArenaPhase();
+
     public static LanInputState readLocalInput() {
         if (!installed) {
             return LanInputState.NEUTRAL;

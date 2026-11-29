@@ -225,7 +225,6 @@ final class LanRoomOverlay {
         startFight.setOnClickListener(view -> {
             if (LanTransport.requestFightStart()) {
                 warning.setVisibility(android.view.View.GONE);
-                dialog.dismiss();
             } else {
                 warning.setVisibility(android.view.View.VISIBLE);
                 warning.setText(LanTransport.startFightHint());
@@ -238,6 +237,11 @@ final class LanRoomOverlay {
         Runnable refresh = new Runnable() {
             public void run() {
                 if (!dialog.isShowing() || activity.isFinishing()) return;
+                int arenaPhase = LanNativeBridge.arenaPhase();
+                if (arenaPhase == 2 || arenaPhase == 3) {
+                    dialog.dismiss();
+                    return;
+                }
                 boolean active = LanTransport.hasRoom();
                 status.setText(LanTransport.roomStatus());
                 create.setEnabled(!active && !busy.get()); join.setEnabled(!active && !busy.get());

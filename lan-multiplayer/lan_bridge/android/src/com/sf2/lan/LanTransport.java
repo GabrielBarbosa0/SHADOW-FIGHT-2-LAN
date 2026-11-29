@@ -88,7 +88,8 @@ public final class LanTransport implements Runnable {
     static boolean canStartFight() {
         LanTransport current = activeTransport;
         return current != null && current.localPlayerRole == 1
-            && current.roomReady && current.pendingArenaRequest == 0;
+            && current.roomReady && current.pendingArenaRequest == 0
+            && LanNativeBridge.arenaPhase() <= 0;
     }
 
     static String startFightHint() {
@@ -189,6 +190,7 @@ public final class LanTransport implements Runnable {
     private volatile int lastRemoteArenaRequest;
     private volatile boolean arenaRequestAcked;
     private long lastArenaRequestSend;
+    private int observedArenaPhase;
 
     private LanTransport(Context context, Properties properties) {
         this.context = context;
@@ -495,6 +497,26 @@ public final class LanTransport implements Runnable {
     }
 
     private void updateArenaStartHandshake(long now) throws Exception {
+        int phase = LanNativeBridge.arenaPhase();
+        if (phase != observedArenaPhase) {
+            int previous = observedArenaPhase;
+            observedArenaPhase = phase;
+            if (phase < 0 || (phase == 0 && previous >= 2)) {
+                pendingArenaRequest = 0;
+                arenaRequestAcked = false;
+                lastArenaRequestSend = 0;
+                localFightReady = remoteFightReady = false;
+                fightStartScheduled = fightStartAcked = false;
+                localFightConfig = remoteFightConfig = null;
+                localFightState = remoteFightState = LanFightState.EMPTY;
+                localFightAuthority = remoteFightAuthority = LanFightAuthority.EMPTY;
+                LanNativeBridge.clearAuthoritativeFightState();
+                roomStatus = phase < 0 ? "Nao foi possivel iniciar a luta. Tente novamente."
+                    : "Pronto para outra luta.";
+            } else if (phase == 3) {
+                roomStatus = "Luta em andamento.";
+            }
+        }
         if (localPlayerRole != 1 || pendingArenaRequest == 0 || arenaRequestAcked
             || peer == null || !connected || !isSessionReady()
             || now - lastArenaRequestSend < ARENA_OPEN_RETRY_INTERVAL_MS) {
@@ -692,6 +714,9 @@ public final class LanTransport implements Runnable {
         if (!connected || !isSessionReady() || controllerMode) {
             return;
         }
+        // A previous native generation remains readable in the dojo. It must
+        // not be announced as a new arena while the room is waiting to start.
+        if (LanNativeBridge.arenaPhase() < 2) return;
         int generation = LanNativeBridge.getFightGeneration();
         if (generation > 0 && generation != lastFightGeneration) {
             lastFightGeneration = generation;
@@ -1100,6 +1125,7 @@ public final class LanTransport implements Runnable {
         arenaRequestAcked = false;
         lastArenaRequestSend = 0;
         lastProfileSend = 0;
+        observedArenaPhase = 0;
         lastReadySend = 0;
         lastFightGeneration = 0;
         localFightReady = false;

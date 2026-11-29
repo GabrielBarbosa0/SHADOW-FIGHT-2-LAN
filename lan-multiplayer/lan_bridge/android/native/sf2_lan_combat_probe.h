@@ -28,19 +28,25 @@ static void (*original_combat_round_finish)(void *, void *, void *, int32_t, con
 static void (*original_combat_match_finish)(void *, bool, const void *);
 static void (*original_combat_result_ready)(void *, void *, const void *);
 static void (*original_combat_result_open)(void *, void *, const void *);
+#include "sf2_lan_arena_result.h"
 #include "sf2_combat_epoch.h"
 #include "sf2_combat_terminal.h"
 
 static int combat_profile_side(void *profile);
 
 // GDJANKNJPDE (0x34E80B8) calls 0x33C8BDC when its bool is true.
-// p161 proved that bypassing this quest gate still reached OpenEndFightScreen
-// with an empty screen. Keep the native argument; trace the real UI dispatch.
+// Disabling quests alone did not isolate settlement (p182 save comparison).
+// Independent arenas also intercept settlement below; other fights retain
+// the native argument and campaign result pipeline unchanged.
 static void hooked_combat_match_finish(void *fight, bool run_quests, const void *method) {
     bool lan = fight && atomic_load(&lan_fight_active) &&
         (uintptr_t)fight == atomic_load(&lan_active_fight);
     if (lan) LOGI("COMBAT_MATCH_FINISH role=%d runQuests=%d", atomic_load(&lan_player_role), run_quests);
-    original_combat_match_finish(fight, run_quests, method);
+    void *previous = arena_settling_fight;
+    bool independent = lan && atomic_load(&independent_arena);
+    if (independent) arena_settling_fight = fight;
+    original_combat_match_finish(fight, independent ? false : run_quests, method);
+    arena_settling_fight = previous;
     if (lan) LOGI("COMBAT_MATCH_FINISH_RETURN role=%d", atomic_load(&lan_player_role));
 }
 

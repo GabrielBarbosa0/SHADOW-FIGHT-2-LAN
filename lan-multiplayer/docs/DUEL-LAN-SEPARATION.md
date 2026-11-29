@@ -87,7 +87,7 @@ lobby é aberto diretamente no dojo; portanto não existe descritor atual que
 possa ser clonado nesse ponto. A p179 confirmou isso e voltou ao caminho
 direto apenas para diagnóstico.
 
-### Próximo passo preciso
+### Hipótese anterior (substituída pela auditoria abaixo)
 
 Localizar a fábrica/lista que cria o descritor `ABEJDADOLIF` associado ao
 `FightConfig`, ou criar uma instância transitória válida com os mesmos campos
@@ -97,3 +97,176 @@ descritor e do `FightConfig`, `progression=false`, sem passar por
 `FightScene.CreateFight` inicializam antes de considerar a separação concluída.
 
 Evidência resumida: `docs/evidence/p178-independent-arena.txt`.
+
+## Auditoria de tipos e efeitos colaterais — 2026-11-29
+
+**Correção importante das hipóteses acima:** não procurar um segundo descritor
+para colocar a definição de luta em `+0x40`. O dump local
+`build/il2cpp-dump-p175/dump.cs` e a desmontagem ARM64 mostram:
+
+| Objeto / método | Evidência |
+| --- | --- |
+| `GKNKCLFAOGJ` | É a definição de luta de 400 bytes encontrada na lista; contém mapa em `+0x38` e regras em `+0x150`. |
+| `GKNKCLFAOGJ+0x10` | Identificador `ABEJDADOLIF`, não outra definição de luta. |
+| `GKNKCLFAOGJ+0x40` | Nó de mapa `DKEEDGOIEEO`; substituir por `GKNKCLFAOGJ` viola o layout esperado. |
+| `InfoBattle.GetCurrentFight`, `0x34FF8B4` | Retorna `GKNKCLFAOGJ`. |
+| `NJBJOBKIPLM.HCHGCPBGNDD`, `0x33BC8A4` | Primeiro argumento é diretamente `GKNKCLFAOGJ`; terceiro é `DKEEDGOIEEO`. |
+| chamada em `0x33BCB8C` | Invoca `MINELLGJEEE(ABEJDADOLIF)`, `0x307646C`, que escreve no objeto de jogador em `+0x270` e chama `0x30130C0`. Não é um lançamento livre de efeitos de campanha. |
+| callback `0x33D08C4` | Também percorre estado do jogador e chama `0x33C6374`, `0x33D1098`, `0x2FAEE5C`; isolar esses efeitos antes de reutilizar o preparador. |
+| `ActionButtons.Init`, `0x3192AB4` | Em `0x319301C`, resolve configuração pelo método genérico `0x1E4B248` e lê `ShowController` em `+0x21`, pertencente a `BuildSettingsConfig`. |
+
+O último booleano do preparador **não foi identificado como uma opção para
+desligar progressão**. A indicação anterior `progression=false` era uma
+inferência incorreta. Tampouco está comprovado que a exceção de DI seja causada
+pela ausência do objeto no campo estático `+0x2C8`: a resolução de
+`BuildSettingsConfig` deve ser investigada separadamente.
+
+### Alterações desta retomada
+
+- Removida a função que clonava um objeto estático e sobrescrevia seu `+0x40`
+  com uma definição de luta de tipo incompatível.
+- A seleção da configuração agora verifica a classe `GKNKCLFAOGJ` em runtime.
+- O início continua abortando antes da transição, com sessão desarmada e log
+  explícito. Não chamar o preparador de campanha só porque o tipo foi corrigido.
+- A cópia atual é **rasa**: listas, nó de mapa e identificador permanecem
+  compartilhados. Ela não comprova isolamento de save e não deve ser usada
+  para uma luta independente até que os objetos mutáveis estejam isolados.
+- O repack com `-RebuildBridge` inclui a fonte em
+  `assets/sf2lan/fonts/sakkal-majalla-bold.ttf`, inclusive usando bases antigas.
+- Adicionado `scripts/audit-arena-types.py`: valida sete premissas de tipos/RVAs
+  contra o dump local, sem distribuir o dump nem alterar o APK.
+
+### Validação e pendências
+
+Compilação ARM64 passou, 67 testes Python passaram, auditoria de tipos passou
+e o parser PowerShell aceitou o repack. Não foi gerado nem instalado novo APK
+nesta retomada; nenhum save do dispositivo foi modificado por estas ações.
+Os testes não comprovam abertura de arena nem isolamento do duelo.
+
+Próximo trabalho: localizar o registro/carregamento de `BuildSettingsConfig`
+no fluxo original e montar apenas o contexto de cena necessário. Separar
+explicitamente os efeitos persistentes do preparador e da finalização; depois
+validar lobby → arena → resultado → nova luta nos dois MuMu e comparar os
+campos de progresso, recompensa e cooldown do duelo. Manter p174 como rollback
+instalável e não declarar esta etapa como checkpoint jogável.
+
+## Retomada: preparação da arena p180/p181 — 2026-11-29
+
+Este registro sucede o estado da auditoria acima. A p180 foi gerada e instalada
+nos dois MuMu (5555 e 5557), com backup prévio em `backups/p180-before-p1`
+e `backups/p180-before-p2`. O APK original e o save de distribuição foram
+preservados. O teste usa relay no PC; não comprova conexão direta entre celulares.
+
+- O botão enviou o pedido à thread Unity; ambos os aparelhos abortaram antes
+  da transição, com `Arena LAN: falha ao preparar contexto temporario`.
+- Encontrado erro na resolução de `BuildSettingsConfig`: seu namespace é
+  `Core.Configs.Models`, mas a busca anterior usava namespace vazio. A p181
+  corrige isso e inclui diagnóstico por lista/configuração.
+- Os containers `List<T>` da configuração são clonados, com arrays separados
+  e barreiras de escrita. Seus elementos ainda são compartilhados até a
+  clonagem específica dos perfis; isso NÃO comprova isolamento completo.
+- O contexto temporário dos controles fica restrito a `ActionButtons.Init`
+  (`0x3192AB4`) e `Stick.Start` (`0x3572818`), com MethodInfo específico
+  `0x41D8DB8`. Não substitui globalmente a configuração do jogo.
+- Adicionado estado nativo de abertura (fila, carregamento, luta, falha)
+  para o lobby fechar em ambos os lados e permitir nova tentativa após falha.
+
+Validação estática: 67 testes Python e oito premissas do dump passaram.
+A p180 não abriu a arena; a p181 permanece candidata, sem checkpoint aprovado.
+Ainda é necessário provar abertura, controles, fim de luta, retorno e repetição,
+além de comparar progresso/recompensas/cooldown antes e depois.
+
+### Resultado observado da p181
+
+Instalada nos dois MuMu. SHA-256:
+`AD4EB474AE8715EB9E443569B8DD6FFF9864F5631B59819D73561E85EEB81331`.
+Em ambos, `accepted=1` e duas resoluções de controles confirmam a superação
+do bloqueio anterior. Porém o carregador falhou em `CBGFNOBBKEM` (`0x33C1524`),
+chamado por `JPBDCHPCDIM` (`0x33C289C`), com índice de lista fora de faixa.
+A mudança para PVP estava ocorrendo antes da criação dos perfis. A candidata
+p182 preserva o modo de seleção do template durante o carregamento; a conversão
+para PVP continua no ponto existente `prepare_pvp_fight_config`, antes de criar
+o combate. A p181 NÃO é checkpoint jogável. Evidência visual local:
+`tmp/p181-loader.png`.
+
+### p182: abertura independente confirmada (teste em andamento)
+
+SHA-256: `652FE4E081782B3777143D53E9145A217E64A3511F02DC926B0B5FBFBC134B51`.
+Instalada nos dois MuMu. Pelo dojo: abrir LAN, conectar ambos ao relay e clicar
+INICIAR LUTA em P1 abriu a arena nas duas telas, sem navegar para o Duelo.
+Capturas `tmp/p182-arena-p1.png` e `tmp/p182-arena-p2.png` mostram cronômetro
+136, Shadow/Espada Ninja e marca local correta. Logs de P1 às 12:47:39–40
+registram `KatanaStepForward` e `KatanaSlash` publicados por P1 e aplicados
+do jogador 2 após comando no segundo MuMu. A IA continua suprimida.
+Ainda falta validar o ciclo completo e isolamento persistente; não marcar
+como separação concluída apenas pela abertura bem-sucedida.
+
+### p182: ciclo final e vazamento de campanha confirmado
+
+Dois rounds por timeout encerraram 2–0. Em 12:52:14 os dois processos
+registraram `COMBAT_RESULT_PRESENTATION`: P1 outcome=1 e P2 outcome=0.
+Capturas `tmp/p182-result-p1.png` / `p182-result-p2.png` mostram You win/You lose.
+Ao confirmar OK, o jogo voltou ao MAPA, não ao dojo. A desativação anterior
+só no dojo deixou os hooks LAN ativos nos previews do mapa.
+
+O comparador semântico `scripts/compare-lan-save.py` identificou sete diferenças
+por aparelho entre o backup inicial e o save pós-luta: contador de aberturas,
+Money +624, Bonus +9, FirstHits +1, LongRounds +2, PerfectRound +2,
+TournamentsBeaten +1. Os registros de Duelo/cooldown não mudaram. Logo,
+**modo 17 sozinho NÃO isola recompensas nem contadores de campanha**.
+
+### Candidata p183 (exige novo teste)
+
+- `MapScene.CEPBMJEECNN`, `0x352314C`: desarma LAN antes dos previews de mapa.
+- `MapScene.Update`, `0x35212C0`: consome o mesmo pedido de abertura do dojo.
+- `CPPLNBDPBGM.GDJANKNJPDE`, `0x34E80B8`: na arena independente, desliga o
+  gate de quests e delimita a chamada de finalização nesta thread.
+- Chamada `0x34E833C` → `NJBJOBKIPLM.GDJANKNJPDE`, `0x33BAAD4`: substituída
+  somente nessa janela e para a configuração ativa por um resultado temporário
+  `LIJACBBJKKH` (0x80 bytes), usando seu construtor `0x30F2F90`. Não executa
+  o pipeline de recompensas/counters. A limpeza nativa do combate permanece.
+- `0x34F4B5C` continua entregando o resultado à tela normal e à correção de
+  perspectiva Win/Lose já existente. As recompensas temporárias ficam em zero.
+
+Não restaurar saves antigos sobre os atuais. Comparar a p183 contra o snapshot
+pós-p182, para não confundir os ganhos já observados com efeitos da candidata.
+
+### p183: teste real em 29/11/2026, 13:17–13:24 (ainda parcial)
+
+APK SHA-256: `39EDDE7EB95AE7810F44BF5219836CB7324A79185A08AEC7052F4F945566D61D`.
+Instalada somente em MuMu `127.0.0.1:5555` e `127.0.0.1:5557`.
+INICIAR LUTA no dojo abriu ambas as arenas. Comandos pelos dois analógicos
+e ataque de P1 foram exercitados. Dois rounds por timeout terminaram 2–0.
+Às 13:22:57, ambos registraram o bypass de settlement; apresentação de resultado
+P1 outcome=1 / P2 outcome=0. Capturas `tmp/p183-result-p1.png` e
+`tmp/p183-result-p2.png`: You win/You lose, moedas e experiência em zero.
+Não confundir os contadores visuais Perfect com uma validação das mensagens
+de combate, que continuam fora desta etapa.
+
+OK retornou ao mapa nos dois aparelhos, desarmando LAN às 13:23:26.
+`tmp/p183-map-lobby.png` mostra INICIAR LUTA habilitado e Duelo original
+ainda disponível. Não foi necessário clicar no Duelo para entrar na LAN.
+
+**Isolamento persistente incompleto:** comparação de `tmp/p182-after-pN-users.xml`
+com `tmp/p183-after-pN-users.xml` (N=1,2), depois de OK:
+
+- Money/Bonus, registros de Duelo e cooldown: sem alteração;
+- GameLaunchIndex: +1 (abertura do aplicativo);
+- LongRounds: +2; PerfectRound: +2; TournamentsBeaten: +1 em ambos.
+
+Portanto, o bypass de settlement corrigiu recompensas, mas não todos os
+contadores. Ainda localizar os escritores desses três contadores; não restaurar
+o save antigo nem zerar contadores para ocultar o problema.
+
+**Segunda partida:** clique no LAN do mapa abriu a cena em ambos (`accepted=1`
+às 13:23:53), mas o START ficou bloqueado. O relay descartava as novas
+FightConfigs no primeiro FIGHT_READY após o ciclo anterior; os clientes já
+tinham confirmado as configs entre si e não as reenviavam. Correção no relay:
+ARENA_OPEN novo e válido de P1 reinicia o ciclo ANTES das configs; retransmissão
+do mesmo pedido não apaga estado. Teste de regressão adicionado (68 testes
+Python passam). A correção do relay ainda exige repetir duas partidas reais.
+
+O relay foi reiniciado com o código corrigido e os dois aplicativos reabertos
+para sair da segunda arena bloqueada. Nenhum save foi restaurado. Não há novo
+checkpoint aprovado. Próximos gates: segunda partida completa, isolamento dos
+contadores, teste do Duelo original fora da LAN e conexão direta sem relay.

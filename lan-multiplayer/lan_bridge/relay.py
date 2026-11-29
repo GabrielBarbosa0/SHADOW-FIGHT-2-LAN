@@ -92,6 +92,7 @@ class LanRoomRelay:
         self._match_config: MatchConfig | None = None
         self._match_config_acked: set[tuple[int, tuple[str, int]]] = set()
         self._last_match_config_send = 0.0
+        self._arena_request = 0
 
     @property
     def local_address(self) -> tuple[str, int]:
@@ -178,6 +179,18 @@ class LanRoomRelay:
             )]
         if packet.kind is PacketType.MATCH_CONFIG_ACK:
             return [self._handle_match_config_ack(endpoint, packet)]
+
+        if packet.kind is PacketType.ARENA_OPEN:
+            if self._player_number(endpoint) != 1 or len(packet.payload) != 4:
+                return [RelayEvent("rejected", address, packet, "Invalid arena owner/request.")]
+            request = int.from_bytes(packet.payload, "big", signed=True)
+            if request <= 0:
+                return [RelayEvent("rejected", address, packet, "Invalid arena request ID.")]
+            if request != self._arena_request:
+                # Reset BEFORE new configs arrive, not at the first READY:
+                # Android stops resending config once both peers agree on it.
+                self._reset_fight()
+                self._arena_request = request
 
         if self.fight_start_delay_ms is not None and packet.kind is PacketType.FIGHT_READY:
             return [self._handle_fight_ready(data, endpoint, packet, now)]
@@ -422,6 +435,7 @@ class LanRoomRelay:
         self._last_start_send = 0.0
 
     def _reset_match(self) -> None:
+        self._arena_request = 0
         self._profiles.clear()
         self._match_config = None
         self._match_config_acked.clear()
