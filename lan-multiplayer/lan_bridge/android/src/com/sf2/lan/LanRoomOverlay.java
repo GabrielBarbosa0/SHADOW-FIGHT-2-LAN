@@ -8,6 +8,8 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.view.Gravity;
 import android.view.ViewGroup;
 import android.widget.Button;
@@ -27,6 +29,17 @@ final class LanRoomOverlay {
     private static final AtomicBoolean STARTED = new AtomicBoolean();
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static final String BUTTON_TAG = "sf2-lan-room-button";
+    private static final int PARCHMENT_DARK = Color.rgb(108, 74, 53);
+    private static final int PARCHMENT = Color.rgb(187, 149, 100);
+    private static final int BORDER = Color.rgb(52, 40, 28);
+    private static final int TITLE_YELLOW = Color.rgb(248, 248, 128);
+    private static final int TITLE_BROWN = Color.rgb(103, 62, 36);
+    private static final int EXIT_DARK = Color.rgb(138, 77, 46);
+    private static final int EXIT_LIGHT = Color.rgb(188, 128, 74);
+    private static final int BUTTON_LIGHT = Color.rgb(255, 255, 217);
+    private static final int BUTTON_DARK = Color.rgb(198, 182, 158);
+    private static final int BUTTON_TEXT = Color.rgb(47, 37, 27);
+    private static volatile Typeface lobbyTypeface;
 
     static void start(Context context) {
         if (!(context instanceof Application) || !STARTED.compareAndSet(false, true)) return;
@@ -47,14 +60,49 @@ final class LanRoomOverlay {
         return Math.round(value * activity.getResources().getDisplayMetrics().density);
     }
 
+    private static Typeface typeface(Activity activity) {
+        Typeface result = lobbyTypeface;
+        if (result != null) return result;
+        try {
+            result = Typeface.createFromAsset(activity.getAssets(), "sf2lan/fonts/sakkal-majalla-bold.ttf");
+        } catch (RuntimeException ignored) {
+            result = Typeface.DEFAULT_BOLD;
+        }
+        lobbyTypeface = result;
+        return result;
+    }
+
+    private static GradientDrawable background(Activity activity, int top, int bottom) {
+        GradientDrawable drawable = new GradientDrawable(
+            GradientDrawable.Orientation.TOP_BOTTOM, new int[] { top, bottom });
+        drawable.setStroke(dp(activity, 2), BORDER);
+        drawable.setCornerRadius(dp(activity, 2));
+        return drawable;
+    }
+
+    private static void styleButton(Activity activity, Button button, boolean exit) {
+        button.setTypeface(typeface(activity));
+        button.setTextSize(19);
+        button.setTextColor(exit ? BUTTON_LIGHT : BUTTON_TEXT);
+        button.setBackground(background(activity,
+            exit ? EXIT_LIGHT : BUTTON_LIGHT,
+            exit ? EXIT_DARK : BUTTON_DARK));
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, dp(activity, 50));
+        params.setMargins(0, dp(activity, 4), 0, dp(activity, 4));
+        button.setLayoutParams(params);
+    }
+
     private static void attach(Activity activity) {
         ViewGroup root = activity.findViewById(android.R.id.content);
         if (root == null || root.findViewWithTag(BUTTON_TAG) != null) return;
         Button button = new Button(activity);
         button.setTag(BUTTON_TAG);
         button.setText("LAN");
-        button.setTextColor(Color.WHITE);
-        button.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.rgb(32, 72, 94)));
+        button.setTypeface(typeface(activity));
+        button.setTextSize(18);
+        button.setTextColor(TITLE_YELLOW);
+        button.setBackground(background(activity, PARCHMENT_DARK, TITLE_BROWN));
         FrameLayout.LayoutParams layout = new FrameLayout.LayoutParams(dp(activity, 76), dp(activity, 48), Gravity.TOP | Gravity.RIGHT);
         layout.topMargin = dp(activity, 42);
         layout.rightMargin = dp(activity, 12);
@@ -65,7 +113,9 @@ final class LanRoomOverlay {
     private static TextView label(Activity a, LinearLayout column, String text) {
         TextView label = new TextView(a);
         label.setText(text);
-        label.setTextSize(15);
+        label.setTextSize(19);
+        label.setTextColor(BUTTON_TEXT);
+        label.setTypeface(typeface(a));
         label.setPadding(0, dp(a, 6), 0, dp(a, 6));
         column.addView(label);
         return label;
@@ -76,6 +126,11 @@ final class LanRoomOverlay {
         field.setSingleLine(true);
         field.setHint(hint);
         field.setText(value);
+        field.setTextSize(19);
+        field.setTextColor(BUTTON_TEXT);
+        field.setHintTextColor(PARCHMENT_DARK);
+        field.setTypeface(typeface(a));
+        field.setBackgroundTintList(android.content.res.ColorStateList.valueOf(BORDER));
         column.addView(field);
         return field;
     }
@@ -84,6 +139,7 @@ final class LanRoomOverlay {
         LinearLayout column = new LinearLayout(activity);
         column.setOrientation(LinearLayout.VERTICAL);
         column.setPadding(dp(activity, 20), dp(activity, 8), dp(activity, 20), dp(activity, 8));
+        column.setBackgroundColor(PARCHMENT);
         TextView addresses = label(activity, column, "Consultando IP local...");
         new Thread(() -> {
             String value = localAddresses();
@@ -95,11 +151,19 @@ final class LanRoomOverlay {
         TextView status = label(activity, column, LanTransport.roomStatus());
         TextView warning = label(activity, column, "");
         warning.setVisibility(android.view.View.GONE);
-        Button create = new Button(activity); create.setText("CRIAR SALA"); column.addView(create);
-        Button join = new Button(activity); join.setText("ENTRAR NA SALA"); column.addView(join);
-        Button leave = new Button(activity); leave.setText("SAIR DA SALA"); column.addView(leave);
-        ScrollView scroll = new ScrollView(activity); scroll.addView(column);
-        AlertDialog dialog = new AlertDialog.Builder(activity).setTitle("Shadow Fight 2 LAN")
+        Button create = new Button(activity); create.setText("CRIAR SALA"); column.addView(create); styleButton(activity, create, false);
+        Button join = new Button(activity); join.setText("ENTRAR NA SALA"); column.addView(join); styleButton(activity, join, false);
+        Button leave = new Button(activity); leave.setText("SAIR DA SALA"); column.addView(leave); styleButton(activity, leave, true);
+        ScrollView scroll = new ScrollView(activity); scroll.setBackgroundColor(PARCHMENT); scroll.addView(column);
+        TextView title = new TextView(activity);
+        title.setText("Shadow Fight 2 LAN");
+        title.setTextSize(27);
+        title.setTextColor(TITLE_YELLOW);
+        title.setTypeface(typeface(activity));
+        title.setGravity(Gravity.CENTER_VERTICAL);
+        title.setPadding(dp(activity, 20), dp(activity, 10), dp(activity, 20), dp(activity, 8));
+        title.setBackgroundColor(TITLE_BROWN);
+        AlertDialog dialog = new AlertDialog.Builder(activity).setCustomTitle(title)
             .setView(scroll).setNegativeButton("VOLTAR AO JOGO", null).create();
         AtomicBoolean busy = new AtomicBoolean();
         android.view.View.OnClickListener connect = view -> {
@@ -140,11 +204,30 @@ final class LanRoomOverlay {
                 status.setText(LanTransport.roomStatus());
                 create.setEnabled(!active && !busy.get()); join.setEnabled(!active && !busy.get());
                 leave.setEnabled(active); host.setEnabled(!active); code.setEnabled(!active);
+                create.setAlpha(create.isEnabled() ? 1f : 0.48f);
+                join.setAlpha(join.isEnabled() ? 1f : 0.48f);
+                leave.setAlpha(leave.isEnabled() ? 1f : 0.48f);
                 MAIN.postDelayed(this, 400);
             }
         };
         dialog.setOnDismissListener(d -> MAIN.removeCallbacks(refresh));
-        dialog.show(); MAIN.post(refresh);
+        dialog.show();
+        for (String dividerName : new String[] { "titleDivider", "titleDividerNoCustom" }) {
+            int dividerId = activity.getResources().getIdentifier(dividerName, "id", "android");
+            android.view.View divider = dividerId == 0 ? null : dialog.findViewById(dividerId);
+            if (divider != null) divider.setBackgroundColor(BORDER);
+        }
+        int buttonPanelId = activity.getResources().getIdentifier("buttonPanel", "id", "android");
+        android.view.View buttonPanel = buttonPanelId == 0 ? null : dialog.findViewById(buttonPanelId);
+        if (buttonPanel != null) buttonPanel.setBackgroundColor(PARCHMENT);
+        Button back = dialog.getButton(AlertDialog.BUTTON_NEGATIVE);
+        if (back != null) {
+            back.setTypeface(typeface(activity));
+            back.setTextSize(18);
+            back.setTextColor(BUTTON_TEXT);
+            back.setBackground(background(activity, BUTTON_LIGHT, BUTTON_DARK));
+        }
+        MAIN.post(refresh);
     }
 
     private static String localAddresses() {

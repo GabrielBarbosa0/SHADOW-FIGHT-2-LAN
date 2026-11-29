@@ -107,6 +107,16 @@ if ($LASTEXITCODE -ne 0) { throw 'A compilacao do hook ARM64 falhou.' }
 $nativeTarget = Join-Path $decoded 'lib\arm64-v8a\libsf2lanhook.so'
 Copy-Item -LiteralPath $nativeOutput -Destination $nativeTarget
 
+$lobbyFontSource = Join-Path $repoRoot 'assets\fonts\sakkal-majalla-bold.ttf'
+if (Test-Path -LiteralPath $lobbyFontSource) {
+    Write-Output 'Adicionando a fonte local ao lobby LAN da copia...'
+    $lobbyFontTarget = Join-Path $decoded 'assets\sf2lan\fonts'
+    New-Item -ItemType Directory -Path $lobbyFontTarget -Force | Out-Null
+    Copy-Item -LiteralPath $lobbyFontSource -Destination (Join-Path $lobbyFontTarget 'sakkal-majalla-bold.ttf')
+} else {
+    Write-Warning 'Fonte opcional assets\fonts\sakkal-majalla-bold.ttf ausente; o lobby usara a fonte Android padrao.'
+}
+
 Write-Output 'Adicionando bootstrap e permissoes LAN ao manifesto da copia...'
 $manifestPath = Join-Path $decoded 'AndroidManifest.xml'
 [xml]$manifestDocument = Get-Content -Raw -LiteralPath $manifestPath
