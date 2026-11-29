@@ -87,10 +87,36 @@ final class LanRoomOverlay {
         button.setBackground(background(activity,
             exit ? EXIT_LIGHT : BUTTON_LIGHT,
             exit ? EXIT_DARK : BUTTON_DARK));
+    }
+
+    private static LinearLayout buttonRow(Activity activity, LinearLayout column) {
+        LinearLayout row = new LinearLayout(activity);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setWeightSum(2.0f);
+        column.addView(row, new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        return row;
+    }
+
+    private static Button rowButton(
+        Activity activity,
+        LinearLayout row,
+        String text,
+        boolean exit,
+        boolean first
+    ) {
+        Button button = new Button(activity);
+        button.setText(text);
+        styleButton(activity, button, exit);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, dp(activity, 50));
-        params.setMargins(0, dp(activity, 4), 0, dp(activity, 4));
-        button.setLayoutParams(params);
+            0, dp(activity, 50), 1.0f);
+        params.setMargins(
+            first ? 0 : dp(activity, 4),
+            dp(activity, 4),
+            first ? dp(activity, 4) : 0,
+            dp(activity, 4));
+        row.addView(button, params);
+        return button;
     }
 
     private static void attach(Activity activity) {
@@ -151,9 +177,12 @@ final class LanRoomOverlay {
         TextView status = label(activity, column, LanTransport.roomStatus());
         TextView warning = label(activity, column, "");
         warning.setVisibility(android.view.View.GONE);
-        Button create = new Button(activity); create.setText("CRIAR SALA"); column.addView(create); styleButton(activity, create, false);
-        Button join = new Button(activity); join.setText("ENTRAR NA SALA"); column.addView(join); styleButton(activity, join, false);
-        Button leave = new Button(activity); leave.setText("SAIR DA SALA"); column.addView(leave); styleButton(activity, leave, true);
+        LinearLayout connectionRow = buttonRow(activity, column);
+        Button create = rowButton(activity, connectionRow, "CRIAR SALA", false, true);
+        Button join = rowButton(activity, connectionRow, "ENTRAR NA SALA", false, false);
+        LinearLayout fightRow = buttonRow(activity, column);
+        Button startFight = rowButton(activity, fightRow, "INICIAR LUTA", false, true);
+        Button leave = rowButton(activity, fightRow, "SAIR DA SALA", true, false);
         ScrollView scroll = new ScrollView(activity); scroll.setBackgroundColor(PARCHMENT); scroll.addView(column);
         TextView title = new TextView(activity);
         title.setText("Shadow Fight 2 LAN");
@@ -193,6 +222,10 @@ final class LanRoomOverlay {
             }, "sf2-lan-room-open").start();
         };
         create.setOnClickListener(connect); join.setOnClickListener(connect);
+        startFight.setOnClickListener(view -> {
+            warning.setVisibility(android.view.View.VISIBLE);
+            warning.setText("A abertura independente da arena LAN ainda esta sendo conectada. O modo Duelo original nao sera usado como atalho.");
+        });
         leave.setOnClickListener(view -> new AlertDialog.Builder(activity)
             .setMessage("Desconectar da sala? Faça isso após sair da luta pelo jogo; abandonar uma luta ainda não está implementado.")
             .setPositiveButton("DESCONECTAR", (d, which) -> LanTransport.leaveRoom())
@@ -203,9 +236,14 @@ final class LanRoomOverlay {
                 boolean active = LanTransport.hasRoom();
                 status.setText(LanTransport.roomStatus());
                 create.setEnabled(!active && !busy.get()); join.setEnabled(!active && !busy.get());
+                // O botao ja ocupa seu lugar definitivo, mas permanece bloqueado
+                // ate existir um comando nativo independente da arena. Isso evita
+                // consumir cooldown/recompensas do Duelo ou simular sucesso.
+                startFight.setEnabled(false);
                 leave.setEnabled(active); host.setEnabled(!active); code.setEnabled(!active);
                 create.setAlpha(create.isEnabled() ? 1f : 0.48f);
                 join.setAlpha(join.isEnabled() ? 1f : 0.48f);
+                startFight.setAlpha(startFight.isEnabled() ? 1f : 0.48f);
                 leave.setAlpha(leave.isEnabled() ? 1f : 0.48f);
                 MAIN.postDelayed(this, 400);
             }
