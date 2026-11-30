@@ -132,7 +132,7 @@ svg { display: block; }
 .link-icon { color: #6c4a35; }
 .link-icon svg { width: 22px; height: 22px; }
 
-.primary-actions { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 8px; }
+.primary-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .hex-button {
   position: relative; min-width: 0; border: 0; padding: 0; aspect-ratio: 3.25 / 1;
   clip-path: polygon(8% 0, 92% 0, 100% 50%, 92% 100%, 8% 100%, 0 50%);
