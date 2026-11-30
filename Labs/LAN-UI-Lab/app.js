@@ -56,6 +56,7 @@ function setState(name) {
 function toggleModal(force) {
   const shouldOpen = typeof force === "boolean" ? force : !modal.classList.contains("is-open");
   modal.classList.toggle("is-open", shouldOpen);
+  trigger.classList.toggle("is-hidden", shouldOpen);
   trigger.setAttribute("aria-expanded", String(shouldOpen));
 }
 
@@ -70,6 +71,9 @@ function showToast(text) {
 trigger.addEventListener("click", () => toggleModal());
 $("#toggle-modal").addEventListener("click", () => toggleModal());
 $("#close-modal").addEventListener("click", () => toggleModal(false));
+modal.addEventListener("click", (event) => {
+  if (event.target === modal) toggleModal(false);
+});
 stateSelect.addEventListener("change", (event) => setState(event.target.value));
 
 $("#scale-range").addEventListener("input", (event) => {
@@ -112,4 +116,5 @@ $("#reset-lab").addEventListener("click", () => {
 
 const requestedState = new URLSearchParams(window.location.search).get("state");
 setState(requestedState in states ? requestedState : "outside");
+toggleModal(modal.classList.contains("is-open"));
 refreshIcons();
