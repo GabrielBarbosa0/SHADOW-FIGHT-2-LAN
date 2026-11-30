@@ -79,10 +79,10 @@ e informar os mesmos dados exibidos na janela.
 
 ## Laboratórios visuais
 
-A pasta [`Labs`](Labs/README.md) contém protótipos independentes do APK. O
-[`LAN UI Lab`](Labs/LAN-UI-Lab/README.md) permite experimentar o botão flutuante,
+A pasta [`lab`](lab/README.md) contém protótipos independentes do APK. O
+[`LAN UI Lab`](lab/LAN-UI-Lab/README.md) permite experimentar o botão flutuante,
 pergaminho, campos, salas, estados e botões no navegador antes de portar uma
-decisão aprovada para o Android. Abra `Labs/LAN-UI-Lab/ABRIR-LAB.bat`; nenhuma
+decisão aprovada para o Android. Abra `lab/LAN-UI-Lab/ABRIR-LAB.bat`; nenhuma
 compilação ou instalação do jogo é necessária.
 
 | Propriedade | APK de referência |

@@ -1,4 +1,4 @@
-# Labs
+# lab
 
 Laboratórios independentes para validar interfaces e mecânicas antes de alterar,
 recompilar e reinstalar o APK. Nada nesta pasta é injetado automaticamente no
@@ -13,3 +13,9 @@ estados da sala. O fundo alterna entre as capturas do dojo e da arena do duelo.
 Quando um conceito for aprovado, ele deve ser traduzido conscientemente para os
 componentes Android em `lan-multiplayer/lan_bridge/android`; o laboratório não é
 uma fonte automática de código Android.
+
+## Relay UI Lab
+
+Abra `Relay-UI-Lab/ABRIR-LAB.bat`. O protótipo simula a interface desktop do
+relay, os estados de conexão, os cartões de P1/P2 e a atividade da sala. Ele não
+abre portas UDP e não altera a interface Python atual.

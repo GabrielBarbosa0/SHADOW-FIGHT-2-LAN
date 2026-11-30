@@ -44,7 +44,7 @@ import java.util.Locale;
 import java.util.Properties;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/** Android implementation of the approved Labs/LAN-UI-Lab lobby. */
+/** Android implementation of the approved lab/LAN-UI-Lab lobby. */
 final class LanRoomOverlay {
     private static final float UI_SCALE = .80f;
     private static final AtomicBoolean STARTED = new AtomicBoolean();

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shadow Fight 2 LAN — Laboratório do Relay</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="lab-header">
+    <div>
+      <p class="eyebrow">LABORATÓRIO DE INTERFACE</p>
+      <h1>Relay do Shadow Fight 2 LAN</h1>
+      <p>Protótipo visual independente da aplicação Python.</p>
+    </div>
+    <span class="lab-chip"><span class="icon icon-network"></span> PRÉVIA DESKTOP</span>
+  </header>
+
+  <main class="workspace">
+    <section class="preview-column" aria-label="Prévia da interface do relay">
+      <div id="relay-window" class="relay-window">
+        <header class="relay-header">
+          <span class="title-icon"><span class="icon icon-network"></span></span>
+          <div class="relay-title"><p>RELAY LOCAL</p><h2>SHADOW FIGHT 2 LAN</h2></div>
+          <div id="relay-badge" class="relay-badge is-offline">
+            <span class="status-dot"></span><span id="relay-badge-text">RELAY PARADO</span>
+          </div>
+        </header>
+
+        <div class="relay-body">
+          <section class="connection-panel" aria-label="Configuração do relay">
+            <label class="field field-address">
+              <span><span class="icon icon-router"></span><b>IP DESTE COMPUTADOR</b></span>
+              <span class="input-action">
+                <input id="relay-address" value="192.168.255.103" readonly>
+                <button id="copy-ip" type="button" title="Copiar IP" aria-label="Copiar IP"><span class="icon icon-copy"></span></button>
+              </span>
+            </label>
+            <label class="field">
+              <span><span class="icon icon-key"></span><b>CÓDIGO DA SALA</b></span>
+              <input id="room-code" class="room-code" value="SF2L" maxlength="4" minlength="4"
+                pattern="[A-Z0-9]{4}" autocomplete="off" spellcheck="false">
+            </label>
+            <label class="field field-port">
+              <span><span class="icon icon-radio"></span><b>PORTA UDP</b></span>
+              <input id="relay-port" value="24190" inputmode="numeric" maxlength="5">
+            </label>
+          </section>
+
+          <section class="relay-toolbar" aria-label="Controles do relay">
+            <div class="toolbar-actions">
+              <button id="start-relay" class="hex-button hex-light" type="button"><span>INICIAR RELAY</span></button>
+              <button id="stop-relay" class="hex-button hex-red" type="button" disabled><span>PARAR RELAY</span></button>
+            </div>
+            <p id="relay-summary">Configure a sala e inicie o relay.</p>
+          </section>
+
+          <section class="players-panel" aria-label="Jogadores conectados">
+            <div class="panel-heading">
+              <div><span class="icon icon-network"></span><strong>JOGADORES DA SALA</strong></div>
+              <small id="players-count">0 DE 2 CONECTADOS</small>
+            </div>
+            <div class="players">
+              <article id="player-one" class="player-card">
+                <span class="player-icon"><span class="icon icon-user"></span></span>
+                <div class="player-main"><small>JOGADOR 1</small><strong>P1 · HOST</strong><span class="player-status">Aguardando jogador</span></div>
+                <dl>
+                  <div><dt>APARELHO</dt><dd class="device">—</dd></div>
+                  <div><dt>ENDEREÇO</dt><dd class="address">—</dd></div>
+                  <div><dt>ATIVIDADE</dt><dd class="activity">—</dd></div>
+                </dl>
+                <span class="connection-state"><span class="icon icon-waiting"></span></span>
+              </article>
+              <span class="link-icon"><span class="icon icon-cable"></span></span>
+              <article id="player-two" class="player-card">
+                <span class="player-icon"><span class="icon icon-user"></span></span>
+                <div class="player-main"><small>JOGADOR 2</small><strong>P2 · CONVIDADO</strong><span class="player-status">Aguardando jogador</span></div>
+                <dl>
+                  <div><dt>APARELHO</dt><dd class="device">—</dd></div>
+                  <div><dt>ENDEREÇO</dt><dd class="address">—</dd></div>
+                  <div><dt>ATIVIDADE</dt><dd class="activity">—</dd></div>
+                </dl>
+                <span class="connection-state"><span class="icon icon-waiting"></span></span>
+              </article>
+            </div>
+          </section>
+
+          <section class="activity-panel" aria-label="Atividade da sala">
+            <div class="panel-heading">
+              <div><span class="icon icon-radio"></span><strong>ATIVIDADE DA SALA</strong></div>
+              <button id="clear-log" class="text-button" type="button">LIMPAR</button>
+            </div>
+            <div id="activity-log" class="activity-log" role="log" aria-live="polite">
+              <p><time>17:22:36</time><span>Relay pronto para iniciar.</span></p>
+            </div>
+          </section>
+
+          <footer class="relay-footer">
+            <span class="icon icon-check"></span>
+            <p>Use o mesmo IP, código e porta nos dois celulares. Autorize o relay no Firewall do Windows em redes privadas.</p>
+          </footer>
+        </div>
+      </div>
+      <p class="preview-tip">Este laboratório não abre portas UDP nem altera o relay Python.</p>
+    </section>
+
+    <aside class="control-panel">
+      <p class="eyebrow">CONTROLES DO LAB</p>
+      <h2>Testar estados</h2>
+      <label class="control-label" for="state-select">Estado do relay</label>
+      <select id="state-select">
+        <option value="stopped">Relay parado</option>
+        <option value="waiting">Ativo · aguardando jogadores</option>
+        <option value="p1">P1 conectado</option>
+        <option value="ready">P1 e P2 conectados</option>
+        <option value="fighting">Luta em andamento</option>
+        <option value="error">Erro de porta</option>
+      </select>
+      <label class="control-label" for="scale-range">Escala da janela</label>
+      <div class="range-row">
+        <input id="scale-range" type="range" min="75" max="100" value="90">
+        <output id="scale-output">90%</output>
+      </div>
+      <button id="reset-lab" class="lab-button lab-button-secondary" type="button"><span class="icon icon-waiting"></span> RESTAURAR</button>
+      <div class="notes">
+        <h3>Objetivo deste laboratório</h3>
+        <ul>
+          <li>Reformular apenas a interface do relay.</li>
+          <li>Preservar as informações úteis da versão Python.</li>
+          <li>Reutilizar o estilo aprovado do menu LAN.</li>
+          <li>Validar estados antes de portar o visual.</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
