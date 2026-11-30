@@ -77,6 +77,14 @@ manter um CMD aberto e mostra o IP do computador, código da sala, porta UDP e o
 estado dos jogadores P1 e P2. Os dois aparelhos devem estar na mesma rede Wi-Fi
 e informar os mesmos dados exibidos na janela.
 
+## Laboratórios visuais
+
+A pasta [`Labs`](Labs/README.md) contém protótipos independentes do APK. O
+[`LAN UI Lab`](Labs/LAN-UI-Lab/README.md) permite experimentar o botão flutuante,
+pergaminho, campos, salas, estados e botões no navegador antes de portar uma
+decisão aprovada para o Android. Abra `Labs/LAN-UI-Lab/ABRIR-LAB.bat`; nenhuma
+compilação ou instalação do jogo é necessária.
+
 | Propriedade | APK de referência |
 | --- | --- |
 | Pacote | `com.sf2.de` |
