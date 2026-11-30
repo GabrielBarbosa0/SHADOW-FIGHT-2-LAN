@@ -67,7 +67,7 @@ svg { display: block; }
   transition: transform .15s ease, filter .15s ease;
 }
 .lan-trigger svg { width: 47%; height: 47%; stroke-width: 2.25; }
-.lan-trigger:hover { filter: brightness(1.15); transform: scale(1.06); }
+.lan-trigger:hover { filter: brightness(1.15); }
 .lan-trigger:active { transform: translateY(3px); }
 
 .lan-modal {
