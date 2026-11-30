@@ -14,13 +14,15 @@ const playerTwo = $("#player-two");
 const toast = $("#toast");
 const gameFrame = $("#game-frame");
 const roomCode = $("#room-code");
+const connectionPanel = $(".connection-panel");
+const connectionFields = [$("#relay-address"), roomCode, $("#relay-port")];
 
 const states = {
-  outside: { label: "FORA DA SALA", message: "Configure o relay e entre na sala.", online: false, p1: false, p2: false, canStart: false, canLeave: false },
-  "p1-waiting": { label: "CONECTADO AO RELAY", message: "Você é o host. Aguardando o segundo jogador.", online: true, p1: true, p2: false, canStart: false, canLeave: true },
-  "p1-ready": { label: "CONEXÃO PRONTA", message: "P1 é o host e pode iniciar a luta.", online: true, p1: true, p2: true, canStart: true, canLeave: true },
-  "p2-ready": { label: "CONEXÃO PRONTA", message: "P2 conectado. Aguardando o host iniciar.", online: true, p1: true, p2: true, canStart: false, canLeave: true },
-  starting: { label: "INICIANDO LUTA", message: "Sincronizando os dois jogadores…", online: true, p1: true, p2: true, canStart: false, canLeave: false },
+  outside: { label: "FORA DA SALA", message: "Configure o relay e entre na sala.", online: false, p1: false, p2: false, canStart: false, canLeave: false, canEditConnection: true },
+  "p1-waiting": { label: "CONECTADO AO RELAY", message: "Você é o host. Aguardando o segundo jogador.", online: true, p1: true, p2: false, canStart: false, canLeave: true, canEditConnection: true },
+  "p1-ready": { label: "CONEXÃO PRONTA", message: "P1 é o host e pode iniciar a luta.", online: true, p1: true, p2: true, canStart: true, canLeave: true, canEditConnection: true },
+  "p2-ready": { label: "CONEXÃO PRONTA", message: "P2 conectado. Aguardando o host iniciar.", online: true, p1: true, p2: true, canStart: false, canLeave: true, canEditConnection: true },
+  starting: { label: "INICIANDO LUTA", message: "Sincronizando os dois jogadores…", online: true, p1: true, p2: true, canStart: false, canLeave: false, canEditConnection: false },
 };
 
 function refreshIcons() {
@@ -43,6 +45,8 @@ function setState(name) {
   startButton.disabled = !state.canStart;
   leaveButton.disabled = !state.canLeave;
   joinButton.disabled = state.online;
+  connectionFields.forEach((field) => { field.disabled = !state.canEditConnection; });
+  connectionPanel.classList.toggle("is-locked", !state.canEditConnection);
   setPlayer(playerOne, state.p1);
   setPlayer(playerTwo, state.p2);
   gameFrame.classList.toggle("is-duel", validName === "starting");
