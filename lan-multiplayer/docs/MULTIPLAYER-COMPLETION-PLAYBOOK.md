@@ -282,6 +282,13 @@ várias cópias completas do APK durante a investigação.
 **Critério de conclusão:** nenhuma entrada antiga assume o controle, divergências
 são corrigidas suavemente e desconexão/reconexão não corrompe a luta.
 
+### Subetapa obrigatória: ciclo de vida da sessão
+
+Antes de considerar esta etapa concluída, executar a especificação de
+[`SESSION-LIFECYCLE-TECHNICAL-DEBT.md`](SESSION-LIFECYCLE-TECHNICAL-DEBT.md):
+preservar o equipamento canônico após desconexão, sincronizar pausa e retomada e
+finalizar saída voluntária ou perda de peer com desistência/W.O. idempotente.
+
 ## 7. Interface de criar e entrar em sala
 
 **Meta:** o usuário deve iniciar uma partida sem editar propriedades, executar

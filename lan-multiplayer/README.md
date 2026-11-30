@@ -25,6 +25,11 @@ do modo Duelo: abertura automática de arena independente, revanche e abandono
 seguro durante uma luta continuam pendentes. Equipamentos selecionáveis também
 serão retomados depois da estabilização do fluxo de partida.
 
+Também estão registrados como dívida técnica: impedir o retorno de equipamento
+e encantamentos do save após uma desconexão, sincronizar a pausa entre os dois
+peers e encerrar a luta por desistência/W.O. Consulte
+[`docs/SESSION-LIFECYCLE-TECHNICAL-DEBT.md`](docs/SESSION-LIFECYCLE-TECHNICAL-DEBT.md).
+
 ## Estrutura
 
 - `lan_bridge/`: protocolo Python e código Android/ARM64 injetado no APK;
