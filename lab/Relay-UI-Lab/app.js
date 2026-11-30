@@ -48,9 +48,8 @@ function setPlayer(card, connected, role) {
   card.querySelector(".device").textContent = connected ? (role === 1 ? "POCO X7 PRO" : "MUMU PLAYER") : "—";
   card.querySelector(".address").textContent = connected ? (role === 1 ? "192.168.1.42:53184" : "192.168.1.81:49820") : "—";
   card.querySelector(".activity").textContent = connected ? "sinal agora" : "—";
-  const icon = card.querySelector(".connection-state .icon");
-  icon.classList.toggle("icon-waiting", !connected);
-  icon.classList.toggle("icon-check", connected);
+  const icon = card.querySelector(".connection-state use");
+  icon.setAttribute("href", connected ? "#icon-check" : "#icon-waiting");
 }
 
 function applyState(name, addLog = true) {
