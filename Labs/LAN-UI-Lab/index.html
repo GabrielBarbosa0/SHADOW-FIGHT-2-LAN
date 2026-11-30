@@ -46,7 +46,10 @@
                 </label>
                 <label class="field">
                   <span><i data-lucide="key-round" aria-hidden="true"></i> CÓDIGO DA SALA</span>
-                  <input id="room-code" value="sf2-lan" maxlength="32" autocomplete="off">
+                  <input id="room-code" class="room-code" value="SF2L" maxlength="4" minlength="4"
+                    pattern="[A-Z0-9]{4}" inputmode="text" autocapitalize="characters"
+                    autocomplete="off" spellcheck="false" aria-describedby="room-code-hint">
+                  <small id="room-code-hint" class="field-hint">4 letras ou números</small>
                 </label>
                 <label class="field field-port">
                   <span><i data-lucide="radio-tower" aria-hidden="true"></i> PORTA</span>

@@ -105,6 +105,9 @@ svg { display: block; }
   box-shadow: inset 0 2px 5px #76512c26;
 }
 .field input:focus { border-color: #a54d2b; box-shadow: 0 0 0 2px #f6e18d; }
+.room-code { text-transform: uppercase; letter-spacing: .16em; }
+.field-hint { display: block; margin: 3px 0 -13px 2px; color: #725337; font-size: 11px; line-height: 1; }
+.room-code:invalid { border-color: #9a4c31; }
 .session-panel { padding: 12px; border: 1px solid #8c663f; border-radius: 3px; background: #b68c59; box-shadow: inset 0 0 18px #5f3d2029; }
 .session-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
 .session-heading > div { display: flex; align-items: center; gap: 8px; }

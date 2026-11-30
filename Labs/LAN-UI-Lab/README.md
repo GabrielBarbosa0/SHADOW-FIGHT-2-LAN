@@ -18,6 +18,7 @@ Não é necessário compilar o jogo.
 - o botão circular utiliza explicitamente o ícone `network`;
 - o relay representa a sala e define o primeiro jogador como host;
 - não existe uma ação separada para criar sala;
+- o código da sala tem exatamente quatro caracteres, usando apenas `A-Z` e `0-9`;
 - as ações disponíveis são entrar, iniciar a luta e sair da sala.
 
 É necessário acesso à internet para carregar os ícones SVG da Lucide. Se a

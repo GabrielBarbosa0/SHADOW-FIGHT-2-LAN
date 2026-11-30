@@ -13,6 +13,7 @@ const playerOne = $("#player-one");
 const playerTwo = $("#player-two");
 const toast = $("#toast");
 const gameFrame = $("#game-frame");
+const roomCode = $("#room-code");
 
 const states = {
   outside: { label: "FORA DA SALA", message: "Configure o relay e entre na sala.", online: false, p1: false, p2: false, canStart: false, canLeave: false },
@@ -73,7 +74,19 @@ $("#scale-range").addEventListener("input", (event) => {
   $("#scale-output").value = `${value}%`;
 });
 
+roomCode.addEventListener("input", () => {
+  const normalized = roomCode.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 4);
+  roomCode.value = normalized;
+  roomCode.setCustomValidity(normalized.length === 4 ? "" : "Use exatamente quatro letras ou números.");
+});
+
 joinButton.addEventListener("click", () => {
+  if (!roomCode.checkValidity()) {
+    roomCode.reportValidity();
+    roomCode.focus();
+    showToast("O código precisa ter quatro letras ou números.");
+    return;
+  }
   setState("p1-waiting");
   showToast("Conectado ao relay — primeiro jogador definido como host.");
 });
@@ -85,7 +98,8 @@ $("#reset-lab").addEventListener("click", () => {
   $("#scale-range").value = 100;
   $("#scale-output").value = "100%";
   $("#relay-address").value = "192.168.255.103";
-  $("#room-code").value = "sf2-lan";
+  roomCode.value = "SF2L";
+  roomCode.setCustomValidity("");
   $("#relay-port").value = "24190";
   setState("outside");
   toggleModal(true);
