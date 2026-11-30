@@ -444,6 +444,16 @@ static _Thread_local bool forwarding_remote_ai_initialization;
 static _Thread_local bool constructing_lan_fight;
 static _Thread_local bool applying_remote_damage;
 
+// A queda do transporte encerra session_ready imediatamente, mas a FightScene
+// e seus Fighters continuam vivos ate o resultado/teardown na thread Unity.
+// Durante essa janela os callbacks tardios do jogo ainda devem enxergar o
+// equipamento transitorio LAN, nunca o perfil persistente do save.
+static bool lan_equipment_lock_active(void) {
+    return constructing_lan_fight ||
+        atomic_load_explicit(&session_ready, memory_order_acquire) ||
+        atomic_load_explicit(&lan_fight_active, memory_order_acquire);
+}
+
 // BJAHDOHJIKI: +0x10 primary pointer SpriteRenderer; +0x90 stage model.
 // FPCGLHGCLJP's fourth explicit argument is the right fighter scalar (+0x10).
 // Scope the pointer to this synchronous render; do not retain managed objects.
@@ -888,10 +898,7 @@ static void *clone_shadow_profile(void *source, const char *label) {
 // luta LAN, entregue diretamente uma copia independente do Shadow canonico.
 // Fora dessa janela, preserve integralmente a fabrica original do jogo.
 static void *hooked_random_fighter_profile_create(const void *method) {
-    bool lan_active = atomic_load_explicit(
-        &session_ready, memory_order_acquire) &&
-        (constructing_lan_fight || atomic_load_explicit(
-            &lan_fight_active, memory_order_acquire));
+    bool lan_active = lan_equipment_lock_active();
     if (lan_active) {
         void *source = (void *)atomic_load_explicit(
             &lan_remote_profile, memory_order_acquire);
@@ -1065,7 +1072,7 @@ static void *hooked_fight_config_equipment_rule_get(
     void *self,
     const void *method
 ) {
-    if (atomic_load_explicit(&session_ready, memory_order_acquire)) {
+    if (lan_equipment_lock_active()) {
         return NULL;
     }
     return original_fight_config_equipment_rule_get(self, method);
@@ -1158,6 +1165,12 @@ static void disarm_lan_after_return_to_dojo(void) {
     arena_release();
     atomic_store_explicit(&session_ready, false, memory_order_release);
     atomic_store_explicit(&lan_fight_active, false, memory_order_release);
+    pthread_mutex_lock(&local_profile_mutex);
+    memset(&local_profile, 0, sizeof(local_profile));
+    pthread_mutex_unlock(&local_profile_mutex);
+    pthread_mutex_lock(&remote_profile_mutex);
+    memset(&remote_profile, 0, sizeof(remote_profile));
+    pthread_mutex_unlock(&remote_profile_mutex);
     atomic_store_explicit(&lan_local_fighter, 0, memory_order_release);
     atomic_store_explicit(&lan_remote_fighter, 0, memory_order_release);
     atomic_store_explicit(&lan_remote_ai_planner, 0, memory_order_release);
@@ -1231,11 +1244,7 @@ static void hooked_map_scene_update(void *self, const void *method) {
 }
 
 static void *canonical_profile_item_for_slot(void *slot) {
-    if (!atomic_load_explicit(&session_ready, memory_order_acquire) ||
-        (!constructing_lan_fight && !atomic_load_explicit(
-            &lan_fight_active, memory_order_acquire))) {
-        return NULL;
-    }
+    if (!lan_equipment_lock_active()) return NULL;
     void *profile = (void *)atomic_load_explicit(
         &lan_remote_profile, memory_order_acquire);
     if (profile == NULL) return NULL;
@@ -1383,10 +1392,7 @@ static void hooked_fighter_apply_config_item(
     void *profile,
     const void *method
 ) {
-    bool lan_active = atomic_load_explicit(
-        &session_ready, memory_order_acquire) &&
-        (constructing_lan_fight || atomic_load_explicit(
-            &lan_fight_active, memory_order_acquire));
+    bool lan_active = lan_equipment_lock_active();
     if (lan_active) {
         uint32_t index = atomic_fetch_add_explicit(
             &fighter_config_item_block_count, 1u, memory_order_relaxed);
@@ -1565,7 +1571,7 @@ static void *hooked_resolve_input_fighter(void *input, const void *method) {
 
 static bool is_lan_remote_fighter(void *fighter) {
     if (fighter == NULL || !atomic_load_explicit(
-        &session_ready, memory_order_acquire)) return false;
+        &lan_fight_active, memory_order_acquire)) return false;
 
     uintptr_t known_fighter = atomic_load_explicit(
         &lan_remote_fighter, memory_order_acquire);
@@ -1580,7 +1586,7 @@ static bool is_lan_remote_fighter(void *fighter) {
 
 static bool is_lan_fighter(void *fighter) {
     if (fighter == NULL || !atomic_load_explicit(
-        &session_ready, memory_order_acquire)) return false;
+        &lan_fight_active, memory_order_acquire)) return false;
 
     uintptr_t candidate = (uintptr_t)fighter;
     return candidate == atomic_load_explicit(
@@ -3899,6 +3905,10 @@ Java_com_sf2_lan_LanNativeBridge_nativeClearLocalProfile(
 ) {
     (void)env;
     (void)type;
+    if (atomic_load_explicit(&lan_fight_active, memory_order_acquire)) {
+        LOGI("Perfil local nativo: remocao adiada ate o teardown da arena LAN.");
+        return;
+    }
     pthread_mutex_lock(&local_profile_mutex);
     memset(&local_profile, 0, sizeof(local_profile));
     pthread_mutex_unlock(&local_profile_mutex);
@@ -3912,6 +3922,10 @@ Java_com_sf2_lan_LanNativeBridge_nativeClearRemoteProfile(
 ) {
     (void)env;
     (void)type;
+    if (atomic_load_explicit(&lan_fight_active, memory_order_acquire)) {
+        LOGI("Perfil remoto nativo: remocao adiada ate o teardown da arena LAN.");
+        return;
+    }
     pthread_mutex_lock(&remote_profile_mutex);
     memset(&remote_profile, 0, sizeof(remote_profile));
     pthread_mutex_unlock(&remote_profile_mutex);
@@ -3930,6 +3944,8 @@ Java_com_sf2_lan_LanNativeBridge_nativeSetSessionReady(
     bool previous = atomic_exchange_explicit(
         &session_ready, new_value, memory_order_acq_rel);
     if (!new_value) {
+        bool keep_active_fight = atomic_load_explicit(
+            &lan_fight_active, memory_order_acquire);
         atomic_store_explicit(&lan_arena_start_requested, false, memory_order_release);
         atomic_store_explicit(&horizontal_bits, float_bits(0.0f), memory_order_release);
         atomic_store_explicit(&vertical_bits, float_bits(0.0f), memory_order_release);
@@ -3939,6 +3955,7 @@ Java_com_sf2_lan_LanNativeBridge_nativeSetSessionReady(
         atomic_store_explicit(&axis_down_latch, 0, memory_order_release);
         atomic_store_explicit(&axis_up_latch, 0, memory_order_release);
         atomic_store_explicit(&received_at_ms, 0, memory_order_release);
+        if (!keep_active_fight) {
         atomic_store_explicit(&lan_fight_generation, 0, memory_order_release);
         atomic_store_explicit(&fight_created_at_ms, 0, memory_order_release);
         atomic_store_explicit(&fight_start_at_ms, 0, memory_order_release);
@@ -3989,6 +4006,10 @@ Java_com_sf2_lan_LanNativeBridge_nativeSetSessionReady(
         for (size_t i = 0; i < 6; i++) {
             atomic_store_explicit(
                 &remote_authority_position_bits[i], float_bits(0.0f), memory_order_relaxed);
+        }
+        } else {
+            LOGI(
+                "Transporte LAN inativo durante luta: perfis e Fighters preservados ate o teardown da arena.");
         }
     }
     if (previous != new_value) {
