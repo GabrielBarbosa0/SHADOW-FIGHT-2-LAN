@@ -11,6 +11,7 @@ Não é necessário compilar o jogo.
 ## Base visual
 
 - nenhuma imagem da pasta `assets` é carregada;
+- a fonte local `assets/fonts/sakkal-majalla-bold.ttf` é usada em toda a interface;
 - cenário, modal e componentes são construídos somente com HTML e CSS;
 - os ícones são SVGs vetoriais da biblioteca Lucide, carregada pela internet;
 - o botão circular utiliza explicitamente o ícone `network`;
