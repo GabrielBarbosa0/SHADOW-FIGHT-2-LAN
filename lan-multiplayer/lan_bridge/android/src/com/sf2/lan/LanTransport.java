@@ -90,6 +90,16 @@ public final class LanTransport implements Runnable {
 
     static boolean hasRoom() { return STARTED.get(); }
 
+    static boolean isRoomReady() {
+        LanTransport current = activeTransport;
+        return current != null && current.roomReady;
+    }
+
+    static int playerRole() {
+        LanTransport current = activeTransport;
+        return current == null ? 0 : current.localPlayerRole;
+    }
+
     static boolean canStartFight() {
         LanTransport current = activeTransport;
         return current != null && current.localPlayerRole == 1
@@ -100,7 +110,7 @@ public final class LanTransport implements Runnable {
     static String startFightHint() {
         LanTransport current = activeTransport;
         if (current == null || !current.roomReady) return "Aguarde os dois jogadores conectarem.";
-        if (current.localPlayerRole != 1) return "O jogador que criou a sala inicia a luta.";
+        if (current.localPlayerRole != 1) return "O P1 definido pelo relay inicia a luta.";
         if (current.pendingArenaRequest != 0) return "A arena LAN ja esta sendo aberta.";
         return "";
     }
