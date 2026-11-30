@@ -216,6 +216,8 @@ Tipos definidos:
 - `4`: `PONG`;
 - `5`: `INPUT`;
 - `6`: `DISCONNECT`;
+- `25`: `PAUSE_STATE` (`roundId`, geração e estado pausado/retomado);
+- `26`: `PAUSE_ACK` (`roundId` e geração aplicada na thread Unity).
 - `7`: `PROFILE`;
 - `8`: `READY`;
 - `9`: `FIGHT_READY`;

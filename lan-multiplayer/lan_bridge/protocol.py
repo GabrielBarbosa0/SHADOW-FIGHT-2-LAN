@@ -59,6 +59,8 @@ class PacketType(IntEnum):
     HIT_NOTICE_ACK = 22
     ARENA_OPEN = 23  # host requests the independent LAN arena
     ARENA_OPEN_ACK = 24  # peer confirms that it accepted the same request
+    PAUSE_STATE = 25  # reliable pause/resume state scoped to the active round
+    PAUSE_ACK = 26
 
 
 class PlayerRole(IntEnum):

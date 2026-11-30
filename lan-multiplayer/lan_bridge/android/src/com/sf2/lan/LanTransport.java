@@ -52,6 +52,8 @@ public final class LanTransport implements Runnable {
     private static final int TYPE_HIT_NOTICE_ACK = 22;
     private static final int TYPE_ARENA_OPEN = 23;
     private static final int TYPE_ARENA_OPEN_ACK = 24;
+    private static final int TYPE_PAUSE_STATE = 25;
+    private static final int TYPE_PAUSE_ACK = 26;
     private static final int HEADER_SIZE = 36;
     private static final int INPUT_SIZE = 10;
     private static final int START_SIZE = 8;
@@ -59,6 +61,8 @@ public final class LanTransport implements Runnable {
     private static final int STATE_SIZE = 40;
     private static final int FIGHT_AUTHORITY_SIZE = 48;
     private static final int MATCH_CONFIG_ACK_SIZE = 8;
+    private static final int PAUSE_STATE_SIZE = 9;
+    private static final int PAUSE_ACK_SIZE = 8;
     private static final int KNOWN_BUTTONS_MASK = 0x3f;
     private static final int MAX_PAYLOAD = 1024;
     private static final long INPUT_INTERVAL_MS = 33;
@@ -68,6 +72,7 @@ public final class LanTransport implements Runnable {
     private static final long START_RETRY_INTERVAL_MS = 250;
     private static final long STATE_INTERVAL_MS = 50;
     private static final long ARENA_OPEN_RETRY_INTERVAL_MS = 250;
+    private static final long PAUSE_RETRY_INTERVAL_MS = 250;
     private static final AtomicBoolean STARTED = new AtomicBoolean(false);
     private static volatile LanInputState remoteInput = LanInputState.NEUTRAL;
     private static volatile LanTransport activeTransport;
@@ -191,6 +196,11 @@ public final class LanTransport implements Runnable {
     private volatile boolean arenaRequestAcked;
     private long lastArenaRequestSend;
     private int observedArenaPhase;
+    private int lastLocalPauseGeneration;
+    private int localPauseAckGeneration;
+    private int lastRemotePauseGeneration;
+    private int lastRemotePauseAckSent;
+    private long lastPauseSend;
 
     private LanTransport(Context context, Properties properties) {
         this.context = context;
@@ -313,6 +323,7 @@ public final class LanTransport implements Runnable {
                 updateMatchHandshake(now);
                 updateFightHandshake(now);
                 updateArenaStartHandshake(now);
+                updatePauseHandshake(now);
                 if (mode.equals("client") && !connected && now - lastSend >= 1000) {
                     send(TYPE_HELLO, deviceName, peer);
                 } else if (connected && !remoteReady && localProfile != null
@@ -446,6 +457,8 @@ public final class LanTransport implements Runnable {
             handleHitNotice(payload, type == TYPE_HIT_NOTICE_ACK);
         } else if (type == TYPE_ARENA_OPEN || type == TYPE_ARENA_OPEN_ACK) {
             handleArenaOpen(payload, type == TYPE_ARENA_OPEN_ACK);
+        } else if (type == TYPE_PAUSE_STATE || type == TYPE_PAUSE_ACK) {
+            handlePause(payload, type == TYPE_PAUSE_ACK);
         } else if (type == TYPE_DISCONNECT) {
             connected = false;
             resetSession();
@@ -482,6 +495,88 @@ public final class LanTransport implements Runnable {
         remoteInput = new LanInputState(horizontal, vertical, buttons, packetSequence, System.currentTimeMillis());
         LanNativeBridge.update(remoteInput);
         writeStatus("connected", peer, "input recebido");
+    }
+
+    private void updatePauseHandshake(long now) throws Exception {
+        if (!connected || !isSessionReady() || activeRoundId == 0 || peer == null) return;
+        int[] state = LanNativeBridge.readPauseState();
+        int localGeneration = state[0];
+        if (localGeneration != 0) {
+            lastLocalPauseGeneration = localGeneration;
+            if (localPauseAckGeneration != localGeneration
+                && now - lastPauseSend >= PAUSE_RETRY_INTERVAL_MS) {
+                byte[] payload = ByteBuffer.allocate(PAUSE_STATE_SIZE).order(ByteOrder.BIG_ENDIAN)
+                    .putInt(activeRoundId).putInt(localGeneration)
+                    .put((byte) (state[1] != 0 ? 1 : 0)).array();
+                send(TYPE_PAUSE_STATE, payload, peer);
+                lastPauseSend = now;
+            }
+        }
+
+        int appliedRemoteGeneration = state[2];
+        if (appliedRemoteGeneration != 0
+            && appliedRemoteGeneration != lastRemotePauseAckSent) {
+            sendPauseAck(appliedRemoteGeneration);
+            lastRemotePauseAckSent = appliedRemoteGeneration;
+        }
+    }
+
+    private void handlePause(byte[] payload, boolean acknowledgement) throws Exception {
+        int expected = acknowledgement ? PAUSE_ACK_SIZE : PAUSE_STATE_SIZE;
+        if (!connected || !isSessionReady() || activeRoundId == 0
+            || payload.length != expected) {
+            Log.w(TAG, "PAUSE rejeitado: estado ou tamanho invalido.");
+            return;
+        }
+        ByteBuffer packet = ByteBuffer.wrap(payload).order(ByteOrder.BIG_ENDIAN);
+        int roundId = packet.getInt();
+        int generation = packet.getInt();
+        if (roundId != activeRoundId || generation == 0) {
+            Log.w(TAG, "PAUSE rejeitado: rodada ou geracao invalida.");
+            return;
+        }
+        if (acknowledgement) {
+            if (generation == lastLocalPauseGeneration) {
+                localPauseAckGeneration = generation;
+                Log.i(TAG, "Pausa LAN confirmada pelo peer: generation="
+                    + (generation & 0xffffffffL) + ".");
+            }
+            return;
+        }
+
+        int pausedValue = packet.get() & 0xff;
+        if (pausedValue > 1) {
+            Log.w(TAG, "PAUSE rejeitado: valor booleano invalido.");
+            return;
+        }
+        long incoming = generation & 0xffffffffL;
+        long previous = lastRemotePauseGeneration & 0xffffffffL;
+        if (lastRemotePauseGeneration == 0 || isNewerSequence(incoming, previous)) {
+            lastRemotePauseGeneration = generation;
+            LanNativeBridge.updateRemotePause(generation, pausedValue == 1);
+            Log.i(TAG, "Pausa LAN recebida: generation=" + incoming
+                + " paused=" + pausedValue + ".");
+            return;
+        }
+        if (generation == lastRemotePauseGeneration) {
+            int[] nativeState = LanNativeBridge.readPauseState();
+            if (nativeState[2] == generation) sendPauseAck(generation);
+        }
+    }
+
+    private void sendPauseAck(int generation) throws Exception {
+        if (peer == null || activeRoundId == 0) return;
+        byte[] payload = ByteBuffer.allocate(PAUSE_ACK_SIZE).order(ByteOrder.BIG_ENDIAN)
+            .putInt(activeRoundId).putInt(generation).array();
+        send(TYPE_PAUSE_ACK, payload, peer);
+    }
+
+    private void resetPauseHandshake() {
+        lastLocalPauseGeneration = 0;
+        localPauseAckGeneration = 0;
+        lastRemotePauseGeneration = 0;
+        lastRemotePauseAckSent = 0;
+        lastPauseSend = 0;
     }
 
     private synchronized boolean queueArenaStart() {
@@ -720,6 +815,7 @@ public final class LanTransport implements Runnable {
         int generation = LanNativeBridge.getFightGeneration();
         if (generation > 0 && generation != lastFightGeneration) {
             lastFightGeneration = generation;
+            resetPauseHandshake();
             localFightReady = true;
             localFightConfig = LanNativeBridge.readFightConfig();
             remoteFightConfig = null;
@@ -1124,6 +1220,11 @@ public final class LanTransport implements Runnable {
         lastRemoteArenaRequest = 0;
         arenaRequestAcked = false;
         lastArenaRequestSend = 0;
+        lastLocalPauseGeneration = 0;
+        localPauseAckGeneration = 0;
+        lastRemotePauseGeneration = 0;
+        lastRemotePauseAckSent = 0;
+        lastPauseSend = 0;
         lastProfileSend = 0;
         observedArenaPhase = 0;
         lastReadySend = 0;

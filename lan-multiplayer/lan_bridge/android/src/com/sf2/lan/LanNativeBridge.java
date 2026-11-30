@@ -186,6 +186,29 @@ public final class LanNativeBridge {
         return new LanInputState(values[0], values[1], (int) values[2], -1, System.currentTimeMillis());
     }
 
+    /**
+     * [local generation, local desired state, applied remote generation,
+     * effective state]. Generations are scoped to the active LAN fight.
+     */
+    static int[] readPauseState() {
+        if (!installed) return new int[] {0, 0, 0, 0};
+        try {
+            int[] state = nativeReadPauseState();
+            return state != null && state.length == 4 ? state : new int[] {0, 0, 0, 0};
+        } catch (UnsatisfiedLinkError error) {
+            return new int[] {0, 0, 0, 0};
+        }
+    }
+
+    static void updateRemotePause(int generation, boolean paused) {
+        if (!installed || generation == 0) return;
+        try {
+            nativeUpdateRemotePause(generation, paused);
+        } catch (UnsatisfiedLinkError ignored) {
+            // Permite rollback com uma biblioteca anterior durante o desenvolvimento.
+        }
+    }
+
     public static LanFightState readLocalFightState(long roundId) {
         if (!installed || roundId <= 0) {
             return LanFightState.EMPTY;
@@ -315,6 +338,10 @@ public final class LanNativeBridge {
     );
 
     private static native float[] nativeReadLocalInput();
+
+    private static native int[] nativeReadPauseState();
+
+    private static native void nativeUpdateRemotePause(int generation, boolean paused);
 
     private static native float[] nativeReadLocalFightState();
 

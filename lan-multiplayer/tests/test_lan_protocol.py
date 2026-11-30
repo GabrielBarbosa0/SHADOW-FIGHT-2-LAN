@@ -38,6 +38,23 @@ class ProtocolTests(unittest.TestCase):
         self.assertEqual(packet.timestamp_ms, 1234)
         self.assertEqual(packet.payload, b"teste")
 
+    def test_pause_packets_round_trip(self) -> None:
+        state_payload = (91).to_bytes(4, "big") + (7).to_bytes(4, "big") + b"\x01"
+        state = decode_packet(
+            encode_packet(PacketType.PAUSE_STATE, 18, "sala-secreta", state_payload),
+            "sala-secreta",
+        )
+        self.assertEqual(state.kind, PacketType.PAUSE_STATE)
+        self.assertEqual(state.payload, state_payload)
+
+        ack_payload = (91).to_bytes(4, "big") + (7).to_bytes(4, "big")
+        ack = decode_packet(
+            encode_packet(PacketType.PAUSE_ACK, 19, "sala-secreta", ack_payload),
+            "sala-secreta",
+        )
+        self.assertEqual(ack.kind, PacketType.PAUSE_ACK)
+        self.assertEqual(ack.payload, ack_payload)
+
     def test_wrong_room_token_is_rejected(self) -> None:
         encoded = encode_packet(PacketType.HELLO, 0, "token-correto")
         with self.assertRaisesRegex(ProtocolError, "Token"):
@@ -380,6 +397,23 @@ class RelayTests(unittest.TestCase):
         self.player_two._send(PacketType.ACTION_ACK, ack, self.player_two.peer_address)
         self.assertEqual(self.relay.poll(1.0)[0].detail, "ACTION_ACK")
         self.assertEqual(self.player_one.poll(1.0)[0].packet.payload, ack)
+
+    def test_pause_state_and_ack_are_forwarded_unchanged(self) -> None:
+        self.connect(self.player_one)
+        self.connect(self.player_two)
+        state = (91).to_bytes(4, "big") + (7).to_bytes(4, "big") + b"\x01"
+        self.player_one._send(PacketType.PAUSE_STATE, state, self.player_one.peer_address)
+        self.assertEqual(self.relay.poll(1.0)[0].detail, "PAUSE_STATE")
+        received = self.player_two.poll(1.0)[0].packet
+        self.assertEqual(received.kind, PacketType.PAUSE_STATE)
+        self.assertEqual(received.payload, state)
+
+        ack = (91).to_bytes(4, "big") + (7).to_bytes(4, "big")
+        self.player_two._send(PacketType.PAUSE_ACK, ack, self.player_two.peer_address)
+        self.assertEqual(self.relay.poll(1.0)[0].detail, "PAUSE_ACK")
+        received_ack = self.player_one.poll(1.0)[0].packet
+        self.assertEqual(received_ack.kind, PacketType.PAUSE_ACK)
+        self.assertEqual(received_ack.payload, ack)
 
     def test_action_delay_does_not_block_state_or_ack(self) -> None:
         self.connect(self.player_one)

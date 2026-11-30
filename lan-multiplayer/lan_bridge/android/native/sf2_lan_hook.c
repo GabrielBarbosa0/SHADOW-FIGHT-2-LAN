@@ -55,6 +55,11 @@
 #define RVA_TOUCH_INPUT_CTOR 0x315D230u
 #define RVA_PRE_FIGHT_VIEWER_INIT 0x31E2E08u
 #define RVA_PRE_FIGHT_CREATE_VS 0x31E36DCu
+#define RVA_PRE_FIGHT_OPEN_PAUSE 0x31E2EC4u
+#define RVA_PRE_FIGHT_RENDER 0x31E34F0u
+#define RVA_PRE_FIGHT_CLOSE_PAUSE 0x31E3574u
+#define RVA_PAUSE_SCREEN_PLAY_CLICK 0x34C6364u
+#define RVA_APPLICATION_CONTROLLER_UPDATE 0x32458E8u
 #define RVA_FIGHT_SCENE_CREATE_FIGHT 0x3234A0Cu
 #define RVA_FIGHT_SCENE_START_FIGHT 0x3234BB8u
 #define RVA_FIGHT_SCENE_FIXED_UPDATE 0x3234C50u
@@ -275,6 +280,11 @@ static StringNewMethod il2cpp_string_new;
 static TouchInputCtorMethod touch_input_ctor;
 static PreFightViewerInitMethod original_pre_fight_viewer_init;
 static PreFightCreateVSMethod original_pre_fight_create_vs;
+static InstanceMethod original_pre_fight_open_pause;
+static InstanceMethod original_pre_fight_render;
+static InstanceMethod original_pre_fight_close_pause;
+static InstanceMethod original_pause_screen_play_click;
+static InstanceMethod original_application_controller_update;
 static FightInputMethod original_fight_input_activate;
 static FightInputMethod original_fight_input_deactivate;
 static FighterInputControllerMethod original_fighter_input_controller_activate;
@@ -366,6 +376,13 @@ static _Atomic bool hook_installed;
 static _Atomic bool hook_failed;
 static _Atomic bool session_ready;
 static _Atomic bool lan_fight_active;
+static _Atomic bool lan_pause_effective;
+static _Atomic bool lan_local_pause_state;
+static _Atomic uint32_t lan_local_pause_generation;
+static _Atomic bool lan_remote_pause_state;
+static _Atomic uint32_t lan_remote_pause_generation;
+static _Atomic uint32_t lan_remote_pause_applied_generation;
+static _Atomic bool lan_applying_remote_pause;
 static _Atomic bool lan_arena_start_requested;
 static _Atomic bool logged_player_two_input;
 static _Atomic uint32_t fight_create_count;
@@ -387,6 +404,7 @@ static _Atomic uintptr_t lan_remote_fighter;
 static _Atomic uintptr_t lan_remote_ai_planner;
 static _Atomic uintptr_t lan_active_scene;
 static _Atomic uintptr_t lan_active_fight;
+static _Atomic uintptr_t lan_active_pre_fight;
 static _Atomic uint32_t lan_fight_generation;
 static _Atomic int64_t fight_created_at_ms;
 static _Atomic int64_t fight_start_at_ms;
@@ -1140,6 +1158,7 @@ static void disarm_lan_after_return_to_dojo(void) {
     atomic_store_explicit(&lan_local_fighter, 0, memory_order_release);
     atomic_store_explicit(&lan_remote_fighter, 0, memory_order_release);
     atomic_store_explicit(&lan_remote_ai_planner, 0, memory_order_release);
+    atomic_store_explicit(&lan_active_pre_fight, 0, memory_order_release);
     atomic_store_explicit(&lan_active_scene, 0, memory_order_release);
     atomic_store_explicit(&lan_active_fight, 0, memory_order_release);
     atomic_store_explicit(&fight_start_at_ms, 0, memory_order_release);
@@ -2017,6 +2036,7 @@ static void hooked_fight_scene_create_fight(
     atomic_store_explicit(&lan_local_fighter, 0, memory_order_release);
     atomic_store_explicit(&lan_remote_fighter, 0, memory_order_release);
     atomic_store_explicit(&lan_remote_ai_planner, 0, memory_order_release);
+    atomic_store_explicit(&lan_active_pre_fight, 0, memory_order_release);
     capture_original_fight_config(fight_config);
     int32_t original_mode = fight_config == NULL ? -1
         : *(int32_t *)((uint8_t *)fight_config + FIGHT_CONFIG_MODE_OFFSET);
@@ -2099,6 +2119,14 @@ static void hooked_fight_scene_create_fight(
     atomic_store_explicit(&local_touch_buttons, 0, memory_order_release);
     atomic_store_explicit(&local_touch_button_pulses, 0, memory_order_release);
     atomic_store_explicit(&local_touch_direction, 0, memory_order_release);
+    atomic_store_explicit(&lan_pause_effective, false, memory_order_release);
+    atomic_store_explicit(&lan_local_pause_state, false, memory_order_release);
+    atomic_store_explicit(&lan_local_pause_generation, 0, memory_order_release);
+    atomic_store_explicit(&lan_remote_pause_state, false, memory_order_release);
+    atomic_store_explicit(&lan_remote_pause_generation, 0, memory_order_release);
+    atomic_store_explicit(
+        &lan_remote_pause_applied_generation, 0, memory_order_release);
+    atomic_store_explicit(&lan_applying_remote_pause, false, memory_order_release);
     atomic_store_explicit(&fight_state_tick, 0, memory_order_release);
     atomic_store_explicit(&remote_time_passed_bits, float_bits(0.0f), memory_order_release);
     atomic_store_explicit(&remote_fight_state_received_at_ms, 0, memory_order_release);
@@ -2140,6 +2168,11 @@ static void hooked_fight_scene_create_fight(
         memory_order_release);
     atomic_store_explicit(
         &lan_active_fight, lan_configured ? (uintptr_t)fight : 0,
+        memory_order_release);
+    void *pre_fight = self == NULL ? NULL
+        : *(void **)((uint8_t *)self + FIGHT_SCENE_PRE_FIGHT_OFFSET);
+    atomic_store_explicit(
+        &lan_active_pre_fight, lan_configured ? (uintptr_t)pre_fight : 0,
         memory_order_release);
     if (!lan_configured) {
         atomic_store_explicit(&lan_remote_profile, 0, memory_order_release);
@@ -2932,6 +2965,114 @@ static void reconcile_remote_model(void *fight) {
 }
 #endif
 
+static void publish_local_pause(bool paused) {
+    if (!atomic_load_explicit(&lan_fight_active, memory_order_acquire)) return;
+    if (atomic_load_explicit(&lan_applying_remote_pause, memory_order_acquire)) return;
+    bool previous = atomic_exchange_explicit(
+        &lan_pause_effective, paused, memory_order_acq_rel);
+    atomic_store_explicit(&lan_local_pause_state, paused, memory_order_release);
+    if (previous == paused) return;
+    uint32_t generation = atomic_fetch_add_explicit(
+        &lan_local_pause_generation, 1, memory_order_acq_rel) + 1;
+    if (generation == 0) {
+        atomic_store_explicit(&lan_local_pause_generation, 1, memory_order_release);
+        generation = 1;
+    }
+    LOGI("Pausa LAN local: generation=%u paused=%d.", generation, paused ? 1 : 0);
+}
+
+static void hooked_pre_fight_open_pause(void *pre_fight, const void *method) {
+    original_pre_fight_open_pause(pre_fight, method);
+    publish_local_pause(true);
+}
+
+static void hooked_pre_fight_close_pause(void *pre_fight, const void *method) {
+    original_pre_fight_close_pause(pre_fight, method);
+    publish_local_pause(false);
+}
+
+static void hooked_pause_screen_play_click(void *pause_screen, const void *method) {
+    original_pause_screen_play_click(pause_screen, method);
+    // OnPlayClick retoma o relogio, mas a tela criada por uma abertura remota
+    // pode nao ter o callback local de fechamento encadeado. Fechar o PreFight
+    // ativo explicitamente torna a operacao completa nos dois casos.
+    void *pre_fight = (void *)atomic_load_explicit(
+        &lan_active_pre_fight, memory_order_acquire);
+    if (pre_fight != NULL && original_pre_fight_close_pause != NULL) {
+        original_pre_fight_close_pause(pre_fight, NULL);
+    }
+    // A tela aberta por um pacote remoto fecha por PauseScreen.OnPlayClick e
+    // nem sempre percorre PreFight.ClosePauseScreen. Publicar aqui permite que
+    // qualquer jogador retome a luta para os dois lados. Se ClosePauseScreen
+    // tambem executar, publish_local_pause elimina a transicao duplicada.
+    publish_local_pause(false);
+}
+
+static void apply_pending_remote_pause_to_pre_fight(void *pre_fight) {
+    uint32_t generation = atomic_load_explicit(
+        &lan_remote_pause_generation, memory_order_acquire);
+    uint32_t applied = atomic_load_explicit(
+        &lan_remote_pause_applied_generation, memory_order_acquire);
+    if (generation == 0 || generation == applied || pre_fight == NULL) return;
+    if (original_pre_fight_open_pause == NULL ||
+        original_pre_fight_close_pause == NULL) return;
+
+    bool paused = atomic_load_explicit(&lan_remote_pause_state, memory_order_acquire);
+    // O estado efetivo ja e atualizado na recepcao para que RESUME consiga
+    // liberar o FixedUpdate que aplicara esta transicao na thread Unity.
+    // Ainda executamos Open/Close uma vez por geracao para manter a UI igual.
+    atomic_store_explicit(&lan_applying_remote_pause, true, memory_order_release);
+    if (paused) {
+        original_pre_fight_open_pause(pre_fight, NULL);
+    } else {
+        // ClosePauseScreen remove a interface e restaura o time scale, mas nao
+        // executa toda a logica de retomada de PauseScreen.OnPlayClick. O
+        // PauseScreen ativo fica em PreFight+0x90 (confirmado no ARM64 de
+        // Open/ClosePauseScreen); executar ambos evita tanto o relogio parado
+        // sem overlay quanto o overlay preso sobre uma luta em movimento.
+        void *pause_screen = *(void **)((uint8_t *)pre_fight + 0x90u);
+        if (pause_screen != NULL && original_pause_screen_play_click != NULL) {
+            original_pause_screen_play_click(pause_screen, NULL);
+        }
+        original_pre_fight_close_pause(pre_fight, NULL);
+    }
+    atomic_store_explicit(&lan_applying_remote_pause, false, memory_order_release);
+    atomic_store_explicit(&lan_pause_effective, paused, memory_order_release);
+    atomic_store_explicit(
+        &lan_remote_pause_applied_generation, generation, memory_order_release);
+    LOGI("Pausa LAN remota aplicada: generation=%u paused=%d.",
+        generation, paused ? 1 : 0);
+}
+
+static void apply_pending_remote_pause(void *scene) {
+    if (scene == NULL) return;
+    void *pre_fight = *(void **)((uint8_t *)scene + FIGHT_SCENE_PRE_FIGHT_OFFSET);
+    apply_pending_remote_pause_to_pre_fight(pre_fight);
+}
+
+static void hooked_pre_fight_render(void *pre_fight, const void *method) {
+    // Render continua sendo chamado com a simulacao congelada. Consumir a
+    // retomada aqui impede que ela dependa de FightScene.FixedUpdate.
+    apply_pending_remote_pause_to_pre_fight(pre_fight);
+    original_pre_fight_render(pre_fight, method);
+}
+
+static void hooked_application_controller_update(
+    void *application_controller,
+    const void *method
+) {
+    original_application_controller_update(application_controller, method);
+    if (!atomic_load_explicit(&lan_fight_active, memory_order_acquire)) return;
+
+    // ApplicationController e permanente e continua recebendo Update mesmo
+    // quando a tela de pausa interrompe FixedUpdate e PreFight.Render. A UI
+    // remota precisa ser aberta/fechada na thread principal do Unity; portanto
+    // este e o ponto global seguro para consumir inclusive RESUME remoto.
+    void *pre_fight = (void *)atomic_load_explicit(
+        &lan_active_pre_fight, memory_order_acquire);
+    apply_pending_remote_pause_to_pre_fight(pre_fight);
+}
+
 static void hooked_fight_scene_fixed_update(void *self, const void *method) {
     void *fight = self == NULL ? NULL
         : *(void **)((uint8_t *)self + FIGHT_SCENE_FIGHT_OFFSET);
@@ -2944,6 +3085,11 @@ static void hooked_fight_scene_fixed_update(void *self, const void *method) {
         // consume that owner's KO and release the hold.
         combat_sync_step(fight);
 #endif
+        // A aplicacao ocorre na thread Unity antes de qualquer bloqueio da
+        // simulacao. Assim, um pacote de retomada ainda fecha a tela de pausa
+        // enquanto a luta esta congelada.
+        apply_pending_remote_pause(self);
+        if (atomic_load_explicit(&lan_pause_effective, memory_order_acquire)) return;
         if (should_hold_lan_fight()) return;
         if (!atomic_load_explicit(
             &fight_start_method_invoked, memory_order_acquire)) {
@@ -3202,12 +3348,92 @@ static uint32_t encode_branch(uintptr_t from, uintptr_t to) {
     return 0x14000000u | ((uint32_t)words & 0x03ffffffu);
 }
 
-static uint8_t *allocate_hook_page(uintptr_t library_end) {
-    long page_size = sysconf(_SC_PAGESIZE);
-    uintptr_t hint = (library_end + (uintptr_t)page_size - 1) & ~((uintptr_t)page_size - 1);
-    void *memory = mmap((void *)(hint + 0x10000), (size_t)page_size,
-        PROT_READ | PROT_WRITE | PROT_EXEC, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-    return memory == MAP_FAILED ? NULL : memory;
+#ifndef MAP_FIXED_NOREPLACE
+#define MAP_FIXED_NOREPLACE 0x100000
+#endif
+
+#define HOOK_SLOT_SIZE 64u
+#define HOOK_PAGE_POOL_MAX 16u
+
+struct hook_page_entry {
+    uint8_t *base;
+    size_t used;
+    size_t size;
+};
+
+static struct hook_page_entry hook_page_pool[HOOK_PAGE_POOL_MAX];
+static size_t hook_page_pool_count;
+
+static uint8_t *allocate_hook_slot(uintptr_t target) {
+    for (size_t i = 0; i < hook_page_pool_count; i++) {
+        struct hook_page_entry *entry = &hook_page_pool[i];
+        if (entry->used + HOOK_SLOT_SIZE <= entry->size &&
+            branch_reachable(target, (uintptr_t)(entry->base + entry->used))) {
+            uint8_t *slot = entry->base + entry->used;
+            entry->used += HOOK_SLOT_SIZE;
+            return slot;
+        }
+    }
+    if (hook_page_pool_count >= HOOK_PAGE_POOL_MAX) return NULL;
+
+    long page_size_value = sysconf(_SC_PAGESIZE);
+    if (page_size_value <= 0) return NULL;
+    size_t page_size = (size_t)page_size_value;
+    uintptr_t page_mask = (uintptr_t)page_size - 1u;
+    uintptr_t aligned_target = target & ~page_mask;
+    void *memory = MAP_FAILED;
+
+    // A branch ARM64 de 26 bits alcanca +/-128 MiB. MAP_FIXED_NOREPLACE
+    // garante que o Android nao transforme a sugestao em uma pagina distante.
+    // Saltos de 1 MiB encontram rapidamente os vazios entre segmentos ELF.
+    const uintptr_t max_offset = 0x07800000u;
+    for (uintptr_t offset = 0x00100000u;
+         offset <= max_offset && memory == MAP_FAILED;
+         offset += 0x00100000u) {
+        const uintptr_t candidates[2] = {
+            aligned_target + offset,
+            aligned_target > offset ? aligned_target - offset : 0u,
+        };
+        for (size_t side = 0; side < 2; side++) {
+            if (candidates[side] == 0u) continue;
+            void *candidate = mmap(
+                (void *)candidates[side], page_size,
+                PROT_READ | PROT_WRITE | PROT_EXEC,
+                MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED_NOREPLACE, -1, 0);
+            if (candidate != MAP_FAILED) {
+                if (branch_reachable(target, (uintptr_t)candidate)) {
+                    memory = candidate;
+                    break;
+                }
+                munmap(candidate, page_size);
+            }
+        }
+    }
+
+    // Fallback para kernels sem MAP_FIXED_NOREPLACE: aceite mmap por hint
+    // somente quando o endereco realmente retornado estiver no alcance.
+    if (memory == MAP_FAILED) {
+        for (uintptr_t offset = 0x01000000u;
+             offset <= max_offset && memory == MAP_FAILED;
+             offset += 0x01000000u) {
+            void *candidate = mmap(
+                (void *)(aligned_target + offset), page_size,
+                PROT_READ | PROT_WRITE | PROT_EXEC,
+                MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+            if (candidate == MAP_FAILED) continue;
+            if (branch_reachable(target, (uintptr_t)candidate)) memory = candidate;
+            else munmap(candidate, page_size);
+        }
+    }
+    if (memory == MAP_FAILED) return NULL;
+
+    struct hook_page_entry *entry = &hook_page_pool[hook_page_pool_count++];
+    entry->base = memory;
+    entry->used = HOOK_SLOT_SIZE;
+    entry->size = page_size;
+    LOGI("Pagina de trampolins ARM64 #%zu: alvo=%p pagina=%p.",
+        hook_page_pool_count, (void *)target, memory);
+    return entry->base;
 }
 
 static bool install_one(
@@ -3239,6 +3465,7 @@ static bool install_one(
     uintptr_t continuation = target + 4;
     memcpy(trampoline + 16, &continuation, sizeof(continuation));
     *original = trampoline;
+    __builtin___clear_cache((char *)slot, (char *)(slot + HOOK_SLOT_SIZE));
 
     long page_size = sysconf(_SC_PAGESIZE);
     uintptr_t page = target & ~((uintptr_t)page_size - 1);
@@ -3390,13 +3617,6 @@ Java_com_sf2_lan_LanNativeBridge_nativeInstall(JNIEnv *env, jclass type) {
         return JNI_FALSE;
     }
 
-    uint8_t *hook_page = allocate_hook_page(location.end);
-    if (!hook_page) {
-        LOGE("Nao foi possivel reservar memoria executavel para os trampolins.");
-        atomic_store_explicit(&hook_failed, true, memory_order_release);
-        return JNI_FALSE;
-    }
-
     struct hook_spec {
         uintptr_t rva;
         const void *replacement;
@@ -3483,6 +3703,16 @@ Java_com_sf2_lan_LanNativeBridge_nativeInstall(JNIEnv *env, jclass type) {
             (void **)&original_pre_fight_viewer_init},
         {RVA_PRE_FIGHT_CREATE_VS, hooked_pre_fight_create_vs,
             (void **)&original_pre_fight_create_vs},
+        {RVA_PRE_FIGHT_OPEN_PAUSE, hooked_pre_fight_open_pause,
+            (void **)&original_pre_fight_open_pause},
+        {RVA_PRE_FIGHT_RENDER, hooked_pre_fight_render,
+            (void **)&original_pre_fight_render},
+        {RVA_PRE_FIGHT_CLOSE_PAUSE, hooked_pre_fight_close_pause,
+            (void **)&original_pre_fight_close_pause},
+        {RVA_PAUSE_SCREEN_PLAY_CLICK, hooked_pause_screen_play_click,
+            (void **)&original_pause_screen_play_click},
+        {RVA_APPLICATION_CONTROLLER_UPDATE, hooked_application_controller_update,
+            (void **)&original_application_controller_update},
         {RVA_NODE_POSITION_COPY, hooked_node_position_copy,
             (void **)&original_node_position_copy},
 #ifndef SF2LAN_EXPERIMENT_HEALTH_AUTHORITY
@@ -3518,15 +3748,21 @@ Java_com_sf2_lan_LanNativeBridge_nativeInstall(JNIEnv *env, jclass type) {
     };
     const size_t count = sizeof(hooks) / sizeof(hooks[0]);
     for (size_t i = 0; i < count; i++) {
-        if (!install_one(location.base + hooks[i].rva, hooks[i].replacement,
-            hook_page + i * 64, hooks[i].original)) {
+        uintptr_t target = location.base + hooks[i].rva;
+        uint8_t *slot = allocate_hook_slot(target);
+        if (slot == NULL) {
+            LOGE("Sem pagina de trampolim no alcance do hook %zu (RVA 0x%lx).",
+                i, (unsigned long)hooks[i].rva);
+            atomic_store_explicit(&hook_failed, true, memory_order_release);
+            return JNI_FALSE;
+        }
+        if (!install_one(target, hooks[i].replacement, slot, hooks[i].original)) {
             LOGE("Instalacao interrompida no hook %zu.", i);
             // Impede uma segunda tentativa sobre prologos que talvez ja tenham sido alterados.
             atomic_store_explicit(&hook_failed, true, memory_order_release);
             return JNI_FALSE;
         }
     }
-    __builtin___clear_cache((char *)hook_page, (char *)(hook_page + count * 64));
     atomic_store_explicit(&hook_installed, true, memory_order_release);
     LOGI("Injecao LAN na FightScene e tabela de vinculos instrumentadas; base libil2cpp=%p.",
         (void *)location.base);
@@ -3678,12 +3914,21 @@ Java_com_sf2_lan_LanNativeBridge_nativeSetSessionReady(
         atomic_store_explicit(&fight_start_method_invoked, false, memory_order_release);
         atomic_store_explicit(&fight_wakeup_input_sent, false, memory_order_release);
         atomic_store_explicit(&lan_fight_active, false, memory_order_release);
+        atomic_store_explicit(&lan_pause_effective, false, memory_order_release);
+        atomic_store_explicit(&lan_local_pause_state, false, memory_order_release);
+        atomic_store_explicit(&lan_local_pause_generation, 0, memory_order_release);
+        atomic_store_explicit(&lan_remote_pause_state, false, memory_order_release);
+        atomic_store_explicit(&lan_remote_pause_generation, 0, memory_order_release);
+        atomic_store_explicit(
+            &lan_remote_pause_applied_generation, 0, memory_order_release);
+        atomic_store_explicit(&lan_applying_remote_pause, false, memory_order_release);
         reset_lan_hit_notices();
         atomic_store_explicit(&lan_local_fighter, 0, memory_order_release);
         atomic_store_explicit(&lan_remote_fighter, 0, memory_order_release);
         atomic_store_explicit(&lan_remote_ai_planner, 0, memory_order_release);
         atomic_store_explicit(&lan_active_scene, 0, memory_order_release);
         atomic_store_explicit(&lan_active_fight, 0, memory_order_release);
+        atomic_store_explicit(&lan_active_pre_fight, 0, memory_order_release);
         atomic_store_explicit(&fight_state_tick, 0, memory_order_release);
         atomic_store_explicit(&remote_time_passed_bits, float_bits(0.0f), memory_order_release);
         atomic_store_explicit(&remote_fight_state_received_at_ms, 0, memory_order_release);
@@ -3780,6 +4025,49 @@ Java_com_sf2_lan_LanNativeBridge_nativeUpdateInput(
         if (was_active && !is_active) atomic_fetch_or_explicit(&axis_up_latch, 1u << axis, memory_order_relaxed);
     }
     atomic_store_explicit(&received_at_ms, (int64_t)received, memory_order_release);
+}
+
+JNIEXPORT jintArray JNICALL
+Java_com_sf2_lan_LanNativeBridge_nativeReadPauseState(JNIEnv *env, jclass type) {
+    (void)type;
+    jint snapshot[] = {
+        (jint)atomic_load_explicit(&lan_local_pause_generation, memory_order_acquire),
+        atomic_load_explicit(&lan_local_pause_state, memory_order_acquire) ? 1 : 0,
+        (jint)atomic_load_explicit(
+            &lan_remote_pause_applied_generation, memory_order_acquire),
+        atomic_load_explicit(&lan_pause_effective, memory_order_acquire) ? 1 : 0
+    };
+    jintArray result = (*env)->NewIntArray(env, 4);
+    if (result != NULL) {
+        (*env)->SetIntArrayRegion(env, result, 0, 4, snapshot);
+    }
+    return result;
+}
+
+JNIEXPORT void JNICALL
+Java_com_sf2_lan_LanNativeBridge_nativeUpdateRemotePause(
+    JNIEnv *env,
+    jclass type,
+    jint generation,
+    jboolean paused
+) {
+    (void)env;
+    (void)type;
+    uint32_t incoming = (uint32_t)generation;
+    if (incoming == 0) return;
+    uint32_t previous = atomic_load_explicit(
+        &lan_remote_pause_generation, memory_order_acquire);
+    uint32_t difference = incoming - previous;
+    if (previous != 0 && (difference == 0 || difference >= 0x80000000u)) return;
+    atomic_store_explicit(
+        &lan_remote_pause_state, paused == JNI_TRUE, memory_order_release);
+    atomic_store_explicit(
+        &lan_remote_pause_generation, incoming, memory_order_release);
+    // RESUME nao pode depender de um FixedUpdate que a propria pausa bloqueia.
+    // Liberar este gate nao toca objetos Unity; a tela e fechada com seguranca
+    // por apply_pending_remote_pause assim que a thread principal voltar.
+    atomic_store_explicit(
+        &lan_pause_effective, paused == JNI_TRUE, memory_order_release);
 }
 
 JNIEXPORT jfloatArray JNICALL
