@@ -94,9 +94,9 @@ startButton.addEventListener("click", () => { setState("starting"); showToast("A
 leaveButton.addEventListener("click", () => { setState("outside"); showToast("Você saiu da sala."); });
 
 $("#reset-lab").addEventListener("click", () => {
-  document.documentElement.style.setProperty("--ui-scale", 1);
-  $("#scale-range").value = 100;
-  $("#scale-output").value = "100%";
+  document.documentElement.style.setProperty("--ui-scale", .8);
+  $("#scale-range").value = 80;
+  $("#scale-output").value = "80%";
   $("#relay-address").value = "192.168.255.103";
   roomCode.value = "SF2L";
   roomCode.setCustomValidity("");
