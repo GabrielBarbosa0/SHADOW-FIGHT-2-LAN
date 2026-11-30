@@ -11,7 +11,7 @@
     <div>
       <p class="eyebrow">LABORATÓRIO DE INTERFACE</p>
       <h1>Shadow Fight 2 LAN</h1>
-      <p>Protótipo independente, sem imagens ou recursos do APK.</p>
+      <p>Protótipo independente com cenários reais do jogo.</p>
     </div>
     <button id="toggle-modal" class="lab-button" type="button">
       <i data-lucide="panel-top-open" aria-hidden="true"></i>
@@ -22,17 +22,7 @@
   <main class="workspace">
     <section class="preview-column" aria-label="Prévia da interface LAN">
       <div id="game-frame" class="game-frame">
-        <div class="scene" aria-hidden="true">
-          <div class="sun"></div>
-          <div class="mountain mountain-back"></div>
-          <div class="mountain mountain-front"></div>
-          <div class="ground"></div>
-          <div class="fighter fighter-left"></div>
-          <div class="fighter fighter-right"></div>
-        </div>
-        <div class="game-hud" aria-hidden="true">
-          <span class="hud-pill"></span><span class="hud-timer">99</span><span class="hud-pill"></span>
-        </div>
+        <div class="scene" aria-hidden="true"></div>
 
         <button id="lan-trigger" class="lan-trigger" type="button" aria-label="Abrir menu LAN" aria-expanded="true">
           <i data-lucide="network" aria-hidden="true"></i>
@@ -119,7 +109,8 @@
       <div class="notes">
         <h3>Base desta reconstrução</h3>
         <ul>
-          <li>Zero imagens da pasta <code>assets</code>.</li>
+          <li>Dojo nos estados de espera e conexão.</li>
+          <li>Arena do duelo ao iniciar a luta.</li>
           <li>Ícones SVG vetoriais da biblioteca Lucide.</li>
           <li>Botão flutuante identificado como rede.</li>
           <li>Somente informações úteis para a conexão.</li>

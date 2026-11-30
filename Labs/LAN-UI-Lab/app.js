@@ -13,6 +13,7 @@ const joinButton = $("#join-room");
 const playerOne = $("#player-one");
 const playerTwo = $("#player-two");
 const toast = $("#toast");
+const gameFrame = $("#game-frame");
 
 const states = {
   outside: { label: "FORA DA SALA", message: "Configure o relay e escolha uma ação.", online: false, p1: false, p2: false, canStart: false, canLeave: false },
@@ -45,6 +46,7 @@ function setState(name) {
   joinButton.disabled = state.online;
   setPlayer(playerOne, state.p1);
   setPlayer(playerTwo, state.p2);
+  gameFrame.classList.toggle("is-duel", validName === "starting");
   refreshIcons();
 }
 
@@ -90,5 +92,6 @@ $("#reset-lab").addEventListener("click", () => {
   showToast("Laboratório restaurado.");
 });
 
-setState("outside");
+const requestedState = new URLSearchParams(window.location.search).get("state");
+setState(requestedState in states ? requestedState : "outside");
 refreshIcons();
