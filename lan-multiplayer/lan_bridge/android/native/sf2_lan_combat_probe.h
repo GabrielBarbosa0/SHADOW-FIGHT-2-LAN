@@ -26,39 +26,13 @@ static _Thread_local bool combat_applying_forfeit;
 static _Thread_local int32_t combat_remote_terminal_owner;
 static void (*original_combat_stage_set)(void *, int32_t, const void *);
 static void (*original_combat_round_finish)(void *, void *, void *, int32_t, const void *);
-static void (*original_combat_match_finish)(void *, bool, const void *);
-static void (*original_combat_result_ready)(void *, void *, const void *);
 static void (*original_combat_result_open)(void *, void *, const void *);
-#include "sf2_lan_arena_result.h"
 #include "sf2_combat_epoch.h"
 #include "sf2_combat_terminal.h"
 
 static int combat_profile_side(void *profile);
 
-// GDJANKNJPDE (0x34E80B8) calls 0x33C8BDC when its bool is true.
-// Disabling quests alone did not isolate settlement (p182 save comparison).
-// Independent arenas also intercept settlement below; other fights retain
-// the native argument and campaign result pipeline unchanged.
-static void hooked_combat_match_finish(void *fight, bool run_quests, const void *method) {
-    bool lan = fight && atomic_load(&lan_fight_active) &&
-        (uintptr_t)fight == atomic_load(&lan_active_fight);
-    if (lan) LOGI("COMBAT_MATCH_FINISH role=%d runQuests=%d", atomic_load(&lan_player_role), run_quests);
-    void *previous = arena_settling_fight;
-    bool independent = lan && atomic_load(&independent_arena);
-    if (independent) arena_settling_fight = fight;
-    original_combat_match_finish(fight, independent ? false : run_quests, method);
-    arena_settling_fight = previous;
-    if (lan) LOGI("COMBAT_MATCH_FINISH_RETURN role=%d", atomic_load(&lan_player_role));
-}
-
 // JKDJHCCNADL (0x34F4B5C) -> PreFight.OpenEndFightScreen (0x31E4A90).
-static void hooked_combat_result_ready(void *fight, void *result, const void *method) {
-    if ((uintptr_t)fight == atomic_load(&lan_active_fight))
-        LOGI("COMBAT_RESULT_READY role=%d result=%p prefight=%p", atomic_load(&lan_player_role),
-            result, fight ? *(void **)((uint8_t *)fight + 0x198u) : NULL);
-    original_combat_result_ready(fight, result, method);
-}
-
 static void hooked_combat_result_open(void *prefight, void *result, const void *method) {
     void *fight = (void *)atomic_load(&lan_active_fight);
     bool lan = prefight && result && fight && atomic_load(&lan_fight_active) &&

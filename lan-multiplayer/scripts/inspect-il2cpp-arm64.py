@@ -11,6 +11,7 @@ import struct
 from pathlib import Path
 
 from capstone import CS_ARCH_ARM64, CS_MODE_ARM, Cs
+from capstone.arm64 import ARM64_OP_IMM, ARM64_OP_MEM
 from elftools.elf.elffile import ELFFile
 
 
@@ -34,6 +35,11 @@ def main() -> None:
         "--xrefs",
         action="store_true",
         help="scan executable segments for direct branch references to each RVA",
+    )
+    parser.add_argument(
+        "--data-xrefs",
+        action="store_true",
+        help="scan ADRP/LDR pairs that load one of the supplied data RVAs",
     )
     args = parser.parse_args()
 
@@ -64,6 +70,61 @@ def main() -> None:
             for target in args.rva:
                 callers = ", ".join(f"0x{caller:X}" for caller in references[target])
                 print(f"XREF 0x{target:X}: {callers or '(none)'}")
+
+        if args.data_xrefs:
+            targets = set(args.rva)
+            references: dict[int, list[int]] = {target: [] for target in targets}
+            for segment in elf.iter_segments():
+                if segment["p_type"] != "PT_LOAD" or not int(segment["p_flags"]) & 1:
+                    continue
+                start = int(segment["p_vaddr"])
+                code = segment.data()
+                recent_pages: dict[int, tuple[int, int]] = {}
+                for offset in range(0, len(code) - 3, 4):
+                    address = start + offset
+                    word = struct.unpack_from("<I", code, offset)[0]
+                    recent_pages = {
+                        register: (page, remaining - 1)
+                        for register, (page, remaining) in recent_pages.items()
+                        if remaining > 1
+                    }
+
+                    # ADRP Xd, page: decode fixed-width ARM64 directly. Linear
+                    # Capstone iteration can stop at literal pools embedded in
+                    # executable IL2CPP segments and silently miss later code.
+                    if word & 0x9F000000 == 0x90000000:
+                        destination = word & 0x1F
+                        immediate = (((word >> 5) & 0x7FFFF) << 2) | (
+                            (word >> 29) & 0x3
+                        )
+                        if immediate & (1 << 20):
+                            immediate -= 1 << 21
+                        page = (address & ~0xFFF) + (immediate << 12)
+                        recent_pages[destination] = (page, 8)
+                        continue
+
+                    target = None
+                    # ADD Xd, Xn, #imm12{, LSL #12}
+                    if word & 0xFF000000 == 0x91000000:
+                        base = (word >> 5) & 0x1F
+                        if base in recent_pages:
+                            immediate = (word >> 10) & 0xFFF
+                            if word & (1 << 22):
+                                immediate <<= 12
+                            target = recent_pages[base][0] + immediate
+                    # LDR Xt, [Xn, #imm12*8]
+                    elif word & 0xFFC00000 == 0xF9400000:
+                        base = (word >> 5) & 0x1F
+                        if base in recent_pages:
+                            target = recent_pages[base][0] + (
+                                ((word >> 10) & 0xFFF) * 8
+                            )
+
+                    if target in references:
+                        references[target].append(address)
+            for target in args.rva:
+                callers = ", ".join(f"0x{caller:X}" for caller in references[target])
+                print(f"DATA XREF 0x{target:X}: {callers or '(none)'}")
 
         for rva in args.rva:
             offset = rva_to_file_offset(elf, rva)

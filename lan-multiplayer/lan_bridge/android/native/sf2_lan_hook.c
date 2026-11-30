@@ -136,6 +136,11 @@ static int32_t (*animation_current_frame)(void *, const void *);
 #define RVA_COMBO_CREATE_HEAD 0x333C4B4u
 #define RVA_COMBO_CREATE_COMBO 0x333B914u
 #define RVA_VECTOR3_POSITION_SET 0x2FA6690u
+// System.Xml.XmlAttribute.set_Value(string). The game's counter store obtains
+// the existing CurrentValue attribute and writes through this virtual setter.
+// Filtering that exact attribute keeps LAN counters transient without blocking
+// unrelated attributes or document serialization.
+#define RVA_XML_ATTRIBUTE_SET_VALUE 0x38B715Cu
 
 #if SF2_LAN_DIAGNOSTIC_TRACE_ALL_FLOATS
 #define DIAGNOSTIC_FIGHTER_FLOAT_COUNT 16
@@ -237,6 +242,9 @@ typedef struct { float x; float y; float z; } Vector3Value;
 typedef void *(*ObjectGetterMethod)(void *, const void *);
 typedef void (*VectorSetMethod)(void *, float, float, float, const void *);
 typedef void (*NodePositionCopyMethod)(void *, void *, const void *);
+typedef void (*XmlAttributeSetValueMethod)(void *, void *, const void *);
+typedef void (*CombatMatchFinishMethod)(void *, bool, const void *);
+typedef void (*CombatResultReadyMethod)(void *, void *, const void *);
 
 static BoolInputMethod original_get_axis_up;
 static BoolInputMethod original_get_axis_down;
@@ -320,6 +328,9 @@ static IntInstanceMethod fighter_rounds_lost_get;
 static ObjectGetterMethod fighter_position_get;
 static VectorSetMethod fighter_position_set;
 static NodePositionCopyMethod original_node_position_copy;
+static XmlAttributeSetValueMethod original_xml_attribute_set_value;
+static CombatMatchFinishMethod original_combat_match_finish;
+static CombatResultReadyMethod original_combat_result_ready;
 #ifdef SF2LAN_EXPERIMENT_MODEL_TRANSLATION
 static NodePositionCopyMethod model_translate;
 #endif
@@ -1160,6 +1171,68 @@ static void *clone_canonical_lan_fight_config(void) {
 }
 
 #include "sf2_lan_arena.h"
+#include "sf2_lan_arena_result.h"
+
+static void hooked_combat_match_finish(
+    void *fight,
+    bool run_quests,
+    const void *method
+) {
+    bool lan = fight && atomic_load_explicit(
+        &lan_fight_active, memory_order_acquire) &&
+        (uintptr_t)fight == atomic_load_explicit(
+            &lan_active_fight, memory_order_acquire);
+    bool independent = lan && atomic_load_explicit(
+        &independent_arena, memory_order_acquire);
+    if (lan) {
+        LOGI("LAN match finish: role=%d runQuests=%d independent=%d.",
+            atomic_load_explicit(&lan_player_role, memory_order_acquire),
+            run_quests ? 1 : 0, independent ? 1 : 0);
+    }
+    void *previous = arena_settling_fight;
+    if (independent) arena_settling_fight = fight;
+    original_combat_match_finish(
+        fight, independent ? false : run_quests, method);
+    arena_settling_fight = previous;
+}
+
+static void hooked_combat_result_ready(
+    void *fight,
+    void *result,
+    const void *method
+) {
+    if ((uintptr_t)fight == atomic_load_explicit(
+        &lan_active_fight, memory_order_acquire)) {
+        LOGI("LAN result ready: role=%d result=%p.",
+            atomic_load_explicit(&lan_player_role, memory_order_acquire), result);
+    }
+    original_combat_result_ready(fight, result, method);
+}
+
+static void hooked_xml_attribute_set_value(
+    void *attribute,
+    void *attribute_value,
+    const void *method
+) {
+    if (attribute != NULL &&
+        atomic_load_explicit(&independent_arena, memory_order_acquire) &&
+        atomic_load_explicit(&lan_fight_active, memory_order_acquire)) {
+        // XmlAttribute.name (XmlName) is +0x18; XmlName.name (string) is +0x28.
+        void *xml_name = *(void **)((uint8_t *)attribute + 0x18u);
+        void *attribute_name = xml_name != NULL
+            ? *(void **)((uint8_t *)xml_name + 0x28u)
+            : NULL;
+        char name[64];
+        managed_string_to_ascii(attribute_name, name, sizeof(name));
+        if (strcmp(name, "CurrentValue") == 0) {
+            char value[64];
+            managed_string_to_ascii(attribute_value, value, sizeof(value));
+            LOGI("Contador de campanha isolado da arena LAN: CurrentValue=%s.", value);
+            return;
+        }
+    }
+    original_xml_attribute_set_value(attribute, attribute_value, method);
+}
 
 static void disarm_lan_after_return_to_dojo(void) {
     arena_release();
@@ -3752,6 +3825,15 @@ Java_com_sf2_lan_LanNativeBridge_nativeInstall(JNIEnv *env, jclass type) {
             (void **)&original_application_controller_update},
         {RVA_NODE_POSITION_COPY, hooked_node_position_copy,
             (void **)&original_node_position_copy},
+        {RVA_XML_ATTRIBUTE_SET_VALUE,
+            hooked_xml_attribute_set_value,
+            (void **)&original_xml_attribute_set_value},
+        {0x34E80B8u, hooked_combat_match_finish,
+            (void **)&original_combat_match_finish},
+        {0x33BAAD4u, hooked_arena_settlement,
+            (void **)&original_arena_settlement},
+        {0x34F4B5Cu, hooked_combat_result_ready,
+            (void **)&original_combat_result_ready},
 #ifndef SF2LAN_EXPERIMENT_HEALTH_AUTHORITY
         {RVA_FIGHTER_APPLY_DAMAGE, hooked_fighter_apply_damage,
             (void **)&original_fighter_apply_damage},
@@ -3763,11 +3845,6 @@ Java_com_sf2_lan_LanNativeBridge_nativeInstall(JNIEnv *env, jclass type) {
             (void **)&original_combat_stage_set},
         {0x34EDC50u, hooked_combat_round_finish,
             (void **)&original_combat_round_finish},
-        {0x34E80B8u, hooked_combat_match_finish,
-            (void **)&original_combat_match_finish},
-        {0x33BAAD4u, hooked_arena_settlement, (void **)&original_arena_settlement},
-        {0x34F4B5Cu, hooked_combat_result_ready,
-            (void **)&original_combat_result_ready},
         {0x31E4A90u, hooked_combat_result_open,
             (void **)&original_combat_result_open},
 #endif

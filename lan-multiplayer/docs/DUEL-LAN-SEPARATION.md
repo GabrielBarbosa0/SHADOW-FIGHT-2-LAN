@@ -270,3 +270,35 @@ O relay foi reiniciado com o código corrigido e os dois aplicativos reabertos
 para sair da segunda arena bloqueada. Nenhum save foi restaurado. Não há novo
 checkpoint aprovado. Próximos gates: segunda partida completa, isolamento dos
 contadores, teste do Duelo original fora da LAN e conexão direta sem relay.
+
+### Experimentos p204–p206: escritores de contadores (reprovados/inconclusivos)
+
+Essas candidatas foram construídas apenas para localizar o caminho que persiste
+os contadores de campanha. Nenhuma delas substitui o checkpoint estável
+`5c6f138da5053f201a194d19abb227356740fbbf`.
+
+- **p204** interceptou `PGOCKBNOCOL.OKFHLJJAJOO(string)`, RVA `0x33170D8`.
+  A auditoria real reprovou a hipótese: P1 ainda alterou `Combo10`, `Combo3`,
+  `Combo6`, `FirstHits`, `LongRounds`, `PerfectRound` e `TournamentsBeaten`.
+  O hook não registrou execução durante a liquidação do round.
+- **p205** interceptou `XmlElement.SetAttribute(string,string)`, RVA
+  `0x38C0D28`. A auditoria válida também reprovou a hipótese: P2 ainda alterou
+  `Combo3`, `Combo6`, `FirstHits`, `Losses` e `PerfectRound`. O jogo modifica o
+  `XmlAttribute` existente em vez de chamar esse overload.
+- **p206** passou a interceptar `XmlAttribute.set_Value(string)`, RVA
+  `0x38B715C`, filtrando somente o atributo `CurrentValue` durante a arena LAN.
+  A engenharia reversa sustenta esse caminho: o escritor obtém o atributo pela
+  coleção e chama virtualmente o setter. Entretanto, a candidata **não foi
+  validada**: a primeira comparação com zero diferenças foi feita antes do fim
+  do round e, na repetição, os clientes divergiram no cronômetro e acabaram
+  travando antes da liquidação. Não houve log que provasse a execução do hook.
+
+A automação usada inicialmente também era inadequada: repetia ataque a cada
+`220 ms`, agravando a dessincronização e impedindo intervenção manual. Qualquer
+novo ensaio deve usar no máximo três golpes espaçados por `1,5 s`, seguidos por
+pausa de `4 s`, e parar assim que um round terminar.
+
+Conclusão em 30/11/2026: preservar estes experimentos apenas como evidência de
+investigação. Retomar desenvolvimento e testes no checkpoint `5c6f138`, que
+mantém o combate funcional, aceitando temporariamente que os contadores de
+conquistas ainda não estão isolados.
