@@ -3,99 +3,86 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Shadow Fight 2 LAN — UI Lab</title>
+  <title>Shadow Fight 2 LAN — Laboratório de Interface</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="lab-header">
     <div>
-      <p class="eyebrow">LABORATÓRIO VISUAL</p>
+      <p class="eyebrow">LABORATÓRIO DE INTERFACE</p>
       <h1>Shadow Fight 2 LAN</h1>
-      <p>Interface independente do APK — altere, recarregue e compare.</p>
+      <p>Protótipo independente, sem imagens ou recursos do APK.</p>
     </div>
-    <div class="lab-actions">
-      <button id="toggle-modal" class="lab-button" type="button">ABRIR / FECHAR MENU</button>
-      <label class="lab-check"><input id="compare-reference" type="checkbox"> Comparar concept art</label>
-    </div>
+    <button id="toggle-modal" class="lab-button" type="button">
+      <i data-lucide="panel-top-open" aria-hidden="true"></i>
+      ABRIR / FECHAR MENU
+    </button>
   </header>
 
   <main class="workspace">
-    <section class="preview-column" aria-label="Prévia do jogo">
+    <section class="preview-column" aria-label="Prévia da interface LAN">
       <div id="game-frame" class="game-frame">
-        <div class="game-background"></div>
-        <button id="lan-trigger" class="lan-trigger" type="button" aria-label="Abrir Duelo LAN" title="Duelo LAN">
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <path class="blade" d="M23 76 65 34l4-12 9-9 8 8-9 9-12 4-42 42Z"/>
-            <path class="blade" d="m77 76-42-42-12-4-9-9 8-8 9 9 4 12 42 42Z"/>
-            <circle class="node" cx="50" cy="24" r="8"/>
-            <circle class="node" cx="28" cy="68" r="8"/>
-            <circle class="node" cx="72" cy="68" r="8"/>
-            <path class="link" d="M47 32 31 59m22-27 16 27M36 68h28"/>
-          </svg>
+        <div class="scene" aria-hidden="true">
+          <div class="sun"></div>
+          <div class="mountain mountain-back"></div>
+          <div class="mountain mountain-front"></div>
+          <div class="ground"></div>
+          <div class="fighter fighter-left"></div>
+          <div class="fighter fighter-right"></div>
+        </div>
+        <div class="game-hud" aria-hidden="true">
+          <span class="hud-pill"></span><span class="hud-timer">99</span><span class="hud-pill"></span>
+        </div>
+
+        <button id="lan-trigger" class="lan-trigger" type="button" aria-label="Abrir menu LAN" aria-expanded="true">
+          <i data-lucide="network" aria-hidden="true"></i>
         </button>
 
-        <div id="reference-layer" class="reference-layer" aria-hidden="true"></div>
-
         <div id="lan-modal" class="lan-modal is-open" role="dialog" aria-modal="true" aria-labelledby="menu-title">
-          <div class="parchment">
-            <div class="modal-content">
-              <h2 id="menu-title" class="sr-only">Duelo LAN</h2>
+          <section class="lan-card">
+            <header class="card-header">
+              <span class="title-icon"><i data-lucide="network" aria-hidden="true"></i></span>
+              <div><p>DUELO LOCAL</p><h2 id="menu-title">SHADOW FIGHT 2 LAN</h2></div>
+              <button id="close-modal" class="close-button" type="button" aria-label="Fechar menu">
+                <i data-lucide="x" aria-hidden="true"></i>
+              </button>
+            </header>
 
-              <section class="connection-strip">
-                <div class="network-seal" aria-hidden="true">
-                  <img src="../../assets/Shadow_Fight_2_LAN-Layout/assets/05_icone_rede.png" alt="">
-                </div>
-                <div class="connection-fields">
-                  <label>
-                    <span>ENDEREÇO DO RELAY</span>
-                    <input id="relay-address" value="192.168.255.103" inputmode="decimal">
-                  </label>
-                  <label>
-                    <span>CÓDIGO DA SALA</span>
-                    <input id="room-code" value="sf2-lan" maxlength="32">
-                  </label>
-                </div>
-                <div class="connection-summary">
-                  <span class="status-dot"></span>
-                  <strong id="connection-label">FORA DA SALA</strong>
-                  <small>UDP 24190</small>
-                </div>
+            <div class="card-body">
+              <section class="connection-panel" aria-label="Dados da conexão">
+                <label class="field field-address">
+                  <span><i data-lucide="router" aria-hidden="true"></i> ENDEREÇO DO RELAY</span>
+                  <input id="relay-address" value="192.168.255.103" inputmode="decimal" autocomplete="off">
+                </label>
+                <label class="field">
+                  <span><i data-lucide="key-round" aria-hidden="true"></i> CÓDIGO DA SALA</span>
+                  <input id="room-code" value="sf2-lan" maxlength="32" autocomplete="off">
+                </label>
+                <label class="field field-port">
+                  <span><i data-lucide="radio-tower" aria-hidden="true"></i> PORTA</span>
+                  <input id="relay-port" value="24190" inputmode="numeric" maxlength="5" autocomplete="off">
+                </label>
               </section>
 
-              <div class="ornament"><span></span><i></i><span></span></div>
-
-              <section class="room-browser">
-                <div class="room-list-panel">
-                  <div class="section-heading">
-                    <h3>SALAS LAN</h3>
-                    <button id="refresh-rooms" class="icon-action" type="button" title="Atualizar salas" aria-label="Atualizar salas">↻</button>
-                  </div>
-                  <div class="room-list" role="listbox" aria-label="Salas disponíveis">
-                    <button class="room-row is-selected" type="button" data-room="Sala do Shadow" data-host="Shadow" data-ping="6" data-players="1 / 2">
-                      <span class="players-icon">♟♟</span><strong>Sala do Shadow</strong><em>1/2</em>
-                    </button>
-                    <button class="room-row" type="button" data-room="Guerreiros LAN" data-host="Ninja" data-ping="12" data-players="1 / 2">
-                      <span class="players-icon">♟♟</span><strong>Guerreiros LAN</strong><em>1/2</em>
-                    </button>
-                    <button class="room-row" type="button" data-room="Dojo Local" data-host="Titan" data-ping="18" data-players="2 / 2">
-                      <span class="players-icon">♟♟</span><strong>Dojo Local</strong><em>2/2</em>
-                    </button>
-                  </div>
+              <section class="session-panel" aria-label="Estado da sala">
+                <div class="session-heading">
+                  <div><span class="status-dot"></span><strong id="connection-label">FORA DA SALA</strong></div>
+                  <small id="room-status">Configure o relay e escolha uma ação.</small>
                 </div>
-
-                <aside class="room-details">
-                  <h3>DETALHES DA SALA</h3>
-                  <dl>
-                    <div><dt>Sala</dt><dd id="detail-room">Sala do Shadow</dd></div>
-                    <div><dt>Host</dt><dd id="detail-host">Shadow</dd></div>
-                    <div><dt>Ping</dt><dd><b id="detail-ping">6 ms</b></dd></div>
-                    <div><dt>Jogadores</dt><dd id="detail-players">1 / 2</dd></div>
-                    <div><dt>Modo</dt><dd>Duelo LAN</dd></div>
-                  </dl>
-                </aside>
+                <div class="players">
+                  <article id="player-one" class="player-card">
+                    <span class="player-icon"><i data-lucide="user-round" aria-hidden="true"></i></span>
+                    <div><small>JOGADOR 1</small><strong>P1 · HOST</strong><span class="player-status">Offline</span></div>
+                    <i class="state-icon" data-lucide="circle-dashed" aria-hidden="true"></i>
+                  </article>
+                  <span class="link-icon"><i data-lucide="cable" aria-hidden="true"></i></span>
+                  <article id="player-two" class="player-card">
+                    <span class="player-icon"><i data-lucide="user-round" aria-hidden="true"></i></span>
+                    <div><small>JOGADOR 2</small><strong>P2 · CONVIDADO</strong><span class="player-status">Offline</span></div>
+                    <i class="state-icon" data-lucide="circle-dashed" aria-hidden="true"></i>
+                  </article>
+                </div>
               </section>
-
-              <div class="room-message" id="room-message">Selecione uma sala ou crie uma nova.</div>
 
               <section class="primary-actions" aria-label="Ações da sala">
                 <button id="create-room" class="hex-button hex-light" type="button"><span>CRIAR SALA</span></button>
@@ -103,49 +90,47 @@
                 <button id="start-fight" class="hex-button hex-gold" type="button" disabled><span>INICIAR LUTA</span></button>
                 <button id="leave-room" class="hex-button hex-red" type="button" disabled><span>SAIR</span></button>
               </section>
-
-              <button id="close-modal" class="close-rune" type="button" aria-label="Fechar menu">×</button>
             </div>
-          </div>
+          </section>
         </div>
       </div>
-      <p class="preview-tip">Clique no ícone circular de rede no canto superior direito para abrir o menu.</p>
+      <p class="preview-tip">O botão de rede abre a interface. Nenhuma alteração é enviada ao jogo.</p>
     </section>
 
     <aside class="control-panel">
       <p class="eyebrow">CONTROLES DO LAB</p>
-      <h2>Simular estado</h2>
+      <h2>Testar estados</h2>
       <label class="control-label" for="state-select">Estado da sessão</label>
       <select id="state-select">
         <option value="outside">Fora da sala</option>
         <option value="p1-waiting">P1 aguardando P2</option>
-        <option value="p1-ready">P1 — conexão pronta</option>
-        <option value="p2-ready">P2 — conexão pronta</option>
+        <option value="p1-ready">P1 com dois jogadores</option>
+        <option value="p2-ready">P2 com conexão pronta</option>
         <option value="starting">Iniciando luta</option>
       </select>
-
-      <label class="control-label" for="scale-range">Escala da interface</label>
+      <label class="control-label" for="scale-range">Escala do menu</label>
       <div class="range-row">
-        <input id="scale-range" type="range" min="78" max="110" value="100">
+        <input id="scale-range" type="range" min="80" max="108" value="100">
         <output id="scale-output">100%</output>
       </div>
-
-      <button id="reset-lab" class="lab-button lab-button-secondary" type="button">RESTAURAR PROTÓTIPO</button>
-
+      <button id="reset-lab" class="lab-button lab-button-secondary" type="button">
+        <i data-lucide="rotate-ccw" aria-hidden="true"></i> RESTAURAR
+      </button>
       <div class="notes">
-        <h3>Direção visual desta versão</h3>
+        <h3>Base desta reconstrução</h3>
         <ul>
-          <li>Ícone LAN circular, sem caixa de texto.</li>
-          <li>Pergaminho com hierarquia mais próxima do jogo.</li>
-          <li>Botões hexagonais horizontais feitos em CSS.</li>
-          <li>Concept art serve somente como referência.</li>
-          <li>Nenhuma alteração é enviada ao APK.</li>
+          <li>Zero imagens da pasta <code>assets</code>.</li>
+          <li>Ícones SVG vetoriais da biblioteca Lucide.</li>
+          <li>Botão flutuante identificado como rede.</li>
+          <li>Somente informações úteis para a conexão.</li>
+          <li>Os quatro botões aprovados foram preservados.</li>
         </ul>
       </div>
     </aside>
   </main>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -1,24 +1,34 @@
-# Shadow Fight 2 LAN — UI Lab
+# Shadow Fight 2 LAN — Laboratório de Interface
 
-Protótipo visual da interface LAN, isolado do APK.
+Protótipo visual independente para reconstruir e aprovar a interface LAN antes
+de alterar, recompilar e reinstalar o APK.
 
 ## Executar
 
 No Windows, abra `ABRIR-LAB.bat` ou abra `index.html` diretamente no navegador.
-Não é necessário instalar dependências, iniciar servidor ou compilar o jogo.
+Não é necessário compilar o jogo.
+
+## Base visual
+
+- nenhuma imagem da pasta `assets` é carregada;
+- cenário, modal e componentes são construídos somente com HTML e CSS;
+- os ícones são SVGs vetoriais da biblioteca Lucide, carregada pela internet;
+- o botão circular utiliza explicitamente o ícone `network`;
+- os quatro botões hexagonais aprovados foram preservados.
+
+É necessário acesso à internet para carregar os ícones SVG da Lucide. Se a
+conexão estiver indisponível, a estrutura da interface continua funcionando,
+mas os ícones não serão exibidos.
 
 ## Fluxo de trabalho
 
-1. Edite `styles.css` para alterar cores, dimensões, textura e botões.
-2. Edite `index.html` para mudar a estrutura da interface.
-3. Edite `app.js` para mudar estados e interações simuladas.
-4. Atualize a página com `Ctrl+R` para ver a alteração.
-5. Use **Comparar concept art** para sobrepor a referência original.
+1. Edite `styles.css` para mudar o visual e as dimensões.
+2. Edite `index.html` para mudar a estrutura.
+3. Edite `app.js` para mudar os estados simulados.
+4. Atualize a página com `Ctrl+R` para ver o resultado imediatamente.
 
-## Limite do laboratório
+## Limite
 
-Este protótipo não abre sockets, não conecta aparelhos e não inicia uma luta real.
-Ele existe para aprovar a experiência visual antes de portar decisões para o APK.
-
-Os arquivos de referência utilizados permanecem em
-`assets/Shadow_Fight_2_LAN-Layout/assets`.
+O laboratório não abre sockets, não conecta aparelhos e não inicia luta real.
+Ele serve apenas para validar a interface antes de portar o desenho aprovado
+para os componentes Android do módulo LAN.

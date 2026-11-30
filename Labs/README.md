@@ -7,7 +7,8 @@ jogo.
 ## LAN UI Lab
 
 Abra `LAN-UI-Lab/ABRIR-LAB.bat`. O protótipo roda no navegador e permite testar
-o botão flutuante LAN, o pergaminho, botões, campos e diferentes estados da sala.
+o botão vetorial de rede, a interface, os quatro botões de ação e diferentes
+estados da sala. Ele não usa nenhuma imagem da pasta `assets`.
 
 Quando um conceito for aprovado, ele deve ser traduzido conscientemente para os
 componentes Android em `lan-multiplayer/lan_bridge/android`; o laboratório não é

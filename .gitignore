@@ -23,14 +23,6 @@ assets/*
 !assets/fonts/
 assets/fonts/*
 !assets/fonts/sakkal-majalla-bold.ttf
-!assets/Shadow_Fight_2_LAN-Layout/
-assets/Shadow_Fight_2_LAN-Layout/*
-!assets/Shadow_Fight_2_LAN-Layout/assets/
-assets/Shadow_Fight_2_LAN-Layout/assets/*
-!assets/Shadow_Fight_2_LAN-Layout/assets/00_fundo_referencia.png
-!assets/Shadow_Fight_2_LAN-Layout/assets/01_pergaminho_limpo_reconstruido.png
-!assets/Shadow_Fight_2_LAN-Layout/assets/05_icone_rede.png
-!assets/Shadow_Fight_2_LAN-Layout/assets/99_conceito_original.png
 !assets/marketing/
 assets/marketing/*
 !assets/marketing/shadow-fight-lan.png
