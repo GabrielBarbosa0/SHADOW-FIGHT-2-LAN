@@ -22,6 +22,7 @@ static _Atomic int32_t combat_terminal_owner_role;
 static _Atomic int32_t combat_terminal_loser_side;
 static _Thread_local bool combat_applying_snapshot;
 static _Thread_local bool combat_applying_terminal;
+static _Thread_local bool combat_applying_forfeit;
 static _Thread_local int32_t combat_remote_terminal_owner;
 static void (*original_combat_stage_set)(void *, int32_t, const void *);
 static void (*original_combat_round_finish)(void *, void *, void *, int32_t, const void *);
@@ -168,7 +169,9 @@ static void hooked_combat_round_finish(void *fight, void *winner, void *loser,
             (loser_side ? FIGHT_OPPONENT_OFFSET : FIGHT_PLAYER_OFFSET));
     }
     bool zero_health = loser_fighter && combat_health_get(loser_fighter, NULL) <= 0.0f;
-    int32_t canonical_result = lan_combat_canonical_result(result, zero_health);
+    int32_t canonical_result = combat_applying_forfeit
+        ? LAN_COMBAT_FORFEIT
+        : lan_combat_canonical_result(result, zero_health);
 #ifdef SF2LAN_EXPERIMENT_HEALTH_AUTHORITY
     bool active = fight && atomic_load_explicit(&lan_fight_active, memory_order_acquire) &&
         (uintptr_t)fight == atomic_load_explicit(&lan_active_fight, memory_order_acquire);
@@ -226,6 +229,53 @@ static int combat_profile_side(void *profile) {
             return side;
     }
     return -1;
+}
+
+static void combat_prepare_decisive_forfeit(void **profiles, int winner, int loser) {
+    // JIPGBKGMLHJ consumes Profile+0x118 after its native caller has already
+    // updated it; calling the finisher directly does not increment the value.
+    // Seed the decisive second win so a voluntary exit ends the match instead
+    // of merely ending one round. Both replicas execute this same transition
+    // and the independent LAN arena still suppresses rewards/save settlement.
+    *(int32_t *)((uint8_t *)profiles[winner] + 0x118u) = 2;
+    *(int32_t *)((uint8_t *)profiles[loser] + 0x118u) = 0;
+}
+
+static void combat_apply_pending_local_forfeit(void *fight) {
+#ifdef SF2LAN_EXPERIMENT_HEALTH_AUTHORITY
+    if (!atomic_load_explicit(&lan_local_forfeit_requested, memory_order_acquire)) return;
+    int role = atomic_load_explicit(&lan_player_role, memory_order_acquire);
+    if (!fight || role < 1 || role > 2 ||
+        *(int32_t *)((uint8_t *)fight + 0x190u) != 2 ||
+        *(int32_t *)((uint8_t *)fight + 0xD8u) != LAN_COMBAT_NONE) return;
+
+    void *fighters[2] = {
+        *(void **)((uint8_t *)fight + FIGHT_PLAYER_OFFSET),
+        *(void **)((uint8_t *)fight + FIGHT_OPPONENT_OFFSET)
+    };
+    void *profiles[2] = {
+        fighters[0] ? *(void **)((uint8_t *)fighters[0] + FIGHTER_PROFILE_OFFSET) : NULL,
+        fighters[1] ? *(void **)((uint8_t *)fighters[1] + FIGHTER_PROFILE_OFFSET) : NULL
+    };
+    if (!profiles[0] || !profiles[1] || !atomic_exchange_explicit(
+        &lan_local_forfeit_requested, false, memory_order_acq_rel)) return;
+
+    int loser = role - 1;
+    int winner = 1 - loser;
+    combat_prepare_decisive_forfeit(profiles, winner, loser);
+    int32_t native_result = lan_combat_native_result(LAN_COMBAT_FORFEIT);
+    *(int32_t *)((uint8_t *)fight + 0xD8u) = native_result;
+    LOGI("COMBAT_FORFEIT_LOCAL role=%d epoch=%u winnerPlayer=%d loserPlayer=%d",
+        role, combat_current_epoch(), winner + 1, loser + 1);
+    combat_applying_forfeit = true;
+    hooked_combat_round_finish(
+        fight, profiles[winner], profiles[loser], native_result, NULL);
+    combat_applying_forfeit = false;
+    LOGI("COMBAT_FORFEIT_MATCH_FINISH role=%d source=local", role);
+    hooked_combat_match_finish(fight, false, NULL);
+#else
+    (void)fight;
+#endif
 }
 
 static void hooked_profile_health_set(void *profile, float value, const void *method) {
@@ -322,13 +372,21 @@ static void combat_sync_step(void *fight) {
             // have been selected by its caller. Mirror that native precondition
             // so lifecycle observers and result-dependent presentation agree.
             int32_t native_result = lan_combat_native_result(received[5]);
+            if (received[5] == LAN_COMBAT_FORFEIT)
+                combat_prepare_decisive_forfeit(profiles, winner, loser);
             *(int32_t *)((uint8_t *)fight + 0xD8u) = native_result;
             combat_applying_terminal = true;
+            combat_applying_forfeit = received[5] == LAN_COMBAT_FORFEIT;
             combat_remote_terminal_owner = received[3];
             hooked_combat_round_finish(
                 fight, profiles[winner], profiles[loser], native_result, NULL);
             combat_remote_terminal_owner = 0;
+            combat_applying_forfeit = false;
             combat_applying_terminal = false;
+            if (received[5] == LAN_COMBAT_FORFEIT) {
+                LOGI("COMBAT_FORFEIT_MATCH_FINISH role=%d source=remote", role);
+                hooked_combat_match_finish(fight, false, NULL);
+            }
         }
         combat_applied_sequence = (uint32_t)received[0];
     }
@@ -383,7 +441,7 @@ Java_com_sf2_lan_LanNativeBridge_nativeReceiveCombat(JNIEnv *env, jclass type, j
     if (values[0] <= 0 || values[1] < 0 || (uint32_t)values[1] > LAN_COMBAT_EPOCH_MAX ||
         role < 1 || role > 2 || values[3] != 3 - role ||
         !isfinite(hp) || hp < 0.0f || hp > 1.0f ||
-        values[4] < 0 || values[4] > 1 || values[5] < 0 || values[5] > 6) return;
+        values[4] < 0 || values[4] > 1 || values[5] < 0 || values[5] > 7) return;
     pthread_mutex_lock(&combat_mutex);
     if ((uint32_t)values[0] > (uint32_t)combat_remote[0]) {
         memcpy(combat_remote, values, sizeof(values));

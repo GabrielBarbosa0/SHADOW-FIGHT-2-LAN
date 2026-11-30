@@ -1,8 +1,9 @@
 # Dívida técnica: ciclo de vida da sessão LAN
 
 Registro criado em 29/11/2026 a partir de comportamento observado em uma luta
-LAN real. Esta etapa está **pendente**: o documento define o problema, o contrato
-esperado e os testes de aceitação, mas não afirma que a causa já foi provada.
+LAN real. Atualização de 30/11/2026: pausa/retomada e saída voluntária com
+desistência foram concluídas. Permanecem pendentes o retorno tardio de
+equipamentos e o W.O. causado por encerramento abrupto ou perda de rede.
 
 ## 1. Equipamento do save reaparece após a saída do peer
 
@@ -35,11 +36,9 @@ só devem ser liberados depois de um resultado terminal coordenado.
 
 ## 2. Pausa sincronizada
 
-Atualmente o bit `PAUSE` existe no protocolo de entrada, mas a injeção nativa
-remove esse bit do controle remoto. Portanto, a pausa ainda não é uma decisão de
-sessão compartilhada.
+**Concluída na p190.** Consulte [`PAUSE-SYNC-P190.md`](PAUSE-SYNC-P190.md).
 
-Contrato desejado:
+Contrato implementado:
 
 - se P1 ou P2 pausar, ambos os jogos pausam a mesma luta;
 - cronômetro, simulação, entradas e ações ficam congelados nos dois aparelhos;
@@ -50,10 +49,14 @@ Contrato desejado:
 
 ## 3. Saída durante a luta e vitória por W.O.
 
+**Saída voluntária concluída na p193.** Consulte
+[`FORFEIT-SYNC-P193.md`](FORFEIT-SYNC-P193.md). Encerramento abrupto, perda de
+rede e processo morto ainda estão pendentes.
+
 Sair da sala durante uma luta não deve apenas limpar a sessão local. A partida
 precisa receber um único resultado terminal e terminar nos dois aparelhos.
 
-Contrato desejado:
+Contrato implementado para saída voluntária:
 
 - saída voluntária de P1: P1 perde por desistência e P2 vence por W.O.;
 - saída voluntária de P2: P2 perde por desistência e P1 vence por W.O.;
@@ -77,9 +80,13 @@ durante `FIGHT_ACTIVE` deve convergir para o mesmo resultado após o timeout.
    primeira escrita que restaura itens/encantamentos do save.
 2. Manter o perfil canônico fixo até o teardown coordenado e provar que a
    desconexão não restaura caches antigos.
-3. Criar o estado compartilhado de pausa com pedido, confirmação e epoch.
-4. Criar o terminal de desistência/W.O. antes de fechar o transporte.
-5. Fazer o teardown idempotente e permitir uma nova luta sem reiniciar o jogo.
+3. Concluído: estado compartilhado de pausa com pedido, confirmação e geração.
+4. Concluído para saída voluntária: terminal de desistência/W.O. antes do
+   teardown local.
+5. Concluído para saída voluntária: resultado idempotente e nova luta sem
+   reiniciar o jogo ou o relay.
+6. Pendente: detectar encerramento abrupto/perda de rede, aplicar janela de
+   tolerância e convergir para o mesmo terminal de W.O.
 
 Não misturar esta etapa com o laboratório visual, equipamentos selecionáveis,
 matchmaking ou recompensas.
@@ -111,4 +118,3 @@ matchmaking ou recompensas.
   hooks de `Profile`, `FightConfig`, `Fighter`, `Viewer` e equipamentos;
 - `sf2_lan_combat_probe.h` e `sf2_combat_terminal.h`: base do terminal
   autoritativo que deve ser estendida para desistência, sem duplicar KO/round.
-

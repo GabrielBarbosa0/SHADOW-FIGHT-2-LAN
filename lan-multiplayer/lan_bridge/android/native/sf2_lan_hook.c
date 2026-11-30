@@ -58,6 +58,7 @@
 #define RVA_PRE_FIGHT_OPEN_PAUSE 0x31E2EC4u
 #define RVA_PRE_FIGHT_RENDER 0x31E34F0u
 #define RVA_PRE_FIGHT_CLOSE_PAUSE 0x31E3574u
+#define RVA_PAUSE_SCREEN_EXIT_CLICK 0x34C6204u
 #define RVA_PAUSE_SCREEN_PLAY_CLICK 0x34C6364u
 #define RVA_APPLICATION_CONTROLLER_UPDATE 0x32458E8u
 #define RVA_FIGHT_SCENE_CREATE_FIGHT 0x3234A0Cu
@@ -283,6 +284,7 @@ static PreFightCreateVSMethod original_pre_fight_create_vs;
 static InstanceMethod original_pre_fight_open_pause;
 static InstanceMethod original_pre_fight_render;
 static InstanceMethod original_pre_fight_close_pause;
+static InstanceMethod original_pause_screen_exit_click;
 static InstanceMethod original_pause_screen_play_click;
 static InstanceMethod original_application_controller_update;
 static FightInputMethod original_fight_input_activate;
@@ -383,6 +385,7 @@ static _Atomic bool lan_remote_pause_state;
 static _Atomic uint32_t lan_remote_pause_generation;
 static _Atomic uint32_t lan_remote_pause_applied_generation;
 static _Atomic bool lan_applying_remote_pause;
+static _Atomic bool lan_local_forfeit_requested;
 static _Atomic bool lan_arena_start_requested;
 static _Atomic bool logged_player_two_input;
 static _Atomic uint32_t fight_create_count;
@@ -2127,6 +2130,7 @@ static void hooked_fight_scene_create_fight(
     atomic_store_explicit(
         &lan_remote_pause_applied_generation, 0, memory_order_release);
     atomic_store_explicit(&lan_applying_remote_pause, false, memory_order_release);
+    atomic_store_explicit(&lan_local_forfeit_requested, false, memory_order_release);
     atomic_store_explicit(&fight_state_tick, 0, memory_order_release);
     atomic_store_explicit(&remote_time_passed_bits, float_bits(0.0f), memory_order_release);
     atomic_store_explicit(&remote_fight_state_received_at_ms, 0, memory_order_release);
@@ -3008,6 +3012,26 @@ static void hooked_pause_screen_play_click(void *pause_screen, const void *metho
     publish_local_pause(false);
 }
 
+static void hooked_pause_screen_exit_click(void *pause_screen, const void *method) {
+    if (!atomic_load_explicit(&lan_fight_active, memory_order_acquire)) {
+        original_pause_screen_exit_click(pause_screen, method);
+        return;
+    }
+
+    // The native exit callback immediately tears down only this local arena.
+    // In a LAN fight, convert it into a canonical forfeit first. Resume and
+    // close the pause overlay so ApplicationController.Update can resolve the
+    // result on Unity's main thread and both peers reach their result screen.
+    bool already_requested = atomic_exchange_explicit(
+        &lan_local_forfeit_requested, true, memory_order_acq_rel);
+    LOGI("Desistencia LAN solicitada: role=%d duplicate=%d.",
+        atomic_load_explicit(&lan_player_role, memory_order_acquire),
+        already_requested ? 1 : 0);
+    if (pause_screen != NULL && original_pause_screen_play_click != NULL) {
+        hooked_pause_screen_play_click(pause_screen, NULL);
+    }
+}
+
 static void apply_pending_remote_pause_to_pre_fight(void *pre_fight) {
     uint32_t generation = atomic_load_explicit(
         &lan_remote_pause_generation, memory_order_acquire);
@@ -3071,6 +3095,11 @@ static void hooked_application_controller_update(
     void *pre_fight = (void *)atomic_load_explicit(
         &lan_active_pre_fight, memory_order_acquire);
     apply_pending_remote_pause_to_pre_fight(pre_fight);
+#ifdef SF2LAN_EXPERIMENT_HEALTH_AUTHORITY
+    void *fight = (void *)atomic_load_explicit(
+        &lan_active_fight, memory_order_acquire);
+    combat_apply_pending_local_forfeit(fight);
+#endif
 }
 
 static void hooked_fight_scene_fixed_update(void *self, const void *method) {
@@ -3709,6 +3738,8 @@ Java_com_sf2_lan_LanNativeBridge_nativeInstall(JNIEnv *env, jclass type) {
             (void **)&original_pre_fight_render},
         {RVA_PRE_FIGHT_CLOSE_PAUSE, hooked_pre_fight_close_pause,
             (void **)&original_pre_fight_close_pause},
+        {RVA_PAUSE_SCREEN_EXIT_CLICK, hooked_pause_screen_exit_click,
+            (void **)&original_pause_screen_exit_click},
         {RVA_PAUSE_SCREEN_PLAY_CLICK, hooked_pause_screen_play_click,
             (void **)&original_pause_screen_play_click},
         {RVA_APPLICATION_CONTROLLER_UPDATE, hooked_application_controller_update,

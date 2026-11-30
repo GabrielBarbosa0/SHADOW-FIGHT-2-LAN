@@ -12,6 +12,9 @@ enum lan_combat_result {
     LAN_COMBAT_RING_OUT = 4,
     LAN_COMBAT_ZERO_HEALTH = 5,
     LAN_COMBAT_PVP_TIMEOUT = 6,
+    // Wire-only result. The original game has no native "forfeit" enum, so
+    // replay it through PVP_TIMEOUT while retaining the quitter as authority.
+    LAN_COMBAT_FORFEIT = 7,
 };
 
 // The DE native round finisher uses result 0 for an ordinary HP-zero KO.
@@ -24,14 +27,16 @@ static inline int32_t lan_combat_canonical_result(
 }
 
 static inline int32_t lan_combat_native_result(int32_t canonical_result) {
-    return canonical_result == LAN_COMBAT_ZERO_HEALTH
-        ? LAN_COMBAT_NONE : canonical_result;
+    if (canonical_result == LAN_COMBAT_ZERO_HEALTH) return LAN_COMBAT_NONE;
+    if (canonical_result == LAN_COMBAT_FORFEIT) return LAN_COMBAT_PVP_TIMEOUT;
+    return canonical_result;
 }
 
 static inline bool lan_combat_is_authoritative_terminal(int32_t result) {
     return result == LAN_COMBAT_RING_OUT ||
         result == LAN_COMBAT_ZERO_HEALTH ||
-        result == LAN_COMBAT_PVP_TIMEOUT;
+        result == LAN_COMBAT_PVP_TIMEOUT ||
+        result == LAN_COMBAT_FORFEIT;
 }
 
 static inline bool lan_combat_terminal_duplicate(
@@ -44,6 +49,7 @@ static inline bool lan_combat_terminal_duplicate(
 static inline bool lan_combat_accept_local_terminal(
     int32_t role, int32_t result, int32_t loser_side) {
     if (role < 1 || role > 2) return false;
+    if (result == LAN_COMBAT_FORFEIT) return loser_side == role - 1;
     if (result == LAN_COMBAT_PVP_TIMEOUT) return role == 1;
     if (result == LAN_COMBAT_ZERO_HEALTH || result == LAN_COMBAT_RING_OUT)
         return loser_side == role - 1;
@@ -61,6 +67,8 @@ static inline bool lan_combat_accept_remote_terminal(
         epoch == committed_epoch) return false;
     if (result == LAN_COMBAT_PVP_TIMEOUT)
         return owner == 1 && role == 2;
+    if (result == LAN_COMBAT_FORFEIT)
+        return owner == 3 - role;
     if (result == LAN_COMBAT_ZERO_HEALTH || result == LAN_COMBAT_RING_OUT)
         return dead == 1;
     return false;

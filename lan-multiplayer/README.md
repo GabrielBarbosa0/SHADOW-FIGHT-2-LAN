@@ -26,8 +26,9 @@ seguro durante uma luta continuam pendentes. Equipamentos selecionáveis também
 serão retomados depois da estabilização do fluxo de partida.
 
 Também estão registrados como dívida técnica: impedir o retorno de equipamento
-e encantamentos do save após uma desconexão, sincronizar a pausa entre os dois
-peers e encerrar a luta por desistência/W.O. Consulte
+e encantamentos do save após uma desconexão e converter encerramento abrupto ou
+perda de rede em W.O. após uma janela de tolerância. Pausa/retomada e saída
+voluntária com derrota por desistência já são sincronizadas. Consulte
 [`docs/SESSION-LIFECYCLE-TECHNICAL-DEBT.md`](docs/SESSION-LIFECYCLE-TECHNICAL-DEBT.md).
 
 ## Estrutura
