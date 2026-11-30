@@ -54,10 +54,22 @@ svg { display: block; }
   position: absolute;
   inset: 0;
   background: url("images/dojo.png") center / cover no-repeat;
-  transform: scale(1.14);
   transition: opacity .2s ease;
 }
 .game-frame.is-duel .scene { background-image: url("images/duel.png"); }
+
+.legacy-lan-cover {
+  position: absolute;
+  z-index: 4;
+  top: 6.7%;
+  right: 0;
+  width: 8.1%;
+  height: 8.3%;
+  background: linear-gradient(180deg, #32110a 0 33%, #9b421d 34% 100%);
+}
+.game-frame.is-duel .legacy-lan-cover {
+  background: linear-gradient(180deg, #7899c8, #839ec6);
+}
 
 .lan-trigger {
   position: absolute; z-index: 10; top: 1.2%; right: .6%; display: grid; width: clamp(54px, 7.2%, 88px);
