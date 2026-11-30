@@ -7,7 +7,7 @@ jogo.
 ## LAN UI Lab
 
 Abra `LAN-UI-Lab/ABRIR-LAB.bat`. O protótipo roda no navegador e permite testar
-o botão vetorial de rede, a interface, os quatro botões de ação e diferentes
+o botão vetorial de rede, a interface, os três botões de ação e diferentes
 estados da sala. O fundo alterna entre as capturas do dojo e da arena do duelo.
 
 Quando um conceito for aprovado, ele deve ser traduzido conscientemente para os

@@ -8,7 +8,6 @@ const connectionLabel = $("#connection-label");
 const roomStatus = $("#room-status");
 const startButton = $("#start-fight");
 const leaveButton = $("#leave-room");
-const createButton = $("#create-room");
 const joinButton = $("#join-room");
 const playerOne = $("#player-one");
 const playerTwo = $("#player-two");
@@ -16,8 +15,8 @@ const toast = $("#toast");
 const gameFrame = $("#game-frame");
 
 const states = {
-  outside: { label: "FORA DA SALA", message: "Configure o relay e escolha uma ação.", online: false, p1: false, p2: false, canStart: false, canLeave: false },
-  "p1-waiting": { label: "SALA CRIADA", message: "P1 conectado. Aguardando o segundo jogador.", online: true, p1: true, p2: false, canStart: false, canLeave: true },
+  outside: { label: "FORA DA SALA", message: "Configure o relay e entre na sala.", online: false, p1: false, p2: false, canStart: false, canLeave: false },
+  "p1-waiting": { label: "CONECTADO AO RELAY", message: "Você é o host. Aguardando o segundo jogador.", online: true, p1: true, p2: false, canStart: false, canLeave: true },
   "p1-ready": { label: "CONEXÃO PRONTA", message: "P1 é o host e pode iniciar a luta.", online: true, p1: true, p2: true, canStart: true, canLeave: true },
   "p2-ready": { label: "CONEXÃO PRONTA", message: "P2 conectado. Aguardando o host iniciar.", online: true, p1: true, p2: true, canStart: false, canLeave: true },
   starting: { label: "INICIANDO LUTA", message: "Sincronizando os dois jogadores…", online: true, p1: true, p2: true, canStart: false, canLeave: false },
@@ -42,7 +41,6 @@ function setState(name) {
   statusDot.classList.toggle("is-online", state.online);
   startButton.disabled = !state.canStart;
   leaveButton.disabled = !state.canLeave;
-  createButton.disabled = state.online;
   joinButton.disabled = state.online;
   setPlayer(playerOne, state.p1);
   setPlayer(playerTwo, state.p2);
@@ -75,8 +73,10 @@ $("#scale-range").addEventListener("input", (event) => {
   $("#scale-output").value = `${value}%`;
 });
 
-createButton.addEventListener("click", () => { setState("p1-waiting"); showToast("Sala criada — simulação P1."); });
-joinButton.addEventListener("click", () => { setState("p2-ready"); showToast("Entrada confirmada — simulação P2."); });
+joinButton.addEventListener("click", () => {
+  setState("p1-waiting");
+  showToast("Conectado ao relay — primeiro jogador definido como host.");
+});
 startButton.addEventListener("click", () => { setState("starting"); showToast("Abrindo arena nos dois aparelhos…"); });
 leaveButton.addEventListener("click", () => { setState("outside"); showToast("Você saiu da sala."); });
 

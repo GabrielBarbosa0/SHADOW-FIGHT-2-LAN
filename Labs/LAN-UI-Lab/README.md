@@ -16,7 +16,9 @@ Não é necessário compilar o jogo.
 - modal e componentes são construídos com HTML e CSS;
 - os ícones são SVGs vetoriais da biblioteca Lucide, carregada pela internet;
 - o botão circular utiliza explicitamente o ícone `network`;
-- os quatro botões hexagonais aprovados foram preservados.
+- o relay representa a sala e define o primeiro jogador como host;
+- não existe uma ação separada para criar sala;
+- as ações disponíveis são entrar, iniciar a luta e sair da sala.
 
 É necessário acesso à internet para carregar os ícones SVG da Lucide. Se a
 conexão estiver indisponível, a estrutura da interface continua funcionando,

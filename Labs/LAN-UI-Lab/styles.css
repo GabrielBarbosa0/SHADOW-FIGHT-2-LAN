@@ -63,7 +63,7 @@ svg { display: block; }
   position: absolute; z-index: 10; top: 1.2%; right: .6%; display: grid; width: clamp(54px, 7.2%, 88px);
   aspect-ratio: 1; place-items: center; border: 3px solid #281d16; border-radius: 50%;
   background: linear-gradient(145deg, #d6b678, #8c6038); color: #2d2119;
-  box-shadow: inset 0 0 0 3px #f0d89a, 0 5px 0 #1b130e, 0 11px 22px #0008;
+  box-shadow: inset 0 0 0 2px #f0d89a;
   transition: transform .15s ease, filter .15s ease;
 }
 .lan-trigger svg { width: 47%; height: 47%; stroke-width: 2.25; }
@@ -129,8 +129,7 @@ svg { display: block; }
 .link-icon { color: #6c4a35; }
 .link-icon svg { width: 22px; height: 22px; }
 
-.primary-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-/* Os quatro botões aprovados foram preservados. */
+.primary-actions { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 8px; }
 .hex-button {
   position: relative; min-width: 0; border: 0; padding: 0; aspect-ratio: 3.25 / 1;
   clip-path: polygon(8% 0, 92% 0, 100% 50%, 92% 100%, 8% 100%, 0 50%);
@@ -143,8 +142,6 @@ svg { display: block; }
 .hex-button span { position: relative; display: grid; height: 100%; place-items: center; font-size: clamp(13px, 1.3vw, 20px); font-weight: 700; line-height: .8; }
 .hex-button:hover:not(:disabled) { filter: brightness(1.13); transform: translateY(-1px); }
 .hex-button:active:not(:disabled) { transform: translateY(2px); }
-.hex-orange { background: #482113; }
-.hex-orange::before { background: linear-gradient(#cf8b50, #a64d27); }
 .hex-gold { background: #614116; }
 .hex-gold::before { background: linear-gradient(#fff8a8, #d5a33e); }
 .hex-red { background: #3d1912; color: #fff4c9; }
