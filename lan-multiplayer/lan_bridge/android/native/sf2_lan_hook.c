@@ -25,6 +25,7 @@
 #define FIGHT_START_WAIT_TIMEOUT_MS 15000
 #define REMOTE_FIGHT_STATE_FRESH_MS 500
 #define FRAME_PACING_MAX_LEAD 8.0f
+#define FRAME_PACING_ROUND_RESET_MIN_DROP 30.0f
 #define AXIS_THRESHOLD 0.30f
 
 #ifndef SF2_LAN_DIAGNOSTIC_ALLOW_REMOTE_AI
@@ -136,6 +137,11 @@ static int32_t (*animation_current_frame)(void *, const void *);
 #define RVA_COMBO_CREATE_HEAD 0x333C4B4u
 #define RVA_COMBO_CREATE_COMBO 0x333B914u
 #define RVA_VECTOR3_POSITION_SET 0x2FA6690u
+// System.Xml.XmlAttribute.set_Value(string). The game's counter store obtains
+// the existing CurrentValue attribute and writes through this virtual setter.
+// Filtering that exact attribute keeps LAN counters transient without blocking
+// unrelated attributes or document serialization.
+#define RVA_XML_ATTRIBUTE_SET_VALUE 0x38B715Cu
 
 #if SF2_LAN_DIAGNOSTIC_TRACE_ALL_FLOATS
 #define DIAGNOSTIC_FIGHTER_FLOAT_COUNT 16
@@ -237,6 +243,9 @@ typedef struct { float x; float y; float z; } Vector3Value;
 typedef void *(*ObjectGetterMethod)(void *, const void *);
 typedef void (*VectorSetMethod)(void *, float, float, float, const void *);
 typedef void (*NodePositionCopyMethod)(void *, void *, const void *);
+typedef void (*XmlAttributeSetValueMethod)(void *, void *, const void *);
+typedef void (*CombatMatchFinishMethod)(void *, bool, const void *);
+typedef void (*CombatResultReadyMethod)(void *, void *, const void *);
 
 static BoolInputMethod original_get_axis_up;
 static BoolInputMethod original_get_axis_down;
@@ -320,6 +329,9 @@ static IntInstanceMethod fighter_rounds_lost_get;
 static ObjectGetterMethod fighter_position_get;
 static VectorSetMethod fighter_position_set;
 static NodePositionCopyMethod original_node_position_copy;
+static XmlAttributeSetValueMethod original_xml_attribute_set_value;
+static CombatMatchFinishMethod original_combat_match_finish;
+static CombatResultReadyMethod original_combat_result_ready;
 #ifdef SF2LAN_EXPERIMENT_MODEL_TRANSLATION
 static NodePositionCopyMethod model_translate;
 #endif
@@ -408,6 +420,9 @@ static _Atomic uintptr_t lan_remote_ai_planner;
 static _Atomic uintptr_t lan_active_scene;
 static _Atomic uintptr_t lan_active_fight;
 static _Atomic uintptr_t lan_active_pre_fight;
+static _Atomic uintptr_t lan_viewer_profiles[2];
+static _Atomic uint32_t lan_viewer_health_bits[2];
+static _Atomic uint32_t lan_viewer_health_log_count;
 static _Atomic uint32_t lan_fight_generation;
 static _Atomic int64_t fight_created_at_ms;
 static _Atomic int64_t fight_start_at_ms;
@@ -437,6 +452,10 @@ static _Atomic uint32_t suppressed_client_damage_count;
 static _Atomic uint32_t remote_time_passed_bits;
 static _Atomic int64_t remote_fight_state_received_at_ms;
 static _Atomic uint32_t pacing_hold_count;
+static _Atomic uint32_t pacing_local_generation;
+static _Atomic uint32_t pacing_remote_generation;
+static _Atomic uint32_t pacing_last_local_clock_bits;
+static _Atomic uint32_t pacing_last_remote_clock_bits;
 static _Atomic int32_t lan_original_fight_mode;
 static _Atomic uint64_t lan_original_fight_fingerprint;
 static _Thread_local bool dispatching_remote_control;
@@ -526,6 +545,7 @@ static pthread_mutex_t fight_config_identity_mutex = PTHREAD_MUTEX_INITIALIZER;
 static char lan_original_fight_identity[FIGHT_CONFIG_IDENTITY_MAX + 1];
 
 static bool should_hold_lan_fight(void);
+static void reset_round_pacing_state(void);
 static void hooked_fight_scene_start_fight(void *self, const void *method);
 
 static int64_t now_ms(void);
@@ -1160,6 +1180,68 @@ static void *clone_canonical_lan_fight_config(void) {
 }
 
 #include "sf2_lan_arena.h"
+#include "sf2_lan_arena_result.h"
+
+static void hooked_combat_match_finish(
+    void *fight,
+    bool run_quests,
+    const void *method
+) {
+    bool lan = fight && atomic_load_explicit(
+        &lan_fight_active, memory_order_acquire) &&
+        (uintptr_t)fight == atomic_load_explicit(
+            &lan_active_fight, memory_order_acquire);
+    bool independent = lan && atomic_load_explicit(
+        &independent_arena, memory_order_acquire);
+    if (lan) {
+        LOGI("LAN match finish: role=%d runQuests=%d independent=%d.",
+            atomic_load_explicit(&lan_player_role, memory_order_acquire),
+            run_quests ? 1 : 0, independent ? 1 : 0);
+    }
+    void *previous = arena_settling_fight;
+    if (independent) arena_settling_fight = fight;
+    original_combat_match_finish(
+        fight, independent ? false : run_quests, method);
+    arena_settling_fight = previous;
+}
+
+static void hooked_combat_result_ready(
+    void *fight,
+    void *result,
+    const void *method
+) {
+    if ((uintptr_t)fight == atomic_load_explicit(
+        &lan_active_fight, memory_order_acquire)) {
+        LOGI("LAN result ready: role=%d result=%p.",
+            atomic_load_explicit(&lan_player_role, memory_order_acquire), result);
+    }
+    original_combat_result_ready(fight, result, method);
+}
+
+static void hooked_xml_attribute_set_value(
+    void *attribute,
+    void *attribute_value,
+    const void *method
+) {
+    if (attribute != NULL &&
+        atomic_load_explicit(&independent_arena, memory_order_acquire) &&
+        atomic_load_explicit(&lan_fight_active, memory_order_acquire)) {
+        // XmlAttribute.name (XmlName) is +0x18; XmlName.name (string) is +0x28.
+        void *xml_name = *(void **)((uint8_t *)attribute + 0x18u);
+        void *attribute_name = xml_name != NULL
+            ? *(void **)((uint8_t *)xml_name + 0x28u)
+            : NULL;
+        char name[64];
+        managed_string_to_ascii(attribute_name, name, sizeof(name));
+        if (strcmp(name, "CurrentValue") == 0) {
+            char value[64];
+            managed_string_to_ascii(attribute_value, value, sizeof(value));
+            LOGI("Contador de campanha isolado da arena LAN: CurrentValue=%s.", value);
+            return;
+        }
+    }
+    original_xml_attribute_set_value(attribute, attribute_value, method);
+}
 
 static void disarm_lan_after_return_to_dojo(void) {
     arena_release();
@@ -1177,6 +1259,11 @@ static void disarm_lan_after_return_to_dojo(void) {
     atomic_store_explicit(&lan_active_pre_fight, 0, memory_order_release);
     atomic_store_explicit(&lan_active_scene, 0, memory_order_release);
     atomic_store_explicit(&lan_active_fight, 0, memory_order_release);
+    for (size_t side = 0; side < 2; side++) {
+        atomic_store_explicit(&lan_viewer_profiles[side], 0, memory_order_release);
+        atomic_store_explicit(
+            &lan_viewer_health_bits[side], UINT32_MAX, memory_order_release);
+    }
     atomic_store_explicit(&fight_start_at_ms, 0, memory_order_release);
     atomic_store_explicit(&fight_start_method_invoked, false, memory_order_release);
     LOGI("Arena LAN desarmada ao retornar ao dojo; Duelo original preservado.");
@@ -1469,24 +1556,46 @@ static void hooked_pre_fight_viewer_init(
 ) {
     bool session_active = atomic_load_explicit(
         &session_ready, memory_order_acquire);
+    void *effective_player = player_profile;
+    void *effective_opponent = opponent_profile;
     if (session_active) {
         atomic_store_explicit(&profile_item_trace_count, 0u, memory_order_release);
         atomic_store_explicit(
             &profile_item_trace_enabled, true, memory_order_release);
         int32_t role = atomic_load_explicit(
             &lan_player_role, memory_order_acquire);
-        struct remote_fighter_profile canonical_profile = canonical_shadow_profile();
-        bool player_applied = apply_profile_equipment(
-            player_profile, canonical_profile, "ViewerInit-esquerda");
-        bool opponent_applied = apply_profile_equipment(
-            opponent_profile, canonical_profile, "ViewerInit-direita");
+        // ViewerInit e executado antes do Fighter e pode materializar efeitos
+        // do save original mesmo quando CreateVS troca o equipamento depois.
+        // Use perfis transitorios independentes, ja normalizados e sem perks.
+        // Nunca limpe as listas do perfil persistente recebido do save.
+        void *player_shadow = clone_shadow_profile(
+            player_profile, "ViewerInit-Shadow-esquerda");
+        void *opponent_shadow = clone_shadow_profile(
+            opponent_profile, "ViewerInit-Shadow-direita");
+        if (player_shadow != NULL) effective_player = player_shadow;
+        if (opponent_shadow != NULL) effective_opponent = opponent_shadow;
         LOGI(
-            "PreFight.ViewerInit LAN: config=%p player=%p opponent=%p humanoEsquerda=%d humanoDireita=%d role=%d.",
-            viewer_config, player_profile, opponent_profile,
-            player_applied ? 1 : 0, opponent_applied ? 1 : 0, role);
+            "PreFight.ViewerInit LAN: config=%p playerOriginal=%p playerShadow=%p opponentOriginal=%p opponentShadow=%p role=%d.",
+            viewer_config, player_profile, player_shadow, opponent_profile,
+            opponent_shadow, role);
     }
     original_pre_fight_viewer_init(
-        self, viewer_config, player_profile, opponent_profile, show_fight, method);
+        self, viewer_config, effective_player, effective_opponent, show_fight, method);
+    if (session_active) {
+        atomic_store_explicit(
+            &lan_viewer_profiles[0], (uintptr_t)effective_player,
+            memory_order_release);
+        atomic_store_explicit(
+            &lan_viewer_profiles[1], (uintptr_t)effective_opponent,
+            memory_order_release);
+        for (size_t side = 0; side < 2; side++) {
+            atomic_store_explicit(
+                &lan_viewer_health_bits[side], UINT32_MAX,
+                memory_order_release);
+        }
+        atomic_store_explicit(
+            &lan_viewer_health_log_count, 0, memory_order_release);
+    }
 }
 
 // CreateVS e o primeiro ponto conhecido que recebe os perfis do jogador e
@@ -2140,7 +2249,7 @@ static void hooked_fight_scene_create_fight(
     atomic_store_explicit(&fight_state_tick, 0, memory_order_release);
     atomic_store_explicit(&remote_time_passed_bits, float_bits(0.0f), memory_order_release);
     atomic_store_explicit(&remote_fight_state_received_at_ms, 0, memory_order_release);
-    atomic_store_explicit(&pacing_hold_count, 0, memory_order_release);
+    reset_round_pacing_state();
     atomic_store_explicit(&remote_authority_received_at_ms, 0, memory_order_release);
     atomic_store_explicit(&spatial_calibration_generation, 0, memory_order_release);
     atomic_store_explicit(&spatial_write_log_count, 0, memory_order_release);
@@ -2235,6 +2344,38 @@ static int64_t now_ms(void) {
 }
 
 #include "sf2_round_pacing.h"
+
+static uint32_t observe_round_clock(
+    _Atomic uint32_t *last_clock_bits,
+    _Atomic uint32_t *generation,
+    float current_clock,
+    const char *side
+) {
+    uint32_t previous_bits = atomic_exchange_explicit(
+        last_clock_bits, float_bits(current_clock), memory_order_acq_rel);
+    float previous_clock = bits_float(previous_bits);
+    if (lan_round_clock_regressed(
+        previous_clock, current_clock, FRAME_PACING_ROUND_RESET_MIN_DROP)) {
+        uint32_t next_generation = atomic_fetch_add_explicit(
+            generation, 1, memory_order_acq_rel) + 1;
+        LOGI(
+            "Frame pacing LAN: novo round %s generation=%u clock=%.0f->%.0f.",
+            side, next_generation, previous_clock, current_clock);
+        return next_generation;
+    }
+    return atomic_load_explicit(generation, memory_order_acquire);
+}
+
+static void reset_round_pacing_state(void) {
+    atomic_store_explicit(&pacing_hold_count, 0, memory_order_release);
+    atomic_store_explicit(&pacing_local_generation, 0, memory_order_release);
+    atomic_store_explicit(&pacing_remote_generation, 0, memory_order_release);
+    atomic_store_explicit(
+        &pacing_last_local_clock_bits, float_bits(0.0f), memory_order_release);
+    atomic_store_explicit(
+        &pacing_last_remote_clock_bits, float_bits(0.0f), memory_order_release);
+}
+
 static bool should_hold_lan_fight(void) {
     if (!atomic_load_explicit(&lan_fight_active, memory_order_acquire) ||
         !atomic_load_explicit(&session_ready, memory_order_acquire)) return false;
@@ -2280,11 +2421,19 @@ static bool should_hold_lan_fight(void) {
             &fight_state_bits[6], memory_order_relaxed));
         float remote_passed = bits_float(atomic_load_explicit(
             &remote_time_passed_bits, memory_order_relaxed));
+        uint32_t local_generation = observe_round_clock(
+            &pacing_last_local_clock_bits,
+            &pacing_local_generation,
+            local_passed,
+            "local");
+        uint32_t remote_generation = atomic_load_explicit(
+            &pacing_remote_generation, memory_order_acquire);
         void *fight = (void *)atomic_load_explicit(&lan_active_fight, memory_order_acquire);
         if (fight && lan_round_pacing_hold(
             *(int32_t *)((uint8_t *)fight + 0x190u),
             *(int32_t *)((uint8_t *)fight + 0xD8u),
-            local_passed, remote_passed, FRAME_PACING_MAX_LEAD)) {
+            local_passed, remote_passed, FRAME_PACING_MAX_LEAD,
+            local_generation, remote_generation)) {
             uint32_t holds = atomic_fetch_add_explicit(
                 &pacing_hold_count, 1, memory_order_relaxed) + 1;
             if (holds == 1 || holds % 120u == 0u) {
@@ -2950,6 +3099,41 @@ static void trace_selected_fighter_actions(void);
 
 #include "sf2_lan_combat_probe.h"
 
+#ifdef SF2LAN_EXPERIMENT_HEALTH_AUTHORITY
+// ViewerInit receives independent no-perk profile clones so presentation can
+// never materialize enchantments from the persistent save. PlayerLifeBar reads
+// HP from those viewer profiles, while authoritative combat changes the two
+// Fighter profiles. Mirror only normalized HP into the presentation clones;
+// this preserves save isolation and leaves damage/result ownership untouched.
+static void sync_authoritative_health_to_viewer(void *fight) {
+    if (fight == NULL || combat_health_get == NULL ||
+        original_profile_health_set == NULL) return;
+    void *fighters[2] = {
+        *(void **)((uint8_t *)fight + FIGHT_PLAYER_OFFSET),
+        *(void **)((uint8_t *)fight + FIGHT_OPPONENT_OFFSET),
+    };
+    for (size_t side = 0; side < 2; side++) {
+        void *viewer_profile = (void *)atomic_load_explicit(
+            &lan_viewer_profiles[side], memory_order_acquire);
+        if (fighters[side] == NULL || viewer_profile == NULL) continue;
+        float health = combat_health_get(fighters[side], NULL);
+        if (!isfinite(health) || health < 0.0f || health > 1.0f) continue;
+        uint32_t health_bits = float_bits(health);
+        uint32_t previous = atomic_exchange_explicit(
+            &lan_viewer_health_bits[side], health_bits, memory_order_acq_rel);
+        if (previous == health_bits) continue;
+        original_profile_health_set(viewer_profile, health, NULL);
+        uint32_t log_index = atomic_fetch_add_explicit(
+            &lan_viewer_health_log_count, 1, memory_order_relaxed);
+        if (log_index < 24) {
+            LOGI(
+                "COMBAT_HUD_HP_SYNC player=%zu hp=%.9g viewerProfile=%p",
+                side + 1, health, viewer_profile);
+        }
+    }
+}
+#endif
+
 #ifdef SF2LAN_EXPERIMENT_MODEL_TRANSLATION
 static void reconcile_remote_model(void *fight) {
     void *fighters[2] = {NULL, NULL};
@@ -3119,6 +3303,7 @@ static void hooked_fight_scene_fixed_update(void *self, const void *method) {
         // Otherwise a peer waiting for the defeated owner's clock can never
         // consume that owner's KO and release the hold.
         combat_sync_step(fight);
+        sync_authoritative_health_to_viewer(fight);
 #endif
         // A aplicacao ocorre na thread Unity antes de qualquer bloqueio da
         // simulacao. Assim, um pacote de retomada ainda fecha a tela de pausa
@@ -3145,6 +3330,9 @@ static void hooked_fight_scene_fixed_update(void *self, const void *method) {
     if (lan_active) trace_selected_fighter_actions();
 #if defined(SF2LAN_TRACE_COMBAT) || defined(SF2LAN_EXPERIMENT_HEALTH_AUTHORITY)
     if (lan_active) combat_sync_step(fight);
+#ifdef SF2LAN_EXPERIMENT_HEALTH_AUTHORITY
+    if (lan_active) sync_authoritative_health_to_viewer(fight);
+#endif
     if (lan_active) trace_combat_health(fight);
 #endif
 #ifdef SF2LAN_TRACE_ACTION_PHASE
@@ -3752,6 +3940,15 @@ Java_com_sf2_lan_LanNativeBridge_nativeInstall(JNIEnv *env, jclass type) {
             (void **)&original_application_controller_update},
         {RVA_NODE_POSITION_COPY, hooked_node_position_copy,
             (void **)&original_node_position_copy},
+        {RVA_XML_ATTRIBUTE_SET_VALUE,
+            hooked_xml_attribute_set_value,
+            (void **)&original_xml_attribute_set_value},
+        {0x34E80B8u, hooked_combat_match_finish,
+            (void **)&original_combat_match_finish},
+        {0x33BAAD4u, hooked_arena_settlement,
+            (void **)&original_arena_settlement},
+        {0x34F4B5Cu, hooked_combat_result_ready,
+            (void **)&original_combat_result_ready},
 #ifndef SF2LAN_EXPERIMENT_HEALTH_AUTHORITY
         {RVA_FIGHTER_APPLY_DAMAGE, hooked_fighter_apply_damage,
             (void **)&original_fighter_apply_damage},
@@ -3763,11 +3960,6 @@ Java_com_sf2_lan_LanNativeBridge_nativeInstall(JNIEnv *env, jclass type) {
             (void **)&original_combat_stage_set},
         {0x34EDC50u, hooked_combat_round_finish,
             (void **)&original_combat_round_finish},
-        {0x34E80B8u, hooked_combat_match_finish,
-            (void **)&original_combat_match_finish},
-        {0x33BAAD4u, hooked_arena_settlement, (void **)&original_arena_settlement},
-        {0x34F4B5Cu, hooked_combat_result_ready,
-            (void **)&original_combat_result_ready},
         {0x31E4A90u, hooked_combat_result_open,
             (void **)&original_combat_result_open},
 #endif
@@ -3980,7 +4172,7 @@ Java_com_sf2_lan_LanNativeBridge_nativeSetSessionReady(
         atomic_store_explicit(&fight_state_tick, 0, memory_order_release);
         atomic_store_explicit(&remote_time_passed_bits, float_bits(0.0f), memory_order_release);
         atomic_store_explicit(&remote_fight_state_received_at_ms, 0, memory_order_release);
-        atomic_store_explicit(&pacing_hold_count, 0, memory_order_release);
+        reset_round_pacing_state();
     atomic_store_explicit(&remote_authority_received_at_ms, 0, memory_order_release);
     atomic_store_explicit(&spatial_calibration_generation, 0, memory_order_release);
     atomic_store_explicit(&spatial_write_log_count, 0, memory_order_release);
@@ -4211,8 +4403,15 @@ Java_com_sf2_lan_LanNativeBridge_nativeUpdateRemoteFightClock(
     if (received_at_ms <= 0 || frames_passed < 0.0f || frames_passed > 1000000.0f) {
         atomic_store_explicit(&remote_fight_state_received_at_ms, 0, memory_order_release);
         atomic_store_explicit(&remote_time_passed_bits, float_bits(0.0f), memory_order_release);
+        atomic_store_explicit(
+            &pacing_last_remote_clock_bits, float_bits(0.0f), memory_order_release);
         return;
     }
+    observe_round_clock(
+        &pacing_last_remote_clock_bits,
+        &pacing_remote_generation,
+        frames_passed,
+        "remoto");
     atomic_store_explicit(
         &remote_time_passed_bits, float_bits(frames_passed), memory_order_relaxed);
     atomic_store_explicit(
