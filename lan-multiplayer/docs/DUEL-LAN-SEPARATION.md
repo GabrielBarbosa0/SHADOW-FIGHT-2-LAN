@@ -270,3 +270,30 @@ O relay foi reiniciado com o código corrigido e os dois aplicativos reabertos
 para sair da segunda arena bloqueada. Nenhum save foi restaurado. Não há novo
 checkpoint aprovado. Próximos gates: segunda partida completa, isolamento dos
 contadores, teste do Duelo original fora da LAN e conexão direta sem relay.
+
+### Dívida técnica descoberta na p200: travamento entre rounds
+
+Diagnóstico posterior em 30/11/2026 confirmou que o travamento observado nas
+candidatas de isolamento de conquistas p201–p206 já existia na p200. Portanto,
+esse comportamento não pode ser atribuído às tentativas de bloquear os
+contadores; elas apenas herdaram o defeito da APK-base.
+
+Na troca de round, o relógio remoto reinicia em zero enquanto o relógio local
+pode conservar o valor do round anterior. O frame pacing interpreta essa
+regressão normal como grande avanço local e bloqueia o `FixedUpdate` até o
+relógio remoto alcançar novamente o valor antigo. Nesse período um aparelho
+fica imóvel, o outro continua simulando e, depois de vários segundos, a luta
+aparenta voltar ao normal sozinha. O ensaio registrou o local parado em `1453`
+enquanto o remoto avançava de `0` até `1444`, sem timeout, desconexão, ANR ou
+erro de socket.
+
+A p200 também contém incompatibilidade entre bridge Java e biblioteca nativa:
+o Java consulta `nativeReadCombat()` continuamente, mas o símbolo não existe em
+`libsf2lanhook.so`. Foram observados 2.267 `UnsatisfiedLinkError` em cerca de
+dois minutos. Esse spam é um problema adicional de empacotamento/desempenho,
+mas não explica sozinho o bloqueio determinístico do round.
+
+Correção futura: detectar mudança/regressão do relógio ou epoch de round e
+reiniciar a referência do pacing antes de comparar os frames. Depois, gerar a
+APK com bridge e biblioteca nativa reconstruídas juntas. Revalidar primeiro a
+troca de dois rounds; somente então retomar o isolamento das conquistas.
