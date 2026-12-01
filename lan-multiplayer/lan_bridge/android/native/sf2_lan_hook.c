@@ -25,6 +25,7 @@
 #define FIGHT_START_WAIT_TIMEOUT_MS 15000
 #define REMOTE_FIGHT_STATE_FRESH_MS 500
 #define FRAME_PACING_MAX_LEAD 8.0f
+#define FRAME_PACING_ROUND_RESET_MIN_DROP 30.0f
 #define AXIS_THRESHOLD 0.30f
 
 #ifndef SF2_LAN_DIAGNOSTIC_ALLOW_REMOTE_AI
@@ -448,6 +449,10 @@ static _Atomic uint32_t suppressed_client_damage_count;
 static _Atomic uint32_t remote_time_passed_bits;
 static _Atomic int64_t remote_fight_state_received_at_ms;
 static _Atomic uint32_t pacing_hold_count;
+static _Atomic uint32_t pacing_local_generation;
+static _Atomic uint32_t pacing_remote_generation;
+static _Atomic uint32_t pacing_last_local_clock_bits;
+static _Atomic uint32_t pacing_last_remote_clock_bits;
 static _Atomic int32_t lan_original_fight_mode;
 static _Atomic uint64_t lan_original_fight_fingerprint;
 static _Thread_local bool dispatching_remote_control;
@@ -537,6 +542,7 @@ static pthread_mutex_t fight_config_identity_mutex = PTHREAD_MUTEX_INITIALIZER;
 static char lan_original_fight_identity[FIGHT_CONFIG_IDENTITY_MAX + 1];
 
 static bool should_hold_lan_fight(void);
+static void reset_round_pacing_state(void);
 static void hooked_fight_scene_start_fight(void *self, const void *method);
 
 static int64_t now_ms(void);
@@ -2213,7 +2219,7 @@ static void hooked_fight_scene_create_fight(
     atomic_store_explicit(&fight_state_tick, 0, memory_order_release);
     atomic_store_explicit(&remote_time_passed_bits, float_bits(0.0f), memory_order_release);
     atomic_store_explicit(&remote_fight_state_received_at_ms, 0, memory_order_release);
-    atomic_store_explicit(&pacing_hold_count, 0, memory_order_release);
+    reset_round_pacing_state();
     atomic_store_explicit(&remote_authority_received_at_ms, 0, memory_order_release);
     atomic_store_explicit(&spatial_calibration_generation, 0, memory_order_release);
     atomic_store_explicit(&spatial_write_log_count, 0, memory_order_release);
@@ -2308,6 +2314,38 @@ static int64_t now_ms(void) {
 }
 
 #include "sf2_round_pacing.h"
+
+static uint32_t observe_round_clock(
+    _Atomic uint32_t *last_clock_bits,
+    _Atomic uint32_t *generation,
+    float current_clock,
+    const char *side
+) {
+    uint32_t previous_bits = atomic_exchange_explicit(
+        last_clock_bits, float_bits(current_clock), memory_order_acq_rel);
+    float previous_clock = bits_float(previous_bits);
+    if (lan_round_clock_regressed(
+        previous_clock, current_clock, FRAME_PACING_ROUND_RESET_MIN_DROP)) {
+        uint32_t next_generation = atomic_fetch_add_explicit(
+            generation, 1, memory_order_acq_rel) + 1;
+        LOGI(
+            "Frame pacing LAN: novo round %s generation=%u clock=%.0f->%.0f.",
+            side, next_generation, previous_clock, current_clock);
+        return next_generation;
+    }
+    return atomic_load_explicit(generation, memory_order_acquire);
+}
+
+static void reset_round_pacing_state(void) {
+    atomic_store_explicit(&pacing_hold_count, 0, memory_order_release);
+    atomic_store_explicit(&pacing_local_generation, 0, memory_order_release);
+    atomic_store_explicit(&pacing_remote_generation, 0, memory_order_release);
+    atomic_store_explicit(
+        &pacing_last_local_clock_bits, float_bits(0.0f), memory_order_release);
+    atomic_store_explicit(
+        &pacing_last_remote_clock_bits, float_bits(0.0f), memory_order_release);
+}
+
 static bool should_hold_lan_fight(void) {
     if (!atomic_load_explicit(&lan_fight_active, memory_order_acquire) ||
         !atomic_load_explicit(&session_ready, memory_order_acquire)) return false;
@@ -2353,11 +2391,19 @@ static bool should_hold_lan_fight(void) {
             &fight_state_bits[6], memory_order_relaxed));
         float remote_passed = bits_float(atomic_load_explicit(
             &remote_time_passed_bits, memory_order_relaxed));
+        uint32_t local_generation = observe_round_clock(
+            &pacing_last_local_clock_bits,
+            &pacing_local_generation,
+            local_passed,
+            "local");
+        uint32_t remote_generation = atomic_load_explicit(
+            &pacing_remote_generation, memory_order_acquire);
         void *fight = (void *)atomic_load_explicit(&lan_active_fight, memory_order_acquire);
         if (fight && lan_round_pacing_hold(
             *(int32_t *)((uint8_t *)fight + 0x190u),
             *(int32_t *)((uint8_t *)fight + 0xD8u),
-            local_passed, remote_passed, FRAME_PACING_MAX_LEAD)) {
+            local_passed, remote_passed, FRAME_PACING_MAX_LEAD,
+            local_generation, remote_generation)) {
             uint32_t holds = atomic_fetch_add_explicit(
                 &pacing_hold_count, 1, memory_order_relaxed) + 1;
             if (holds == 1 || holds % 120u == 0u) {
@@ -4057,7 +4103,7 @@ Java_com_sf2_lan_LanNativeBridge_nativeSetSessionReady(
         atomic_store_explicit(&fight_state_tick, 0, memory_order_release);
         atomic_store_explicit(&remote_time_passed_bits, float_bits(0.0f), memory_order_release);
         atomic_store_explicit(&remote_fight_state_received_at_ms, 0, memory_order_release);
-        atomic_store_explicit(&pacing_hold_count, 0, memory_order_release);
+        reset_round_pacing_state();
     atomic_store_explicit(&remote_authority_received_at_ms, 0, memory_order_release);
     atomic_store_explicit(&spatial_calibration_generation, 0, memory_order_release);
     atomic_store_explicit(&spatial_write_log_count, 0, memory_order_release);
@@ -4288,8 +4334,15 @@ Java_com_sf2_lan_LanNativeBridge_nativeUpdateRemoteFightClock(
     if (received_at_ms <= 0 || frames_passed < 0.0f || frames_passed > 1000000.0f) {
         atomic_store_explicit(&remote_fight_state_received_at_ms, 0, memory_order_release);
         atomic_store_explicit(&remote_time_passed_bits, float_bits(0.0f), memory_order_release);
+        atomic_store_explicit(
+            &pacing_last_remote_clock_bits, float_bits(0.0f), memory_order_release);
         return;
     }
+    observe_round_clock(
+        &pacing_last_remote_clock_bits,
+        &pacing_remote_generation,
+        frames_passed,
+        "remoto");
     atomic_store_explicit(
         &remote_time_passed_bits, float_bits(frames_passed), memory_order_relaxed);
     atomic_store_explicit(

@@ -443,4 +443,24 @@ static void trace_combat_health(void *fight) {
             *(int32_t *)((uint8_t *)fight + 0xD8u));
     }
 }
+#else
+// The Java transport always probes this optional channel. Export neutral
+// implementations in production builds so a disabled experiment does not
+// throw UnsatisfiedLinkError on every state packet.
+JNIEXPORT jintArray JNICALL
+Java_com_sf2_lan_LanNativeBridge_nativeReadCombat(JNIEnv *env, jclass type) {
+    (void)type;
+    return (*env)->NewIntArray(env, 6);
+}
+
+JNIEXPORT void JNICALL
+Java_com_sf2_lan_LanNativeBridge_nativeReceiveCombat(
+    JNIEnv *env,
+    jclass type,
+    jintArray array
+) {
+    (void)env;
+    (void)type;
+    (void)array;
+}
 #endif

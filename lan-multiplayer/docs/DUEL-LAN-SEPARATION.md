@@ -302,3 +302,85 @@ Conclusão em 30/11/2026: preservar estes experimentos apenas como evidência de
 investigação. Retomar desenvolvimento e testes no checkpoint `5c6f138`, que
 mantém o combate funcional, aceitando temporariamente que os contadores de
 conquistas ainda não estão isolados.
+
+### Retomada p207: isolamento p206 com correção da troca de round
+
+Decisão em 01/12/2026: retomar a candidata p206, mantendo o hook restrito ao
+`CurrentValue`, e corrigir nela o travamento herdado do pacing. O relógio da
+luta volta a zero entre rounds; comparar esse valor novo com o fim do round
+anterior fazia um cliente aguardar centenas de frames. A p207 rastreia uma
+geração independente para o relógio local e remoto. Enquanto apenas um lado
+reiniciou, o pacing não bloqueia a simulação; ele volta a limitar a diferença
+quando as duas gerações coincidem.
+
+A mesma build passa a exportar stubs JNI neutros de `nativeReadCombat` e
+`nativeReceiveCombat` quando a autoridade experimental de HP está desativada.
+Isso elimina o spam de `UnsatisfiedLinkError` sem ativar o experimento. A APK
+foi compilada e assinada com Java e nativo da mesma árvore. Ainda faltam os
+dois gates em dispositivos reais: concluir uma troca de round sem congelar e
+comparar o save depois da liquidação para validar definitivamente o p206.
+
+### p208: autoridade de combate reativada sobre o isolamento validado
+
+O teste da p207 confirmou que o hook de `CurrentValue` impediu alterações em
+`PerfectRound`, `LongRounds` e `TournamentsBeaten`, mas também mostrou por que
+o pacing sozinho não pode alinhar duas simulações que escolhem resultados
+locais diferentes. Um cliente encerrou o round, enquanto o outro continuou
+lutando; quando os dois relógios passaram a ter a mesma geração nominal, eles
+ainda representavam rounds diferentes.
+
+A p208 preserva integralmente a p207 e recompila somente a biblioteca nativa
+com `SF2LAN_EXPERIMENT_HEALTH_AUTHORITY`. Esse caminho já havia sido validado
+nas p155/p158: cada jogador publica o HP que possui, P1 decide timeout, eventos
+terminais são aplicados uma única vez no peer e o epoch muda no reinício do
+round. Permanecem ativos o pacing por geração e o isolamento de save da p206.
+
+APK gerada, assinada e deliberadamente não instalada:
+
+- `dist/Shadow-Fight-2-Definitive-Edition-LAN-prototype-208-authoritative-combat-save-isolation.apk`
+- SHA-256: `937DF3E30BEFCE08945B22B71F74CCC8EBE6D06DA3F14F1BB09D49FB75E7378A`
+
+Antes da entrega passaram 90 testes Python e os testes nativos ARM64 de
+pacing, epoch e terminal. A biblioteca empacotada contém os marcadores de
+aplicação/supressão de HP, terminal canônico, avanço de epoch, pacing e
+isolamento de `CurrentValue`. O próximo gate é exclusivamente manual: dano nas
+duas direções, fim de round por timeout ou KO, reinício simultâneo e auditoria
+do save depois da liquidação.
+
+### Validação manual da p208 e limites restantes
+
+Teste manual em 01/12/2026 nas duas instâncias MuMu confirmou uma melhora
+substancial em relação às p206/p207. A luta foi concluída sem o congelamento e
+sem a divergência terminal observados anteriormente. O host registrou
+`COMBAT_TERMINAL_COMMIT` às `11:43:01.922`; o peer suprimiu o resultado local,
+aplicou o resultado do host e registrou o commit remoto às `11:43:01.975`, uma
+diferença aproximada de 53 ms. Os snapshots finais também apresentaram HP e
+cronômetro idênticos, com `maxLifeDelta=0` e `timerFramesDelta=0`.
+
+O teste revelou duas pendências independentes da autoridade de HP/terminal:
+
+1. Após um golpe exibido visualmente como `CRITICAL`, o personagem arremessado
+   terminou em distâncias diferentes nas duas telas. Os snapshots preservados
+   confirmam que a posição ainda diverge: para o mesmo P1 foram observados
+   aproximadamente `x=867.85` e `x=1067.85`; para P2, `x=1679.24` e
+   `x=1400.59`. Encostar o personagem na parede e executar um salto corrigiu a
+   apresentação naquele teste, mas isso é apenas uma ressincronização casual.
+   A p208 transmite posição somente como telemetria; impulso, velocidade,
+   reação crítica e posição ainda não possuem uma fonte autoritativa. O log
+   atual não possui marcador específico para `CRITICAL`, portanto a associação
+   do início da divergência com esse efeito vem da observação visual do teste.
+2. No começo da luta, um efeito de encantamento apareceu em somente uma tela.
+   O status mostra que o perfil bruto de P1 ainda continha
+   `RANGED_SILVER_SHURIKENS` e `Sphere2`, enquanto os perfis canônicos da luta
+   já estavam normalizados para `NoRanged` e `NoMagic` nos dois aparelhos.
+   Isso indica, como hipótese a validar, que algum efeito pode ser inicializado
+   a partir do save local antes da aplicação completa do loadout canônico, ou
+   pode sobreviver como estado visual residual. A correção deve limpar efeitos
+   e encantamentos ao criar/reutilizar os fighters, não apenas substituir os
+   identificadores de equipamento.
+
+Os logs integrais e os snapshots usados nesta análise foram preservados em
+`build/p208-runtime-validation/`. Esse diretório é evidência local de teste e
+não faz parte do commit. A p208 passa a ser o checkpoint funcional para os
+próximos experimentos; sincronização de física/posição e limpeza de efeitos de
+encantamento permanecem explicitamente fora deste marco.
