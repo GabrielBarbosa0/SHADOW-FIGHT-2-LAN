@@ -5,7 +5,14 @@ import time
 import unittest
 
 from lan_bridge.__main__ import mirror_fight_state, profile_with_equipment, pulse_buttons
-from lan_bridge.equipment import EQUIPMENT_PRESETS, EQUIPMENT_PRESET_NAMES, select_match_presets
+from lan_bridge.equipment import (
+    ALLOWED_ARMOR_IDS,
+    ALLOWED_HELM_IDS,
+    ALLOWED_WEAPON_IDS,
+    EQUIPMENT_MODE_RANDOM,
+    EQUIPMENT_PRESETS,
+    select_match_loadouts,
+)
 from lan_bridge.peer import LanPeer, PeerMode
 from lan_bridge.protocol import (
     Button,
@@ -15,6 +22,7 @@ from lan_bridge.protocol import (
     FightStart,
     FightState,
     InputState,
+    EquipmentLoadout,
     MatchConfig,
     PacketType,
     PlayerRole,
@@ -112,21 +120,27 @@ class ProtocolTests(unittest.TestCase):
             FightConfig(mode=7, fingerprint=1, identity="").encode()
 
     def test_match_config_round_trip_and_fingerprint(self) -> None:
-        original = MatchConfig(37, 0x123456789ABCDEF0, "shogun", "titan")
+        original = MatchConfig(
+            37,
+            0x123456789ABCDEF0,
+            EquipmentLoadout("WEAPON_KATANA", "ARMOR_KENDO", "HELM_KENDO_MASK"),
+            EquipmentLoadout("WEAPON_STAFF", "ARMOR_CHAIN", "HELM_IRON"),
+        )
         decoded = MatchConfig.decode(original.encode())
         self.assertEqual(decoded, original)
         self.assertEqual(decoded.fingerprint, original.fingerprint)
         self.assertNotEqual(decoded.fingerprint, 0)
 
-    def test_match_preset_selection_is_reproducible_and_allows_duplicates(self) -> None:
-        self.assertEqual(select_match_presets(12345), select_match_presets(12345))
-        duplicate_seed = next(
-            seed for seed in range(1, 10_000)
-            if len(set(select_match_presets(seed))) == 1
-        )
-        selected = select_match_presets(duplicate_seed)
-        self.assertEqual(selected[0], selected[1])
-        self.assertIn(selected[0], EQUIPMENT_PRESET_NAMES)
+    def test_match_loadout_selection_is_reproducible_and_distinct(self) -> None:
+        selected = select_match_loadouts(12345, EQUIPMENT_MODE_RANDOM)
+        self.assertEqual(selected, select_match_loadouts(12345, EQUIPMENT_MODE_RANDOM))
+        self.assertNotEqual(selected[0].weapon, selected[1].weapon)
+        self.assertNotEqual(selected[0].armor, selected[1].armor)
+        self.assertNotEqual(selected[0].helm, selected[1].helm)
+        for loadout in selected:
+            self.assertIn(loadout.weapon, ALLOWED_WEAPON_IDS)
+            self.assertIn(loadout.armor, ALLOWED_ARMOR_IDS)
+            self.assertIn(loadout.helm, ALLOWED_HELM_IDS)
 
     def test_initial_preset_uses_ninja_sword_for_visual_and_moveset_diagnostics(self) -> None:
         self.assertEqual(EQUIPMENT_PRESETS["initial"]["Weapon"], "WEAPON_NINJA_SWORD")
@@ -500,6 +514,8 @@ class RelayTests(unittest.TestCase):
             second_port=self.second_port,
             name="relay",
             fight_start_delay_ms=1500,
+            equipment_mode=EQUIPMENT_MODE_RANDOM,
+            equipment_seed=12345,
         )
         self.addCleanup(self.relay.close)
         self.connect(self.player_one)
@@ -526,8 +542,9 @@ class RelayTests(unittest.TestCase):
         self.assertIsNotNone(player_one_config)
         self.assertEqual(player_one_config, player_two_config)
         self.assertEqual(player_one_config.match_level, 31)
-        self.assertIn(player_one_config.player_one_preset, EQUIPMENT_PRESET_NAMES)
-        self.assertIn(player_one_config.player_two_preset, EQUIPMENT_PRESET_NAMES)
+        self.assertNotEqual(player_one_config.player_one, player_one_config.player_two)
+        self.assertIn(player_one_config.player_one.weapon, ALLOWED_WEAPON_IDS)
+        self.assertIn(player_one_config.player_two.weapon, ALLOWED_WEAPON_IDS)
 
         fingerprint = player_one_config.fingerprint
         self.player_one.send_match_config_ack(fingerprint)

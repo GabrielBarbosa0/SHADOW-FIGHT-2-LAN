@@ -7,7 +7,12 @@ import time
 from collections import deque
 from dataclasses import dataclass
 
-from .equipment import EQUIPMENT_PRESET_NAMES, select_match_presets
+from .equipment import (
+    EQUIPMENT_MODE_STANDARD,
+    EQUIPMENT_MODES,
+    select_match_loadouts,
+    validate_loadout,
+)
 from .combat import CombatHealth
 from .protocol import (
     FighterProfile,
@@ -55,6 +60,8 @@ class LanRoomRelay:
         name: str = "sf2-lan-relay",
         fight_start_delay_ms: int | None = None,
         action_delay_ms: int = 0,
+        equipment_mode: str = EQUIPMENT_MODE_STANDARD,
+        equipment_seed: int | None = None,
     ) -> None:
         if not 1 <= port <= 65535:
             raise ValueError("Porta UDP invalida.")
@@ -64,6 +71,10 @@ class LanRoomRelay:
             raise ValueError("fight_start_delay_ms deve ficar entre 500 e 10000.")
         if not 0 <= action_delay_ms <= 2000:
             raise ValueError("action_delay_ms deve ficar entre 0 e 2000")
+        if equipment_mode not in EQUIPMENT_MODES:
+            raise ValueError("Modo de equipamento LAN invalido.")
+        if equipment_seed is not None and not 1 <= equipment_seed <= 0xFFFFFFFFFFFFFFFF:
+            raise ValueError("Seed de equipamento LAN invalida.")
         self.action_delay_ms = action_delay_ms
         self._delayed_actions = deque()
         encoded_name = name.encode("utf-8")
@@ -108,6 +119,8 @@ class LanRoomRelay:
         self._match_config_acked: set[tuple[int, tuple[str, int]]] = set()
         self._last_match_config_send = 0.0
         self._arena_request = 0
+        self.equipment_mode = equipment_mode
+        self.equipment_seed = equipment_seed or secrets.randbits(64) or 1
 
     @property
     def local_address(self) -> tuple[str, int]:
@@ -121,6 +134,29 @@ class LanRoomRelay:
     @property
     def participants(self) -> tuple[tuple[str, int], ...]:
         return tuple(endpoint[1] for endpoint in self._participants)
+
+    @property
+    def match_config(self) -> MatchConfig | None:
+        return self._match_config
+
+    def set_equipment_rule(self, mode: str, seed: int) -> MatchConfig | None:
+        """Atualiza a regra antes da luta e redistribui a configuração da sala."""
+
+        if mode not in EQUIPMENT_MODES:
+            raise ValueError("Modo de equipamento LAN invalido.")
+        if not 1 <= seed <= 0xFFFFFFFFFFFFFFFF:
+            raise ValueError("Seed de equipamento LAN invalida.")
+        if self._active_start is not None:
+            raise RuntimeError("Nao e possivel trocar equipamentos durante a luta.")
+        self.equipment_mode = mode
+        self.equipment_seed = seed
+        self._match_config = None
+        self._match_config_acked.clear()
+        self._last_match_config_send = 0.0
+        if len(self._participants) == len(self._profiles) == 2:
+            self._match_config = self._create_match_config()
+            self._send_match_config_to_unacked()
+        return self._match_config
 
     def close(self) -> None:
         for endpoint in tuple(self._participants):
@@ -271,22 +307,13 @@ class LanRoomRelay:
         self._profiles[endpoint] = profile
         forwarded = self._forward(data, endpoint)
         if self._match_config is None and len(self._participants) == len(self._profiles) == 2:
-            by_player = sorted(self._profiles.items(), key=lambda item: self._player_number(item[0]))
-            match_level = max(1, min(52, *(profile.level for _, profile in by_player)))
-            seed = secrets.randbits(64) or 1
-            player_one_preset, player_two_preset = select_match_presets(seed)
-            if player_one_preset not in EQUIPMENT_PRESET_NAMES or player_two_preset not in EQUIPMENT_PRESET_NAMES:
-                raise AssertionError("Sorteio retornou preset fora do catalogo.")
-            self._match_config = MatchConfig(
-                match_level,
-                seed,
-                player_one_preset,
-                player_two_preset,
-            )
+            self._match_config = self._create_match_config()
+            match_level = self._match_config.match_level
             self._send_match_config_to_unacked()
             return RelayEvent(
                 "match-config-created", endpoint[1], packet,
-                f"level={match_level} p1={player_one_preset} p2={player_two_preset} "
+                f"level={match_level} p1={self._match_config.player_one.weapon} "
+                f"p2={self._match_config.player_two.weapon} "
                 f"fingerprint={self._match_config.fingerprint:016x}",
             )
         if self._match_config is not None and endpoint not in self._match_config_acked:
@@ -328,6 +355,18 @@ class LanRoomRelay:
             if endpoint not in self._match_config_acked:
                 self._send(PacketType.MATCH_CONFIG, endpoint, payload)
         self._last_match_config_send = time.monotonic()
+
+    def _create_match_config(self, match_level: int | None = None) -> MatchConfig:
+        by_player = sorted(self._profiles.items(), key=lambda item: self._player_number(item[0]))
+        if match_level is None:
+            match_level = max(1, min(52, *(profile.level for _, profile in by_player)))
+        player_one, player_two = select_match_loadouts(
+            self.equipment_seed,
+            self.equipment_mode,
+        )
+        validate_loadout(player_one)
+        validate_loadout(player_two)
+        return MatchConfig(match_level, self.equipment_seed, player_one, player_two)
 
     def _handle_fight_ready(
         self,

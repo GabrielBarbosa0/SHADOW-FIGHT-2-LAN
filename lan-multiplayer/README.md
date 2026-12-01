@@ -11,7 +11,7 @@ ARM64, o relay, scripts de build e a documentação da engenharia reversa.
 - controles independentes de P1 e P2 reproduzidos nas duas instâncias;
 - IA remota desativada;
 - sincronização de posição, direção, ações e animações;
-- equipamento canônico idêntico nas duas telas;
+- configuração autoritativa de equipamento padrão ou aleatório por jogador;
 - combate autoritativo com vida, dano, rounds, KO e resultado;
 - telas finais de vitória e derrota;
 - marcador visual do lutador local;
@@ -22,8 +22,9 @@ ARM64, o relay, scripts de build e a documentação da engenharia reversa.
 O módulo ainda é experimental e foi validado principalmente em duas instâncias
 MuMu. O lobby conecta os peers, mas ainda não substitui completamente o fluxo
 do modo Duelo: abertura automática de arena independente, revanche e abandono
-seguro durante uma luta continuam pendentes. Equipamentos selecionáveis também
-serão retomados depois da estabilização do fluxo de partida.
+seguro durante uma luta continuam pendentes. A seleção aleatória de equipamento
+já está integrada ao protocolo, mas ainda precisa de validação completa em duas
+instâncias, especialmente para movimentos, atributos e transições de round.
 
 Também estão registrados como dívida técnica: impedir o retorno de equipamento
 e encantamentos do save após uma desconexão e converter encerramento abrupto ou
@@ -58,6 +59,12 @@ diretamente o desenho aprovado em `lab/Relay-UI-Lab` e mostra:
 - o código compartilhado da sala;
 - P1 e P2, com nome, IP, porta e atividade;
 - configuração da partida, início da luta e eventuais erros de conexão.
+
+Os dois botões adicionais permitem alternar entre equipamento padrão e aleatório,
+além de sortear novamente antes da luta. Os cartões de P1 e P2 mostram arma,
+armadura e elmo escolhidos pelo relay. O sorteio é enviado integralmente aos dois
+aparelhos; magia, arma de longo alcance, encantamentos e equipamentos de chefes não
+participam desta primeira etapa.
 
 Os dois celulares devem usar o mesmo IP do computador, código de sala e porta.
 Se o Firewall do Windows solicitar autorização, permita o Python em redes

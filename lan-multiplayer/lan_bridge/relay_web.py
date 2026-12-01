@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import queue
+import secrets
 import socket
 import threading
 import time
@@ -14,6 +16,13 @@ from pathlib import Path
 from typing import Any, Callable
 from urllib.parse import urlparse
 
+from .equipment import (
+    EQUIPMENT_MODE_RANDOM,
+    EQUIPMENT_MODE_STANDARD,
+    EQUIPMENT_MODES,
+    loadout_summary,
+    select_match_loadouts,
+)
 from .protocol import PacketType
 from .relay import LanRoomRelay, RelayEvent
 
@@ -130,6 +139,9 @@ class RelayWebService:
         self._players: dict[int, WebPlayer] = {}
         self._address_to_role: dict[tuple[str, int], int] = {}
         self._logs: deque[dict[str, str]] = deque(maxlen=250)
+        self._equipment_mode = EQUIPMENT_MODE_STANDARD
+        self._equipment_seed = secrets.randbits(64) or 1
+        self._relay_commands: queue.SimpleQueue[tuple[str, int]] = queue.SimpleQueue()
         self._append_log_locked("Relay pronto para iniciar.")
 
     @staticmethod
@@ -188,10 +200,44 @@ class RelayWebService:
         with self._lock:
             self._logs.clear()
 
+    def set_equipment_mode(self, mode: str) -> None:
+        if mode not in EQUIPMENT_MODES:
+            raise ValueError("Modo de equipamento desconhecido.")
+        with self._lock:
+            self._ensure_equipment_editable_locked()
+            self._equipment_mode = mode
+            self._equipment_seed = secrets.randbits(64) or 1
+            self._session_state = "waiting"
+            self._queue_equipment_update_locked()
+            label = "ALEATÓRIO" if mode == EQUIPMENT_MODE_RANDOM else "PADRÃO"
+            self._append_log_locked(f"Modo de equipamento alterado para {label}.")
+
+    def reroll_equipment(self) -> None:
+        with self._lock:
+            self._ensure_equipment_editable_locked()
+            if self._equipment_mode != EQUIPMENT_MODE_RANDOM:
+                raise RuntimeError("Ative o equipamento aleatório antes de sortear.")
+            self._equipment_seed = secrets.randbits(64) or 1
+            self._session_state = "waiting"
+            self._queue_equipment_update_locked()
+            self._append_log_locked("Novos equipamentos sorteados para P1 e P2.")
+
+    def _ensure_equipment_editable_locked(self) -> None:
+        if self._session_state == "fighting" or self._phase in {"starting", "stopping"}:
+            raise RuntimeError("Os equipamentos estão bloqueados durante a luta.")
+
+    def _queue_equipment_update_locked(self) -> None:
+        if self._phase == "running":
+            self._relay_commands.put((self._equipment_mode, self._equipment_seed))
+
     def snapshot(self) -> dict[str, Any]:
         with self._lock:
             now = time.monotonic()
             phase = self._phase
+            selected_loadouts = select_match_loadouts(
+                self._equipment_seed,
+                self._equipment_mode,
+            )
             players = []
             for role in (1, 2):
                 player = self._players.get(role)
@@ -202,6 +248,7 @@ class RelayWebService:
                         "device": "—",
                         "address": "—",
                         "activity": "—",
+                        "loadout": loadout_summary(selected_loadouts[role - 1]),
                     })
                     continue
                 connected = max(0, int(now - player.connected_at))
@@ -212,6 +259,7 @@ class RelayWebService:
                     "device": player.device,
                     "address": f"{player.ip}:{player.port}",
                     "activity": f"conectado há {connected}s • sinal há {idle}s",
+                    "loadout": loadout_summary(selected_loadouts[role - 1]),
                 })
 
             badge, badge_class, summary = self._presentation_locked()
@@ -230,6 +278,10 @@ class RelayWebService:
                 "playerCount": len(self._players),
                 "players": players,
                 "logs": list(self._logs),
+                "equipmentMode": self._equipment_mode,
+                "equipmentRandom": self._equipment_mode == EQUIPMENT_MODE_RANDOM,
+                "equipmentLocked": self._session_state == "fighting" or phase in {"starting", "stopping"},
+                "equipmentSeed": str(self._equipment_seed),
             }
 
     def _presentation_locked(self) -> tuple[str, str, str]:
@@ -258,6 +310,8 @@ class RelayWebService:
                 port=self._port,
                 name="SF2 LAN Relay",
                 fight_start_delay_ms=DEFAULT_START_DELAY_MS,
+                equipment_mode=self._equipment_mode,
+                equipment_seed=self._equipment_seed,
             )
             with self._lock:
                 self._relay = relay
@@ -266,6 +320,12 @@ class RelayWebService:
                     f"Relay iniciado em UDP {self._port} — aguardando P1 e P2."
                 )
             while not self._stop_requested.is_set():
+                while True:
+                    try:
+                        mode, seed = self._relay_commands.get_nowait()
+                    except queue.Empty:
+                        break
+                    relay.set_equipment_rule(mode, seed)
                 for event in relay.poll(0.10):
                     self._handle_event(event)
                 for event in relay.tick():
@@ -386,6 +446,12 @@ class RelayWebHandler(BaseHTTPRequestHandler):
                 status = HTTPStatus.ACCEPTED
             elif path == "/api/logs/clear":
                 self.server.service.clear_logs()
+                status = HTTPStatus.OK
+            elif path == "/api/equipment/mode":
+                self.server.service.set_equipment_mode(str(body.get("mode", "")))
+                status = HTTPStatus.OK
+            elif path == "/api/equipment/reroll":
+                self.server.service.reroll_equipment()
                 status = HTTPStatus.OK
             else:
                 self._send_json(HTTPStatus.NOT_FOUND, {"error": "Rota inexistente."})

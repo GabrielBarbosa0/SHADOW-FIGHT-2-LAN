@@ -241,18 +241,22 @@ armadura, elmo, arma, arma de longo alcance e magia. Cada texto aceita no máxim
 confirmação do outro. `sessionReady` no status só fica verdadeiro quando ambos
 possuem e confirmaram o perfil adversário.
 
-A sessão também exige `MATCH_CONFIG`: versão `uint8`, tier `uint8`, seed `uint64`,
-tamanho do preset P1 `uint8`, tamanho do preset P2 `uint8` e os dois nomes UTF-8.
+A sessão também exige `MATCH_CONFIG` versão 2: versão `uint8`, tier `uint8`, seed
+`uint64`, seis tamanhos `uint8` e seis IDs ASCII. A ordem é arma, armadura e elmo
+de P1, seguidos por arma, armadura e elmo de P2. Cada ID aceita até 32 bytes.
 O fingerprint é formado pelos primeiros oito bytes de `SHA-256(payload)`. Cada
-Android aplica o preset correspondente ao seu `PLAYER_ROLE` e responde com
+Android aplica o loadout correspondente ao seu `PLAYER_ROLE` e responde com
 `MATCH_CONFIG_ACK`, cujo payload é esse fingerprint `uint64`. `sessionReady` só fica
 verdadeiro quando perfis e configuração de partida foram aplicados e confirmados.
 
 No modo direto, o host cria a configuração. No modo relay coordenado, o relay espera
-os dois `PROFILE`, usa o menor nível (limitado a 1..52), sorteia P1/P2 de forma
-independente e envia a mesma configuração aos dois clientes. Presets repetidos são
-válidos. A versão atual aplica armadura, capacete, arma, arma de longo alcance e
-magia; o tier ainda não altera o campo interno de nível do perfil IL2CPP.
+os dois `PROFILE`, usa o menor nível (limitado a 1..52) e envia a mesma configuração
+aos dois clientes. No modo padrão, ambos recebem Espada Ninja, Couro Simples e nenhum
+elmo. No modo aleatório, P1 e P2 recebem armas, armaduras e elmos distintos, retirados
+de um catálogo humano seguro. Magia, arma de longo alcance, equipamento de chefe e
+encantamentos ficam excluídos. O tier comum já faz parte do acordo, mas ainda não
+altera com segurança o campo interno de nível do perfil IL2CPP; a normalização real
+dos atributos continua exigindo validação nativa.
 
 `FIGHT_READY` também tem payload vazio, mas só é enviado depois que o hook nativo
 termina de criar a arena e os dois lutadores. `START` contém um identificador de

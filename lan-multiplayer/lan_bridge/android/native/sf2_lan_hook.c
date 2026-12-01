@@ -413,6 +413,7 @@ static _Atomic bool remote_ai_initialization_forwarded;
 static _Atomic uint32_t suppressed_remote_ai_input_count;
 static _Atomic uint32_t injected_buttons;
 static _Atomic int32_t injected_direction;
+static _Atomic uintptr_t lan_local_profile;
 static _Atomic uintptr_t lan_remote_profile;
 static _Atomic uintptr_t lan_local_fighter;
 static _Atomic uintptr_t lan_remote_fighter;
@@ -536,7 +537,6 @@ static void hooked_ground_marker_render(void *self, void *sprite,
 }
 static _Atomic uint32_t profile_item_trace_count;
 static _Atomic bool profile_item_trace_enabled;
-static _Atomic uint32_t profile_item_set_override_count;
 static _Atomic uint32_t fighter_item_override_count;
 static _Atomic uint32_t fighter_config_item_block_count;
 static _Atomic uint32_t random_profile_override_count;
@@ -682,17 +682,17 @@ static struct remote_fighter_profile snapshot_local_profile(void) {
     return snapshot;
 }
 
-static struct remote_fighter_profile canonical_shadow_profile(void) {
-    struct remote_fighter_profile profile = {
-        .available = true,
-        .level = 52,
-        .armor = "Body",
-        .helm = "Head",
-        .weapon = "WEAPON_NINJA_SWORD",
-        .ranged = "NoRanged",
-        .magic = "NoMagic",
-    };
-    return profile;
+// A cena mantém a identidade mundial fixa: P1 ocupa a esquerda e P2 a
+// direita nas duas telas. "Local" muda conforme o aparelho (P1 no host, P2
+// no convidado), portanto nunca pode ser usado diretamente como lado visual.
+static struct remote_fighter_profile snapshot_player_one_profile(void) {
+    int32_t role = atomic_load_explicit(&lan_player_role, memory_order_acquire);
+    return role == 2 ? snapshot_remote_profile() : snapshot_local_profile();
+}
+
+static struct remote_fighter_profile snapshot_player_two_profile(void) {
+    int32_t role = atomic_load_explicit(&lan_player_role, memory_order_acquire);
+    return role == 2 ? snapshot_local_profile() : snapshot_remote_profile();
 }
 
 static void *first_list_item(void *list) {
@@ -754,35 +754,11 @@ static bool resolve_profile_appearance(
     const char **avatar,
     const char **skeleton
 ) {
-    if (strcmp(snapshot.armor, "Body") == 0 ||
-        strcmp(snapshot.armor, "ARMOR_OLD_LEATHER") == 0) {
-        *avatar = "avatar_hero";
-        *skeleton = "Skeleton";
-    } else if (strcmp(snapshot.armor, "BODY_LYNX") == 0) {
-        *avatar = "boss_lynx";
-        *skeleton = "Skeleton";
-    } else if (strcmp(snapshot.armor, "ARMOR_ROBE") == 0) {
-        *avatar = "boss_hermit";
-        *skeleton = "Skeleton";
-    } else if (strcmp(snapshot.armor, "BODY_BUTCHER") == 0) {
-        *avatar = "boss_butcher";
-        *skeleton = "SkeletonHeavy";
-    } else if (strcmp(snapshot.armor, "ARMOR_WASP") == 0) {
-        *avatar = "boss_wasp";
-        *skeleton = "Skeleton";
-    } else if (strcmp(snapshot.armor, "ARMOR_HUNTRESS") == 0) {
-        *avatar = "boss_huntress";
-        *skeleton = "Skeleton";
-    } else if (strcmp(snapshot.armor, "ARMOR_SHOGUN") == 0) {
-        *avatar = "boss_shogun";
-        *skeleton = "Skeleton";
-    } else if (strcmp(snapshot.armor, "BODY_TITAN") == 0) {
-        *avatar = "avatar_human";
-        *skeleton = "Skeleton";
-    } else {
-        LOGE("Perfil LAN: aparencia desconhecida para armor=%s.", snapshot.armor);
-        return false;
-    }
+    if (!snapshot.available || snapshot.armor[0] == '\0') return false;
+    // O protocolo v2 aceita somente armaduras humanas do catalogo seguro.
+    // Avatar e esqueleto nunca sao derivados do save nem de presets de chefes.
+    *avatar = "avatar_hero";
+    *skeleton = "Skeleton";
     return true;
 }
 
@@ -903,37 +879,41 @@ static bool clear_profile_enchantments(void *profile, const char *label) {
     return cleared;
 }
 
-static void *clone_shadow_profile(void *source, const char *label) {
+static void *clone_shadow_profile(
+    void *source,
+    struct remote_fighter_profile equipment,
+    const char *label
+) {
     void *clone = clone_player_profile(source);
     if (clone == NULL) return NULL;
-    struct remote_fighter_profile baseline = canonical_shadow_profile();
-    bool equipment = apply_profile_equipment(clone, baseline, label);
+    bool equipment_applied = apply_profile_equipment(clone, equipment, label);
     bool no_enchantments = clear_profile_enchantments(clone, label);
-    if (!equipment || !no_enchantments) return NULL;
+    if (!equipment_applied || !no_enchantments) return NULL;
     return clone;
 }
 
 // RANDOM_EQUIPMENT cria um perfil temporario e alguns consumidores guardam os
 // itens escolhidos antes que o setter virtual possa substitui-los. Durante uma
-// luta LAN, entregue diretamente uma copia independente do Shadow canonico.
+// luta LAN, entregue diretamente uma copia independente com o loadout remoto.
 // Fora dessa janela, preserve integralmente a fabrica original do jogo.
 static void *hooked_random_fighter_profile_create(const void *method) {
     bool lan_active = lan_equipment_lock_active();
     if (lan_active) {
         void *source = (void *)atomic_load_explicit(
             &lan_remote_profile, memory_order_acquire);
-        void *clone = clone_shadow_profile(source, "perfil-aleatorio-LAN");
+        void *clone = clone_shadow_profile(
+            source, snapshot_player_two_profile(), "perfil-aleatorio-LAN");
         if (clone != NULL) {
             uint32_t index = atomic_fetch_add_explicit(
                 &random_profile_override_count, 1u, memory_order_relaxed);
             if (index < 16u) {
                 LOGI(
-                    "Fabrica RANDOM_EQUIPMENT substituida por Shadow canonico: source=%p clone=%p.",
+                    "Fabrica RANDOM_EQUIPMENT substituida pelo loadout LAN remoto: source=%p clone=%p.",
                     source, clone);
             }
             return clone;
         }
-        LOGE("Fabrica RANDOM_EQUIPMENT: falha ao clonar perfil canonico; usando original.");
+        LOGE("Fabrica RANDOM_EQUIPMENT: falha ao clonar loadout LAN; usando original.");
     }
     return original_random_fighter_profile_create(method);
 }
@@ -986,14 +966,16 @@ static void hooked_create_fight_profiles(
     void *opponents = *opponents_output;
     void *original_opponent = first_list_item(opponents);
     if (original_opponent == NULL) original_opponent = original_player;
+    struct remote_fighter_profile player_one_equipment = snapshot_player_one_profile();
+    struct remote_fighter_profile player_two_equipment = snapshot_player_two_profile();
     // Preserve duas bases independentes. Clonar os dois lados da mesma base
     // faz o jogo compartilhar estruturas internas de animacao e StartFight
     // deixa de retornar. O preset canonico aplicado abaixo continua igualando
-    // nome e equipamento sem fundir o estado de cada lutador.
+    // equipamento autoritativo sem fundir o estado de cada lutador.
     void *player_shadow = clone_shadow_profile(
-        original_player, "fabrica-visual-esquerda");
+        original_player, player_one_equipment, "fabrica-visual-P1-esquerda");
     void *opponent_shadow = clone_shadow_profile(
-        original_opponent, "fabrica-visual-direita");
+        original_opponent, player_two_equipment, "fabrica-visual-P2-direita");
     if (player_shadow == NULL || opponent_shadow == NULL) {
         LOGE(
             "Fabrica visual LAN: clones indisponiveis player=%p opponent=%p.",
@@ -1021,13 +1003,15 @@ static void *prepare_pvp_fight_config(
     // consiga resolver esse Fighter, seu controlador continua pertencendo ao
     // caminho de IA e ignora a entrada humana. FightPVP cria dois Fighters
     // controlaveis; a identidade visual e os equipamentos continuam vindo dos
-    // perfis Shadow canonicos preparados abaixo.
+    // perfis LAN preparados abaixo.
     void *config = fight_config;
     void *original_opponent = first_list_item(opponents);
+    struct remote_fighter_profile player_one_equipment = snapshot_player_one_profile();
+    struct remote_fighter_profile player_two_equipment = snapshot_player_two_profile();
     void *player_shadow = clone_shadow_profile(
-        player_profile, "Shadow-esquerda");
+        player_profile, player_one_equipment, "P1-esquerda");
     void *opponent_shadow = clone_shadow_profile(
-        original_opponent, "Shadow-direita");
+        original_opponent, player_two_equipment, "P2-direita");
     if (config == NULL || player_shadow == NULL || opponent_shadow == NULL) {
         LOGE(
             "FightLAN Duel: clones Shadow indisponiveis config=%p playerClone=%p opponentClone=%p originalPlayer=%p originalOpponent=%p.",
@@ -1040,7 +1024,7 @@ static void *prepare_pvp_fight_config(
     // conjunto aleatorio em caches visuais depois que os perfis Shadow ja
     // foram preparados, fazendo cada processo escolher armas diferentes.
     // Com a regra vazia, o getter nativo deixa de solicitar esse override e
-// os dois lados conservam o equipamento canonico dos perfis clonados.
+    // os dois lados conservam o equipamento autoritativo dos perfis clonados.
     void **base_equipment_rule = (void **)((uint8_t *)config +
         FIGHT_CONFIG_BASE_EQUIPMENT_RULE_OFFSET);
     void **equipment_rule = (void **)((uint8_t *)config +
@@ -1054,7 +1038,9 @@ static void *prepare_pvp_fight_config(
         config, original_base_equipment_rule, original_equipment_rule);
 
     LOGI(
-        "FightLAN Duel: quatro modelos fixados no Shadow humano basico, sem encantamentos, ranged ou magia.");
+        "FightLAN Duel: loadouts autoritativos aplicados aos dois modelos, sem encantamentos, ranged ou magia.");
+    atomic_store_explicit(
+        &lan_local_profile, (uintptr_t)player_shadow, memory_order_release);
     atomic_store_explicit(
         &lan_remote_profile, (uintptr_t)opponent_shadow, memory_order_release);
     log_profile_equipment("Shadow-esquerda", player_shadow);
@@ -1253,6 +1239,8 @@ static void disarm_lan_after_return_to_dojo(void) {
     pthread_mutex_lock(&remote_profile_mutex);
     memset(&remote_profile, 0, sizeof(remote_profile));
     pthread_mutex_unlock(&remote_profile_mutex);
+    atomic_store_explicit(&lan_local_profile, 0, memory_order_release);
+    atomic_store_explicit(&lan_remote_profile, 0, memory_order_release);
     atomic_store_explicit(&lan_local_fighter, 0, memory_order_release);
     atomic_store_explicit(&lan_remote_fighter, 0, memory_order_release);
     atomic_store_explicit(&lan_remote_ai_planner, 0, memory_order_release);
@@ -1330,12 +1318,8 @@ static void hooked_map_scene_update(void *self, const void *method) {
     pump_lan_arena_request();
 }
 
-static void *canonical_profile_item_for_slot(void *slot) {
-    if (!lan_equipment_lock_active()) return NULL;
-    void *profile = (void *)atomic_load_explicit(
-        &lan_remote_profile, memory_order_acquire);
-    if (profile == NULL) return NULL;
-
+static void *lan_profile_item_for_slot(void *profile, void *slot) {
+    if (!lan_equipment_lock_active() || profile == NULL) return NULL;
     size_t offset = 0;
     if (managed_string_equals_ascii(slot, "Skeleton")) {
         offset = PROFILE_SKELETON_OFFSET;
@@ -1378,14 +1362,14 @@ static void *hooked_player_profile_item_by_slot(
 ) {
     void *original_item = original_player_profile_item_by_slot(
         profile, slot, method);
-    void *canonical_item = canonical_profile_item_for_slot(slot);
-    void *item = canonical_item == NULL ? original_item : canonical_item;
+    void *lan_item = lan_profile_item_for_slot(profile, slot);
+    void *item = lan_item == NULL ? original_item : lan_item;
     if (should_trace_profile_item_get()) {
         char slot_name[96];
         managed_string_to_ascii(slot, slot_name, sizeof(slot_name));
         LOGI("Perfil getter privado: profile=%p slot=%s original=%p retorno=%p override=%d.",
             profile, slot_name, original_item, item,
-            canonical_item != NULL ? 1 : 0);
+            lan_item != NULL ? 1 : 0);
     }
     return item;
 }
@@ -1398,8 +1382,8 @@ static void *hooked_player_profile_item_get(
 ) {
     void *original_item = original_player_profile_item_get(
         profile, slot, fallback, method);
-    void *canonical_item = canonical_profile_item_for_slot(slot);
-    void *item = canonical_item == NULL ? original_item : canonical_item;
+    void *lan_item = lan_profile_item_for_slot(profile, slot);
+    void *item = lan_item == NULL ? original_item : lan_item;
     if (should_trace_profile_item_get()) {
         char slot_name[96];
         char fallback_name[96];
@@ -1407,7 +1391,7 @@ static void *hooked_player_profile_item_get(
         managed_string_to_ascii(fallback, fallback_name, sizeof(fallback_name));
         LOGI("Perfil getter virtual: profile=%p slot=%s fallback=%s original=%p retorno=%p override=%d.",
             profile, slot_name, fallback_name, original_item, item,
-            canonical_item != NULL ? 1 : 0);
+            lan_item != NULL ? 1 : 0);
     }
     return item;
 }
@@ -1418,29 +1402,10 @@ static void hooked_player_profile_set_item(
     void *item,
     const void *method
 ) {
-    void *canonical_item = canonical_profile_item_for_slot(slot);
-    void *effective_item = canonical_item == NULL ? item : canonical_item;
-    if (canonical_item != NULL && canonical_item != item) {
-        uint32_t index = atomic_fetch_add_explicit(
-            &profile_item_set_override_count, 1u, memory_order_relaxed);
-        if (index < 48u) {
-            char slot_name[96];
-            void *caller = __builtin_return_address(0);
-            Dl_info caller_info;
-            memset(&caller_info, 0, sizeof(caller_info));
-            uintptr_t caller_rva = 0u;
-            if (caller != NULL && dladdr(caller, &caller_info) != 0 &&
-                caller_info.dli_fbase != NULL) {
-                caller_rva = (uintptr_t)caller -
-                    (uintptr_t)caller_info.dli_fbase;
-            }
-            managed_string_to_ascii(slot, slot_name, sizeof(slot_name));
-            LOGI(
-                "Perfil setter LAN: profile=%p slot=%s solicitado=%p canonico=%p callerRva=0x%" PRIxPTR ".",
-                profile, slot_name, item, canonical_item, caller_rva);
-        }
-    }
-    player_profile_set_item(profile, slot, effective_item, method);
+    // Cada clone LAN ja recebe o loadout autoritativo antes da construcao do
+    // modelo. Nao substitua o item solicitado por um ponteiro global do outro
+    // jogador: isso fazia ambos voltarem para Espada Ninja/Body/Head.
+    player_profile_set_item(profile, slot, item, method);
 }
 
 static void hooked_fighter_apply_equipment_item(
@@ -1452,16 +1417,18 @@ static void hooked_fighter_apply_equipment_item(
     const void *method
 ) {
     void *slot = item == NULL ? NULL : *(void **)((uint8_t *)item + 0x30u);
-    void *canonical_item = canonical_profile_item_for_slot(slot);
-    void *effective_item = canonical_item == NULL ? item : canonical_item;
-    if (canonical_item != NULL && canonical_item != item) {
+    void *profile = fighter == NULL ? NULL
+        : *(void **)((uint8_t *)fighter + FIGHTER_PROFILE_OFFSET);
+    void *lan_item = lan_profile_item_for_slot(profile, slot);
+    void *effective_item = lan_item == NULL ? item : lan_item;
+    if (lan_item != NULL && lan_item != item) {
         uint32_t index = atomic_fetch_add_explicit(
             &fighter_item_override_count, 1u, memory_order_relaxed);
         if (index < 48u) {
             char slot_name[96];
             managed_string_to_ascii(slot, slot_name, sizeof(slot_name));
-            LOGI("Fighter item LAN: fighter=%p slot=%s solicitado=%p canonico=%p.",
-                fighter, slot_name, item, canonical_item);
+            LOGI("Fighter item LAN: fighter=%p profile=%p slot=%s solicitado=%p loadout=%p.",
+                fighter, profile, slot_name, item, lan_item);
         }
     }
     original_fighter_apply_equipment_item(
@@ -1529,12 +1496,9 @@ static void hooked_fighter_ctor(
     if (constructing_lan_fight && atomic_load_explicit(
         &session_ready, memory_order_acquire)) {
         int32_t role = atomic_load_explicit(&lan_player_role, memory_order_acquire);
-        struct remote_fighter_profile canonical_profile = canonical_shadow_profile();
-        bool applied = apply_profile_equipment(
-            profile, canonical_profile, "construtor-do-Fighter");
         LOGI(
-            "Fighter.ctor LAN: fighter=%p profile=%p presetHumano=%d role=%d.",
-            fighter, profile, applied ? 1 : 0, role);
+            "Fighter.ctor LAN: fighter=%p profile=%p loadoutPreservado=1 role=%d.",
+            fighter, profile, role);
     }
     original_fighter_ctor(fighter, profile, method);
     audit_string_list("ctor-profile+28", *(void **)((uint8_t *)profile + 0x28u));
@@ -1568,10 +1532,12 @@ static void hooked_pre_fight_viewer_init(
         // do save original mesmo quando CreateVS troca o equipamento depois.
         // Use perfis transitorios independentes, ja normalizados e sem perks.
         // Nunca limpe as listas do perfil persistente recebido do save.
+        struct remote_fighter_profile player_one_equipment = snapshot_player_one_profile();
+        struct remote_fighter_profile player_two_equipment = snapshot_player_two_profile();
         void *player_shadow = clone_shadow_profile(
-            player_profile, "ViewerInit-Shadow-esquerda");
+            player_profile, player_one_equipment, "ViewerInit-P1-esquerda");
         void *opponent_shadow = clone_shadow_profile(
-            opponent_profile, "ViewerInit-Shadow-direita");
+            opponent_profile, player_two_equipment, "ViewerInit-P2-direita");
         if (player_shadow != NULL) effective_player = player_shadow;
         if (opponent_shadow != NULL) effective_opponent = opponent_shadow;
         LOGI(
@@ -1618,10 +1584,12 @@ static void hooked_pre_fight_create_vs(
         int32_t role = atomic_load_explicit(
             &lan_player_role, memory_order_acquire);
         void *original_opponent = first_list_item(opponents);
+        struct remote_fighter_profile player_one_equipment = snapshot_player_one_profile();
+        struct remote_fighter_profile player_two_equipment = snapshot_player_two_profile();
         void *player_shadow = clone_shadow_profile(
-            player_profile, "CreateVS-Shadow-esquerda");
+            player_profile, player_one_equipment, "CreateVS-P1-esquerda");
         void *opponent_shadow = clone_shadow_profile(
-            original_opponent, "CreateVS-Shadow-direita");
+            original_opponent, player_two_equipment, "CreateVS-P2-direita");
         int32_t opponents_replaced = 0;
         if (player_shadow != NULL && opponent_shadow != NULL) {
             effective_player = player_shadow;
@@ -2150,6 +2118,7 @@ static void hooked_fight_scene_create_fight(
 ) {
     bool activate_lan_fight = atomic_load_explicit(
         &session_ready, memory_order_acquire);
+    atomic_store_explicit(&lan_local_profile, 0, memory_order_release);
     atomic_store_explicit(&lan_remote_profile, 0, memory_order_release);
     atomic_store_explicit(&lan_local_fighter, 0, memory_order_release);
     atomic_store_explicit(&lan_remote_fighter, 0, memory_order_release);
@@ -2294,6 +2263,7 @@ static void hooked_fight_scene_create_fight(
         &lan_active_pre_fight, lan_configured ? (uintptr_t)pre_fight : 0,
         memory_order_release);
     if (!lan_configured) {
+        atomic_store_explicit(&lan_local_profile, 0, memory_order_release);
         atomic_store_explicit(&lan_remote_profile, 0, memory_order_release);
     }
     atomic_store_explicit(

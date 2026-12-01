@@ -1,0 +1,817 @@
+﻿--------- beginning of main
+12-01 17:36:18.986 I/SF2LAN-NATIVE( 5595): Papel LAN nativo: jogador 2.
+12-01 17:36:18.989 I/SF2LAN  ( 5595): Transporte iniciado em modo client na porta 24190.
+12-01 17:36:18.992 I/SF2LAN-NATIVE( 5595): Papel LAN nativo: jogador 1.
+12-01 17:36:18.992 I/SF2LAN  ( 5595): Identidade LAN atribuida pelo relay: jogador 1.
+12-01 17:36:19.923 I/SF2LAN-NATIVE( 5595): Perfil local nativo: carregado nivel=52.
+12-01 17:36:19.923 I/SF2LAN-NATIVE( 5595): Perfil remoto nativo: carregado nivel=52.
+12-01 17:36:20.004 I/SF2LAN  ( 5595): Partida LAN confirmada: {"level":52,"seed":"11917773590793311728","fingerprint":"832f76e4de18da00","playerOne":{"weapon":"WEAPON_DAGGERS","armor":"ARMOR_CHAIN","helm":"Head"},"playerTwo":{"weapon":"WEAPON_KATANA","armor":"ARMOR_LEATHER","helm":"HELM_KENDO_MASK"}}
+12-01 17:36:20.979 I/SF2LAN-NATIVE( 5595): Pedido de abertura da arena LAN entregue a thread do Unity.
+12-01 17:36:20.995 I/SF2LAN-NATIVE( 5595): FightConfig LAN localizado: indice=0 mapa=mountain tamanho=400 original=0x7bc74fa39380 clone=0x7bc739cfa700.
+12-01 17:36:21.223 I/SF2LAN-NATIVE( 5595): LAN independent arena: accepted=1 config=0x7bc739cfa700 listsDetached=1.
+12-01 17:36:21.542 E/SF2LAN-NATIVE( 5595): Fabrica RANDOM_EQUIPMENT: falha ao clonar loadout LAN; usando original.
+12-01 17:36:21.543 I/SF2LAN-NATIVE( 5595): FightPVP: classe de perfil localizada: 0x7bc862181380.
+12-01 17:36:21.543 I/SF2LAN-NATIVE( 5595): Perfil fabrica-visual-P1-esquerda: nome=Shadow avatar=avatar_hero skeletonCatalogo=Skeleton.
+12-01 17:36:21.543 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Skeleton id=Skeleton item=0x7bc790cab000 resolver=item-manager.
+12-01 17:36:21.543 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Armor id=ARMOR_CHAIN item=0x7bc770ef2000 resolver=item-manager.
+12-01 17:36:21.543 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Helm id=Head item=0x7bc7716c0540 resolver=item-manager.
+12-01 17:36:21.543 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Weapon id=WEAPON_DAGGERS item=0x7bc771cf6a80 resolver=item-manager.
+12-01 17:36:21.543 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Ranged id=NoRanged item=0x7bc756cd7000 resolver=item-manager.
+12-01 17:36:21.543 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Magic id=NoMagic item=0x7bc750c7f000 resolver=item-manager.
+12-01 17:36:21.543 I/SF2LAN-NATIVE( 5595): Perfil fabrica-visual-P1-esquerda: avatar=1 itens=6/6 nivel=52.
+12-01 17:36:21.544 I/SF2LAN-NATIVE( 5595): Perfil fabrica-visual-P1-esquerda: encantamentos removidos weapon=0 armor=0 helm=35 ok=1.
+12-01 17:36:21.544 I/SF2LAN-NATIVE( 5595): Perfil fabrica-visual-P2-direita: nome=Shadow avatar=avatar_hero skeletonCatalogo=Skeleton.
+12-01 17:36:21.544 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Skeleton id=Skeleton item=0x7bc790cab000 resolver=item-manager.
+12-01 17:36:21.544 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Armor id=ARMOR_LEATHER item=0x7bc770cf7540 resolver=item-manager.
+12-01 17:36:21.544 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Helm id=HELM_KENDO_MASK item=0x7bc7711c9540 resolver=item-manager.
+12-01 17:36:21.544 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Weapon id=WEAPON_KATANA item=0x7bc757181a80 resolver=item-manager.
+12-01 17:36:21.544 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Ranged id=NoRanged item=0x7bc756cd7000 resolver=item-manager.
+12-01 17:36:21.544 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Magic id=NoMagic item=0x7bc750c7f000 resolver=item-manager.
+12-01 17:36:21.544 I/SF2LAN-NATIVE( 5595): Perfil fabrica-visual-P2-direita: avatar=1 itens=6/6 nivel=52.
+12-01 17:36:21.544 I/SF2LAN-NATIVE( 5595): Perfil fabrica-visual-P2-direita: encantamentos removidos weapon=0 armor=5 helm=0 ok=1.
+12-01 17:36:21.544 I/SF2LAN-NATIVE( 5595): Fabrica visual LAN padronizada: config=0x7bc739cfa700 player=0x7bc70290b640 opponent=0x7bc70290b320 adversarios=1.
+12-01 17:36:21.764 I/SF2LAN-NATIVE( 5595): LAN arena controls: scoped BuildSettingsConfig resolved.
+12-01 17:36:21.766 I/SF2LAN-NATIVE( 5595): LAN arena controls: scoped BuildSettingsConfig resolved.
+12-01 17:36:23.260 I/SF2LAN-NATIVE( 5595): FightConfig original: mode=7 fingerprint=3401fdfdb6168bd0 identity=038=mountain;048=1;118=samurai_spirit;150=RANDOM_EQUIPMENT;.
+12-01 17:36:23.260 I/SF2LAN-NATIVE( 5595): Perfil P1-esquerda: nome=Shadow avatar=avatar_hero skeletonCatalogo=Skeleton.
+12-01 17:36:23.260 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Skeleton id=Skeleton item=0x7bc790cab000 resolver=item-manager.
+12-01 17:36:23.260 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Armor id=ARMOR_CHAIN item=0x7bc770ef2000 resolver=item-manager.
+12-01 17:36:23.260 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Helm id=Head item=0x7bc7716c0540 resolver=item-manager.
+12-01 17:36:23.260 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Weapon id=WEAPON_DAGGERS item=0x7bc771cf6a80 resolver=item-manager.
+12-01 17:36:23.260 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Ranged id=NoRanged item=0x7bc756cd7000 resolver=item-manager.
+12-01 17:36:23.260 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Magic id=NoMagic item=0x7bc750c7f000 resolver=item-manager.
+12-01 17:36:23.260 I/SF2LAN-NATIVE( 5595): Perfil P1-esquerda: avatar=1 itens=6/6 nivel=52.
+12-01 17:36:23.260 I/SF2LAN-NATIVE( 5595): Perfil P1-esquerda: encantamentos removidos weapon=0 armor=0 helm=0 ok=1.
+12-01 17:36:23.260 I/SF2LAN-NATIVE( 5595): Perfil P2-direita: nome=Shadow avatar=avatar_hero skeletonCatalogo=Skeleton.
+12-01 17:36:23.260 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Skeleton id=Skeleton item=0x7bc790cab000 resolver=item-manager.
+12-01 17:36:23.260 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Armor id=ARMOR_LEATHER item=0x7bc770cf7540 resolver=item-manager.
+12-01 17:36:23.260 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Helm id=HELM_KENDO_MASK item=0x7bc7711c9540 resolver=item-manager.
+12-01 17:36:23.260 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Weapon id=WEAPON_KATANA item=0x7bc757181a80 resolver=item-manager.
+12-01 17:36:23.260 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Ranged id=NoRanged item=0x7bc756cd7000 resolver=item-manager.
+12-01 17:36:23.260 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Magic id=NoMagic item=0x7bc750c7f000 resolver=item-manager.
+12-01 17:36:23.260 I/SF2LAN-NATIVE( 5595): Perfil P2-direita: avatar=1 itens=6/6 nivel=52.
+12-01 17:36:23.260 I/SF2LAN-NATIVE( 5595): Perfil P2-direita: encantamentos removidos weapon=0 armor=0 helm=0 ok=1.
+12-01 17:36:23.260 I/SF2LAN-NATIVE( 5595): FightLAN Duel: regras RANDOM_EQUIPMENT removidas config=0x7bc739cfa700 baseOriginal=0x7bc8a6dc5f40 overrideOriginal=0x7bc73dbe8e80.
+12-01 17:36:23.260 I/SF2LAN-NATIVE( 5595): FightLAN Duel: loadouts autoritativos aplicados aos dois modelos, sem encantamentos, ranged ou magia.
+12-01 17:36:23.260 I/SF2LAN-NATIVE( 5595): Perfil Shadow-esquerda=0x7bc70290b000 itens skeleton=0x7bc790cab000 armor=0x7bc770ef2000 helm=0x7bc7716c0540 weapon=0x7bc771cf6a80 ranged=0x7bc756cd7000 magic=0x7bc750c7f000.
+12-01 17:36:23.260 I/SF2LAN-NATIVE( 5595): Perfil Shadow-direita=0x7bc701d59c80 itens skeleton=0x7bc790cab000 armor=0x7bc770cf7540 helm=0x7bc7711c9540 weapon=0x7bc757181a80 ranged=0x7bc756cd7000 magic=0x7bc750c7f000.
+12-01 17:36:23.260 I/SF2LAN-NATIVE( 5595): FightLAN Duel humano: mode=17 config=0x7bc739cfa700 playerProfile=0x7bc70290b000 opponentClone=0x7bc701d59c80 originalOpponent=0x7bc70290b320 adversariosSubstituidos=1.
+12-01 17:36:23.260 I/SF2LAN-NATIVE( 5595): FightScene: sessaoPronta=1 modo original=7 configOriginal=0x7bc739cfa700 configEfetiva=0x7bc739cfa700.
+12-01 17:36:23.264 I/SF2LAN-NATIVE( 5595): FightScene: DualMode ativo e vinculos Player -> Touch 0 / Enemy -> Touch 1 solicitados.
+12-01 17:36:23.302 I/SF2LAN-NATIVE( 5595): Fighter.ctor LAN: fighter=0x7bc7704f9540 profile=0x7bc70290b000 loadoutPreservado=1 role=1.
+12-01 17:36:23.303 I/SF2LAN-NATIVE( 5595): Model audit list: ctor-profile+28 count=4.
+12-01 17:36:23.303 I/SF2LAN-NATIVE( 5595): Model audit: ctor-profile+28[0]=mdl_skeleton.xml.
+12-01 17:36:23.303 I/SF2LAN-NATIVE( 5595): Model audit: ctor-profile+28[1]=mdl_weapon_daggers.xml.
+12-01 17:36:23.303 I/SF2LAN-NATIVE( 5595): Model audit: ctor-profile+28[2]=mdl_armor_chain.xml.
+12-01 17:36:23.303 I/SF2LAN-NATIVE( 5595): Model audit: ctor-profile+28[3]=mdl_head.xml.
+12-01 17:36:23.303 I/SF2LAN-NATIVE( 5595): Model audit build: fighter=0x7bc7704f9540 profile=0x7bc70290b000 resources=0x7bc73dfded20.
+12-01 17:36:23.303 I/SF2LAN-NATIVE( 5595): Model audit list: physical-resources count=4.
+12-01 17:36:23.303 I/SF2LAN-NATIVE( 5595): Model audit: physical-resources[0]=mdl_skeleton.xml.
+12-01 17:36:23.303 I/SF2LAN-NATIVE( 5595): Model audit: physical-resources[1]=mdl_weapon_daggers.xml.
+12-01 17:36:23.303 I/SF2LAN-NATIVE( 5595): Model audit: physical-resources[2]=mdl_armor_chain.xml.
+12-01 17:36:23.303 I/SF2LAN-NATIVE( 5595): Model audit: physical-resources[3]=mdl_head.xml.
+12-01 17:36:23.394 I/SF2LAN-NATIVE( 5595): Fighter.ctor LAN: fighter=0x7bc739da6540 profile=0x7bc701d59c80 loadoutPreservado=1 role=1.
+12-01 17:36:23.394 I/SF2LAN-NATIVE( 5595): Model audit list: ctor-profile+28 count=4.
+12-01 17:36:23.394 I/SF2LAN-NATIVE( 5595): Model audit: ctor-profile+28[0]=mdl_skeleton.xml.
+12-01 17:36:23.394 I/SF2LAN-NATIVE( 5595): Model audit: ctor-profile+28[1]=mdl_weapon_katana.xml.
+12-01 17:36:23.394 I/SF2LAN-NATIVE( 5595): Model audit: ctor-profile+28[2]=mdl_armor_leather.xml.
+12-01 17:36:23.394 I/SF2LAN-NATIVE( 5595): Model audit: ctor-profile+28[3]=mdl_helm_kendo_mask.xml.
+12-01 17:36:23.394 I/SF2LAN-NATIVE( 5595): Model audit build: fighter=0x7bc739da6540 profile=0x7bc701d59c80 resources=0x7bc73d805db0.
+12-01 17:36:23.394 I/SF2LAN-NATIVE( 5595): Model audit list: physical-resources count=4.
+12-01 17:36:23.394 I/SF2LAN-NATIVE( 5595): Model audit: physical-resources[0]=mdl_skeleton.xml.
+12-01 17:36:23.394 I/SF2LAN-NATIVE( 5595): Model audit: physical-resources[1]=mdl_weapon_katana.xml.
+12-01 17:36:23.394 I/SF2LAN-NATIVE( 5595): Model audit: physical-resources[2]=mdl_armor_leather.xml.
+12-01 17:36:23.394 I/SF2LAN-NATIVE( 5595): Model audit: physical-resources[3]=mdl_helm_kendo_mask.xml.
+12-01 17:36:25.149 I/SF2LAN-NATIVE( 5595): Perfis da luta LAN: controle de IA desativado nos dois lados; entrada humana nativa habilitada.
+12-01 17:36:25.149 I/SF2LAN-NATIVE( 5595): Equipment audit fighter: side=esquerdo fighter=0x7bc7704f9540 profile=0x7bc70290b000.
+12-01 17:36:25.150 I/SF2LAN-NATIVE( 5595): Action audit: side=esquerdo total=147 ninjaSword=0 forbidden=0 names=0 configs=0.
+12-01 17:36:25.150 I/SF2LAN-NATIVE( 5595): Equipment audit fighter: side=direito fighter=0x7bc739da6540 profile=0x7bc701d59c80.
+12-01 17:36:25.150 I/SF2LAN-NATIVE( 5595): Ninja Sword action: side=direito i=107 name=KatanaSlash animation=katana_slash.bytes config=0x7bc7505b4580.
+12-01 17:36:25.150 I/SF2LAN-NATIVE( 5595): Ninja Sword action: side=direito i=108 name=KatanaDoubleSlash animation=katana_double_slash.bytes config=0x7bc7505c9fc0.
+12-01 17:36:25.150 I/SF2LAN-NATIVE( 5595): Ninja Sword action: side=direito i=109 name=KatanaHeavySlash animation=katana_heavy_slash.bytes config=0x7bc7505e0600.
+12-01 17:36:25.150 I/SF2LAN-NATIVE( 5595): Ninja Sword action: side=direito i=110 name=KatanaSuperSlash animation=katana_super_slash.bytes config=0x7bc7505f5f80.
+12-01 17:36:25.150 I/SF2LAN-NATIVE( 5595): Ninja Sword action: side=direito i=111 name=KatanaSpinningSlash animation=katana_spinning_slash.bytes config=0x7bc75060d240.
+12-01 17:36:25.150 I/SF2LAN-NATIVE( 5595): Ninja Sword action: side=direito i=112 name=KatanaUpperSlash animation=katana_upper_slash.bytes config=0x7bc750624c00.
+12-01 17:36:25.150 I/SF2LAN-NATIVE( 5595): Ninja Sword action: side=direito i=113 name=KatanaLowSlash animation=katana_low_slash.bytes config=0x7bc750637440.
+12-01 17:36:25.150 I/SF2LAN-NATIVE( 5595): Action audit: side=direito total=153 ninjaSword=7 forbidden=0 names=4ee8718244a04e47 configs=f110981b6618d891.
+12-01 17:36:25.150 I/SF2LAN-NATIVE( 5595): Action audit LAN: match=0 left=0 right=7.
+12-01 17:36:25.150 I/SF2LAN-NATIVE( 5595): Arena LAN carregada: generation=1; aguardando START.
+12-01 17:36:25.150 I/SF2LAN-NATIVE( 5595): FightScene.CreateFight #1: scene=0x7bc702570f20 fight=0x7bc7488f8000 player=0x7bc7704f9540 opponent=0x7bc739da6540 config=0x7bc739cfa700 profiles=0x7bc70290b640/0x7bc73e3491b0.
+12-01 17:36:25.150 I/SF2LAN-NATIVE( 5595): Perfil jogador-na-luta=0x7bc70290b000 itens skeleton=0x7bc790cab000 armor=0x7bc770ef2000 helm=0x7bc7716c0540 weapon=0x7bc771cf6a80 ranged=0x7bc756cd7000 magic=0x7bc750c7f000.
+12-01 17:36:25.150 I/SF2LAN-NATIVE( 5595): Perfil adversario-na-luta=0x7bc701d59c80 itens skeleton=0x7bc790cab000 armor=0x7bc770cf7540 helm=0x7bc7711c9540 weapon=0x7bc757181a80 ranged=0x7bc756cd7000 magic=0x7bc750c7f000.
+12-01 17:36:25.170 I/SF2LAN  ( 5595): Arena LAN identificada: generation=1 config=038=mountain;048=1;118=samurai_spirit;150=RANDOM_EQUIPMENT;.
+12-01 17:36:25.222 I/SF2LAN  ( 5595): Configuracao da arena confirmada pelos dois jogadores: 038=mountain;048=1;118=samurai_spirit;150=RANDOM_EQUIPMENT;.
+12-01 17:36:25.223 I/SF2LAN  ( 5595): Configuracao da arena confirmada pelos dois jogadores: 038=mountain;048=1;118=samurai_spirit;150=RANDOM_EQUIPMENT;.
+12-01 17:36:25.223 I/SF2LAN  ( 5595): Peer confirmou que a arena LAN foi carregada.
+12-01 17:36:25.223 I/SF2LAN-NATIVE( 5595): START nativo agendado para +2000ms.
+12-01 17:36:25.223 I/SF2LAN  ( 5595): Inicio LAN recebido: round=268665200 delay=2000ms.
+12-01 17:36:26.843 I/SF2LAN-NATIVE( 5595): FightScene.StartFight adiado ate o START sincronizado.
+12-01 17:36:27.225 I/SF2LAN-NATIVE( 5595): Simulacao LAN liberada no START: atraso=2ms.
+12-01 17:36:27.225 I/SF2LAN-NATIVE( 5595): Perfil ViewerInit-P1-esquerda: nome=Shadow avatar=avatar_hero skeletonCatalogo=Skeleton.
+12-01 17:36:27.226 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Skeleton id=Skeleton item=0x7bc790cab000 resolver=item-manager.
+12-01 17:36:27.226 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Armor id=ARMOR_CHAIN item=0x7bc770ef2000 resolver=item-manager.
+12-01 17:36:27.226 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Helm id=Head item=0x7bc7716c0540 resolver=item-manager.
+12-01 17:36:27.226 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Weapon id=WEAPON_DAGGERS item=0x7bc771cf6a80 resolver=item-manager.
+12-01 17:36:27.226 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Ranged id=NoRanged item=0x7bc756cd7000 resolver=item-manager.
+12-01 17:36:27.226 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Magic id=NoMagic item=0x7bc750c7f000 resolver=item-manager.
+12-01 17:36:27.226 I/SF2LAN-NATIVE( 5595): Perfil ViewerInit-P1-esquerda: avatar=1 itens=6/6 nivel=52.
+12-01 17:36:27.226 I/SF2LAN-NATIVE( 5595): Perfil ViewerInit-P1-esquerda: encantamentos removidos weapon=0 armor=0 helm=0 ok=1.
+12-01 17:36:27.226 I/SF2LAN-NATIVE( 5595): Perfil ViewerInit-P2-direita: nome=Shadow avatar=avatar_hero skeletonCatalogo=Skeleton.
+12-01 17:36:27.226 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Skeleton id=Skeleton item=0x7bc790cab000 resolver=item-manager.
+12-01 17:36:27.226 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Armor id=ARMOR_LEATHER item=0x7bc770cf7540 resolver=item-manager.
+12-01 17:36:27.226 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Helm id=HELM_KENDO_MASK item=0x7bc7711c9540 resolver=item-manager.
+12-01 17:36:27.226 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Weapon id=WEAPON_KATANA item=0x7bc757181a80 resolver=item-manager.
+12-01 17:36:27.226 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Ranged id=NoRanged item=0x7bc756cd7000 resolver=item-manager.
+12-01 17:36:27.226 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Magic id=NoMagic item=0x7bc750c7f000 resolver=item-manager.
+12-01 17:36:27.226 I/SF2LAN-NATIVE( 5595): Perfil ViewerInit-P2-direita: avatar=1 itens=6/6 nivel=52.
+12-01 17:36:27.226 I/SF2LAN-NATIVE( 5595): Perfil ViewerInit-P2-direita: encantamentos removidos weapon=0 armor=0 helm=0 ok=1.
+12-01 17:36:27.226 I/SF2LAN-NATIVE( 5595): PreFight.ViewerInit LAN: config=0x7bc756d4ef40 playerOriginal=0x7bc70290b000 playerShadow=0x7bc74e38f320 opponentOriginal=0x7bc701d59c80 opponentShadow=0x7bc7484b6000 role=1.
+12-01 17:36:27.237 I/SF2LAN-NATIVE( 5595): Perfil CreateVS-P1-esquerda: nome=Shadow avatar=avatar_hero skeletonCatalogo=Skeleton.
+12-01 17:36:27.237 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Skeleton id=Skeleton item=0x7bc790cab000 resolver=item-manager.
+12-01 17:36:27.238 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Armor id=ARMOR_CHAIN item=0x7bc770ef2000 resolver=item-manager.
+12-01 17:36:27.238 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Helm id=Head item=0x7bc7716c0540 resolver=item-manager.
+12-01 17:36:27.238 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Weapon id=WEAPON_DAGGERS item=0x7bc771cf6a80 resolver=item-manager.
+12-01 17:36:27.238 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Ranged id=NoRanged item=0x7bc756cd7000 resolver=item-manager.
+12-01 17:36:27.238 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Magic id=NoMagic item=0x7bc750c7f000 resolver=item-manager.
+12-01 17:36:27.238 I/SF2LAN-NATIVE( 5595): Perfil CreateVS-P1-esquerda: avatar=1 itens=6/6 nivel=52.
+12-01 17:36:27.238 I/SF2LAN-NATIVE( 5595): Perfil CreateVS-P1-esquerda: encantamentos removidos weapon=0 armor=0 helm=0 ok=1.
+12-01 17:36:27.238 I/SF2LAN-NATIVE( 5595): Perfil CreateVS-P2-direita: nome=Shadow avatar=avatar_hero skeletonCatalogo=Skeleton.
+12-01 17:36:27.238 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Skeleton id=Skeleton item=0x7bc790cab000 resolver=item-manager.
+12-01 17:36:27.238 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Armor id=ARMOR_LEATHER item=0x7bc770cf7540 resolver=item-manager.
+12-01 17:36:27.238 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Helm id=HELM_KENDO_MASK item=0x7bc7711c9540 resolver=item-manager.
+12-01 17:36:27.238 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Weapon id=WEAPON_KATANA item=0x7bc757181a80 resolver=item-manager.
+12-01 17:36:27.238 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Ranged id=NoRanged item=0x7bc756cd7000 resolver=item-manager.
+12-01 17:36:27.238 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Magic id=NoMagic item=0x7bc750c7f000 resolver=item-manager.
+12-01 17:36:27.238 I/SF2LAN-NATIVE( 5595): Perfil CreateVS-P2-direita: avatar=1 itens=6/6 nivel=52.
+12-01 17:36:27.238 I/SF2LAN-NATIVE( 5595): Perfil CreateVS-P2-direita: encantamentos removidos weapon=0 armor=0 helm=0 ok=1.
+12-01 17:36:27.238 I/SF2LAN-NATIVE( 5595): PreFight.CreateVS LAN: round=0 playerOriginal=0x7bc70290b000 playerShadow=0x7bc747a41960 opponentShadow=0x7bc73e8e5960 adversariosSubstituidos=1 role=1.
+12-01 17:36:27.382 I/SF2LAN-NATIVE( 5595): Perfil perfil-aleatorio-LAN: nome=Shadow avatar=avatar_hero skeletonCatalogo=Skeleton.
+12-01 17:36:27.382 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Skeleton id=Skeleton item=0x7bc790cab000 resolver=item-manager.
+12-01 17:36:27.382 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Armor id=ARMOR_LEATHER item=0x7bc770cf7540 resolver=item-manager.
+12-01 17:36:27.382 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Helm id=HELM_KENDO_MASK item=0x7bc7711c9540 resolver=item-manager.
+12-01 17:36:27.382 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Weapon id=WEAPON_KATANA item=0x7bc757181a80 resolver=item-manager.
+12-01 17:36:27.382 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Ranged id=NoRanged item=0x7bc756cd7000 resolver=item-manager.
+12-01 17:36:27.382 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Magic id=NoMagic item=0x7bc750c7f000 resolver=item-manager.
+12-01 17:36:27.382 I/SF2LAN-NATIVE( 5595): Perfil perfil-aleatorio-LAN: avatar=1 itens=6/6 nivel=52.
+12-01 17:36:27.382 I/SF2LAN-NATIVE( 5595): Perfil perfil-aleatorio-LAN: encantamentos removidos weapon=0 armor=0 helm=0 ok=1.
+12-01 17:36:27.382 I/SF2LAN-NATIVE( 5595): Fabrica RANDOM_EQUIPMENT substituida pelo loadout LAN remoto: source=0x7bc701d59c80 clone=0x7bc73e8e5320.
+12-01 17:36:27.382 I/SF2LAN-NATIVE( 5595): Perfil getter virtual: profile=0x7bc73e8e5320 slot=Weapon fallback= original=0x7bc757181a80 retorno=0x7bc757181a80 override=1.
+12-01 17:36:27.396 I/SF2LAN-NATIVE( 5595): Autoridade espacial ignorada #1: fight=0x7bc7488f8000 role=1 received=0 age=1796157387396ms.
+12-01 17:36:27.397 I/SF2LAN-NATIVE( 5595): Autoridade espacial ignorada #2: fight=0x7bc7488f8000 role=1 received=0 age=1796157387397ms.
+12-01 17:36:27.398 I/SF2LAN-NATIVE( 5595): LAN local marker: role=1 side=left originalX=-99.83 localX=-99.83 y=-186.00.
+12-01 17:36:27.399 I/SF2LAN-NATIVE( 5595): Autoridade espacial ignorada #3: fight=0x7bc7488f8000 role=1 received=0 age=1796157387399ms.
+12-01 17:36:27.399 I/SF2LAN-NATIVE( 5595): Autoridade espacial ignorada #4: fight=0x7bc7488f8000 role=1 received=0 age=1796157387399ms.
+12-01 17:36:27.442 I/SF2LAN-NATIVE( 5595): Sincronismo espacial dividido: geracao=1 role=1 indiceRemoto=1 local=(1067.85,-113.94,15.23).
+12-01 17:36:27.443 I/SF2LAN-NATIVE( 5595): Autoridade espacial escrita #1: fighter=0x7bc739da6540 target=(1067.85,-113.94,15.23) readback=(1067.85,-113.94,15.23).
+12-01 17:36:27.443 I/SF2LAN-NATIVE( 5595): No espacial autoritativo #1: fight=0x7bc7488f8000 node=0x7bc7705f0270.
+12-01 17:36:27.459 I/SF2LAN-NATIVE( 5595): Autoridade espacial escrita #2: fighter=0x7bc739da6540 target=(1067.85,-113.94,15.23) readback=(1067.85,-113.94,15.23).
+12-01 17:36:27.459 I/SF2LAN-NATIVE( 5595): No espacial autoritativo #2: fight=0x7bc7488f8000 node=0x7bc7341b4b60.
+12-01 17:36:27.460 I/SF2LAN-NATIVE( 5595): Autoridade espacial escrita #3: fighter=0x7bc739da6540 target=(1067.85,-113.94,15.23) readback=(1067.85,-113.94,15.23).
+12-01 17:36:27.460 I/SF2LAN-NATIVE( 5595): No espacial autoritativo #3: fight=0x7bc7488f8000 node=0x7bc7705f0270.
+12-01 17:36:27.476 I/SF2LAN-NATIVE( 5595): Autoridade espacial escrita #4: fighter=0x7bc739da6540 target=(1067.85,-113.94,15.23) readback=(1067.85,-113.94,15.23).
+12-01 17:36:27.476 I/SF2LAN-NATIVE( 5595): No espacial autoritativo #4: fight=0x7bc7488f8000 node=0x7bc7341b4b60.
+12-01 17:36:28.911 I/SF2LAN-NATIVE( 5595): Planejador remoto inicializado e cancelado somente para liberar a intro: planner=0x7bc7016ebc60 opponent=0x7bc7704f9540; selecao autonoma bloqueada.
+12-01 17:36:28.911 I/SF2LAN-NATIVE( 5595): IA LAN suprimida #1: lado=remoto fighter=0x7bc739da6540 profile=0x7bc701d59c80 animation=0x7bc74fafdd80.
+12-01 17:36:28.913 I/SF2LAN-NATIVE( 5595): IA LAN suprimida #2: lado=local fighter=0x7bc7704f9540 profile=0x7bc70290b000 animation=0x7bc74fb87c00.
+12-01 17:36:28.917 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=1 tick=101 name=KnivesStartStance-Left animation=knives_stance.bytes.
+12-01 17:36:28.917 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=1 tick=101 name=KatanaStartStance-Right animation=katana_stance.bytes.
+12-01 17:36:30.326 I/SF2LAN-NATIVE( 5595): IA LAN suprimida #3: lado=local fighter=0x7bc7704f9540 profile=0x7bc70290b000 animation=0x7bc7511f5180.
+12-01 17:36:30.327 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=2 tick=186 name=KatanaStartStanceIdle animation=katana_stance_idle.bytes.
+12-01 17:36:30.526 I/SF2LAN-NATIVE( 5595): IA LAN suprimida #4: lado=remoto fighter=0x7bc739da6540 profile=0x7bc701d59c80 animation=0x7bc7511f5900.
+12-01 17:36:30.528 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=2 tick=198 name=KnivesStartStanceIdle animation=knives_stance_idle.bytes.
+12-01 17:36:32.243 I/SF2LAN-NATIVE( 5595): IA LAN suprimida #5: lado=local fighter=0x7bc7704f9540 profile=0x7bc70290b000 animation=0x7bc7511f5180.
+12-01 17:36:32.276 I/SF2LAN-NATIVE( 5595): IA LAN suprimida #6: lado=local fighter=0x7bc7704f9540 profile=0x7bc70290b000 animation=0x7bc7511f5180.
+12-01 17:36:32.276 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=1 sourceTick=301 localTick=303 name=KatanaStartStanceIdle.
+12-01 17:36:33.142 I/SF2LAN-NATIVE( 5595): IA LAN suprimida #7: lado=remoto fighter=0x7bc739da6540 profile=0x7bc701d59c80 animation=0x7bc7511f5900.
+12-01 17:36:33.142 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=1 tick=355 name=KnivesStartStanceIdle args=1/1/0/-1.
+12-01 17:36:34.226 I/SF2LAN-NATIVE( 5595): IA LAN suprimida #8: lado=local fighter=0x7bc7704f9540 profile=0x7bc70290b000 animation=0x7bc7511f5180.
+12-01 17:36:34.226 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=2 sourceTick=416 localTick=420 name=KatanaStartStanceIdle.
+12-01 17:36:35.760 I/SF2LAN-NATIVE( 5595): IA LAN suprimida #9: lado=remoto fighter=0x7bc739da6540 profile=0x7bc701d59c80 animation=0x7bc7511f5900.
+12-01 17:36:35.761 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=2 tick=512 name=KnivesStartStanceIdle args=1/1/0/-1.
+12-01 17:36:36.126 I/SF2LAN-NATIVE( 5595): IA LAN suprimida #10: lado=local fighter=0x7bc7704f9540 profile=0x7bc70290b000 animation=0x7bc7511f5180.
+12-01 17:36:36.126 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=3 sourceTick=531 localTick=534 name=KatanaStartStanceIdle.
+12-01 17:36:37.243 I/SF2LAN-NATIVE( 5595): LAN local marker: role=1 side=left originalX=-188.49 localX=-188.49 y=-186.00.
+12-01 17:36:38.042 I/SF2LAN-NATIVE( 5595): IA LAN suprimida #11: lado=local fighter=0x7bc7704f9540 profile=0x7bc70290b000 animation=0x7bc7511f5180.
+12-01 17:36:38.042 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=4 sourceTick=646 localTick=649 name=KatanaStartStanceIdle.
+12-01 17:36:38.375 I/SF2LAN-NATIVE( 5595): IA LAN suprimida #12: lado=remoto fighter=0x7bc739da6540 profile=0x7bc701d59c80 animation=0x7bc7511f5900.
+12-01 17:36:38.376 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=3 tick=669 name=KnivesStartStanceIdle args=1/1/0/-1.
+12-01 17:36:39.942 I/SF2LAN-NATIVE( 5595): IA LAN suprimida #13: lado=local fighter=0x7bc7704f9540 profile=0x7bc70290b000 animation=0x7bc7511f5180.
+12-01 17:36:39.942 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=5 sourceTick=761 localTick=763 name=KatanaStartStanceIdle.
+12-01 17:36:40.992 I/SF2LAN-NATIVE( 5595): IA LAN suprimida #14: lado=remoto fighter=0x7bc739da6540 profile=0x7bc701d59c80 animation=0x7bc7511f5900.
+12-01 17:36:40.992 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=4 tick=826 name=KnivesStartStanceIdle args=1/1/0/-1.
+12-01 17:36:41.909 I/SF2LAN-NATIVE( 5595): IA LAN suprimida #15: lado=local fighter=0x7bc7704f9540 profile=0x7bc70290b000 animation=0x7bc7511f5180.
+12-01 17:36:41.910 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=6 sourceTick=876 localTick=881 name=KatanaStartStanceIdle.
+12-01 17:36:43.609 I/SF2LAN-NATIVE( 5595): IA LAN suprimida #16: lado=remoto fighter=0x7bc739da6540 profile=0x7bc701d59c80 animation=0x7bc7511f5900.
+12-01 17:36:43.609 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=5 tick=983 name=KnivesStartStanceIdle args=1/1/0/-1.
+12-01 17:36:43.776 I/SF2LAN-NATIVE( 5595): IA LAN suprimida #17: lado=local fighter=0x7bc7704f9540 profile=0x7bc70290b000 animation=0x7bc7511f5180.
+12-01 17:36:43.776 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=7 sourceTick=991 localTick=993 name=KatanaStartStanceIdle.
+12-01 17:36:45.709 I/SF2LAN-NATIVE( 5595): IA LAN suprimida #18: lado=local fighter=0x7bc7704f9540 profile=0x7bc70290b000 animation=0x7bc7511f5180.
+12-01 17:36:45.709 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=8 sourceTick=1106 localTick=1109 name=KatanaStartStanceIdle.
+12-01 17:36:46.226 I/SF2LAN-NATIVE( 5595): IA LAN suprimida #19: lado=remoto fighter=0x7bc739da6540 profile=0x7bc701d59c80 animation=0x7bc7511f5900.
+12-01 17:36:46.226 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=6 tick=1140 name=KnivesStartStanceIdle args=1/1/0/-1.
+12-01 17:36:47.243 I/SF2LAN-NATIVE( 5595): LAN local marker: role=1 side=left originalX=-185.41 localX=-185.41 y=-186.00.
+12-01 17:36:47.626 I/SF2LAN-NATIVE( 5595): IA LAN suprimida #20: lado=local fighter=0x7bc7704f9540 profile=0x7bc70290b000 animation=0x7bc7511f5180.
+12-01 17:36:47.626 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=9 sourceTick=1221 localTick=1224 name=KatanaStartStanceIdle.
+12-01 17:36:48.842 I/SF2LAN-NATIVE( 5595): IA LAN: limite diagnostico de 20 eventos atingido.
+12-01 17:36:48.842 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=7 tick=1297 name=KnivesStartStanceIdle args=1/1/0/-1.
+12-01 17:36:49.526 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=10 sourceTick=1336 localTick=1338 name=KatanaStartStanceIdle.
+12-01 17:36:51.442 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=11 sourceTick=1451 localTick=1453 name=KatanaStartStanceIdle.
+12-01 17:36:51.459 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=8 tick=1454 name=KnivesStartStanceIdle args=1/1/0/-1.
+12-01 17:36:53.392 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=12 sourceTick=1566 localTick=1570 name=KatanaStartStanceIdle.
+12-01 17:36:54.076 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=9 tick=1611 name=KnivesStartStanceIdle args=1/1/0/-1.
+12-01 17:36:55.276 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=13 sourceTick=1681 localTick=1683 name=KatanaStartStanceIdle.
+12-01 17:36:56.692 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=10 tick=1768 name=KnivesStartStanceIdle args=1/1/0/-1.
+12-01 17:36:57.226 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=14 sourceTick=1796 localTick=1800 name=KatanaStartStanceIdle.
+12-01 17:36:57.243 I/SF2LAN-NATIVE( 5595): LAN local marker: role=1 side=left originalX=-183.28 localX=-183.28 y=-186.00.
+12-01 17:36:59.109 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=15 sourceTick=1911 localTick=1913 name=KatanaStartStanceIdle.
+12-01 17:36:59.309 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=11 tick=1925 name=KnivesStartStanceIdle args=1/1/0/-1.
+12-01 17:37:01.026 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=16 sourceTick=2026 localTick=2028 name=KatanaStartStanceIdle.
+12-01 17:37:01.926 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=12 tick=2082 name=KnivesStartStanceIdle args=1/1/0/-1.
+12-01 17:37:02.976 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=17 sourceTick=2141 localTick=2145 name=KatanaStartStanceIdle.
+12-01 17:37:04.542 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=13 tick=2239 name=KnivesStartStanceIdle args=1/1/0/-1.
+12-01 17:37:04.863 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=18 sourceTick=2256 localTick=2258 name=KatanaStartStanceIdle.
+12-01 17:37:06.809 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=19 sourceTick=2371 localTick=2375 name=KatanaStartStanceIdle.
+12-01 17:37:07.159 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=14 tick=2396 name=KnivesStartStanceIdle args=1/1/0/-1.
+12-01 17:37:07.243 I/SF2LAN-NATIVE( 5595): LAN local marker: role=1 side=left originalX=-185.44 localX=-185.44 y=-186.00.
+12-01 17:37:08.709 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=20 sourceTick=2486 localTick=2489 name=KatanaStartStanceIdle.
+12-01 17:37:09.776 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=15 tick=2553 name=KnivesStartStanceIdle args=1/1/0/-1.
+12-01 17:37:10.609 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=21 sourceTick=2601 localTick=2603 name=KatanaStartStanceIdle.
+12-01 17:37:12.392 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=16 tick=2710 name=KnivesStartStanceIdle args=1/1/0/-1.
+12-01 17:37:12.542 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=22 sourceTick=2716 localTick=2719 name=KatanaStartStanceIdle.
+12-01 17:37:14.442 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=23 sourceTick=2831 localTick=2833 name=KatanaStartStanceIdle.
+12-01 17:37:15.009 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=17 tick=2867 name=KnivesStartStanceIdle args=1/1/0/-1.
+12-01 17:37:16.376 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=24 sourceTick=2946 localTick=2949 name=KatanaStartStanceIdle.
+12-01 17:37:17.243 I/SF2LAN-NATIVE( 5595): LAN local marker: role=1 side=left originalX=-188.81 localX=-188.81 y=-186.00.
+12-01 17:37:17.626 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=18 tick=3024 name=KnivesStartStanceIdle args=1/1/0/-1.
+12-01 17:37:18.276 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=25 sourceTick=3061 localTick=3063 name=KatanaStartStanceIdle.
+12-01 17:37:19.228 I/SF2LAN-NATIVE( 5595): Fight input source #1: remote=0 pressed=0 control=0 index=0 input=0x7bc74853f060 fight=0x7bc7488f8000.
+12-01 17:37:19.228 I/SF2LAN-NATIVE( 5595): Input route #1: control=0 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:19.228 I/SF2LAN-NATIVE( 5595): Fight input source #2: remote=0 pressed=1 control=3 index=0 input=0x7bc74853f040 fight=0x7bc7488f8000.
+12-01 17:37:19.228 I/SF2LAN-NATIVE( 5595): Input route #2: control=3 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:19.228 I/SF2LAN-NATIVE( 5595): Controller activate enter #1: control=3 controller=0x7bc7517f4e60 local=1 remote=0 active=0 queue=0x7bc77269b600.
+12-01 17:37:19.228 I/SF2LAN-NATIVE( 5595): Fighter action event #1: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=1/1/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:19.228 I/SF2LAN-NATIVE( 5595): Controller activate #1: control=3 controller=0x7bc7517f4e60 local=1 remote=0 active=0->1 queue=0x7bc77269b600->0x7bc77269b600.
+12-01 17:37:19.245 I/SF2LAN-NATIVE( 5595): Fight input source #3: remote=0 pressed=1 control=3 index=0 input=0x7bc748550b00 fight=0x7bc7488f8000.
+12-01 17:37:19.245 I/SF2LAN-NATIVE( 5595): Input route #3: control=3 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:19.245 I/SF2LAN-NATIVE( 5595): Controller activate enter #2: control=3 controller=0x7bc7517f4e60 local=1 remote=0 active=1 queue=0x7bc77269b600.
+12-01 17:37:19.245 I/SF2LAN-NATIVE( 5595): Controller activate #2: control=3 controller=0x7bc7517f4e60 local=1 remote=0 active=1->1 queue=0x7bc77269b600->0x7bc77269b600.
+12-01 17:37:19.259 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=19 tick=3122 name=StepForward args=1/1/0/-1.
+12-01 17:37:19.261 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=3 tick=3122 name=StepForward animation=step_forward.bytes.
+12-01 17:37:19.262 I/SF2LAN-NATIVE( 5595): Fight input source #4: remote=0 pressed=0 control=3 index=0 input=0x7bc748550a60 fight=0x7bc7488f8000.
+12-01 17:37:19.262 I/SF2LAN-NATIVE( 5595): Input route #4: control=3 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:19.744 I/SF2LAN-NATIVE( 5595): Fight input source #5: remote=0 pressed=0 control=0 index=0 input=0x7bc74857b780 fight=0x7bc7488f8000.
+12-01 17:37:19.744 I/SF2LAN-NATIVE( 5595): Input route #5: control=0 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:19.744 I/SF2LAN-NATIVE( 5595): Fight input source #6: remote=0 pressed=1 control=3 index=0 input=0x7bc74857b760 fight=0x7bc7488f8000.
+12-01 17:37:19.744 I/SF2LAN-NATIVE( 5595): Input route #6: control=3 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:19.744 I/SF2LAN-NATIVE( 5595): Controller activate enter #3: control=3 controller=0x7bc7517f4e60 local=1 remote=0 active=0 queue=0x7bc77269b600.
+12-01 17:37:19.744 I/SF2LAN-NATIVE( 5595): Fighter action event #2: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=1/1/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:19.744 I/SF2LAN-NATIVE( 5595): Controller activate #3: control=3 controller=0x7bc7517f4e60 local=1 remote=0 active=0->1 queue=0x7bc77269b600->0x7bc77269b600.
+12-01 17:37:19.761 I/SF2LAN-NATIVE( 5595): Fight input source #7: remote=0 pressed=1 control=3 index=0 input=0x7bc7485b8ee0 fight=0x7bc7488f8000.
+12-01 17:37:19.761 I/SF2LAN-NATIVE( 5595): Input route #7: control=3 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:19.761 I/SF2LAN-NATIVE( 5595): Controller activate enter #4: control=3 controller=0x7bc7517f4e60 local=1 remote=0 active=1 queue=0x7bc77269b600.
+12-01 17:37:19.761 I/SF2LAN-NATIVE( 5595): Controller activate #4: control=3 controller=0x7bc7517f4e60 local=1 remote=0 active=1->1 queue=0x7bc77269b600->0x7bc77269b600.
+12-01 17:37:19.777 I/SF2LAN-NATIVE( 5595): Fight input source #8: remote=0 pressed=1 control=3 index=0 input=0x7bc7485b8e00 fight=0x7bc7488f8000.
+12-01 17:37:19.777 I/SF2LAN-NATIVE( 5595): Input route #8: control=3 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:19.777 I/SF2LAN-NATIVE( 5595): Controller activate enter #5: control=3 controller=0x7bc7517f4e60 local=1 remote=0 active=1 queue=0x7bc77269b600.
+12-01 17:37:19.777 I/SF2LAN-NATIVE( 5595): Controller activate #5: control=3 controller=0x7bc7517f4e60 local=1 remote=0 active=1->1 queue=0x7bc77269b600->0x7bc77269b600.
+12-01 17:37:19.925 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=20 tick=3162 name=StepForward args=1/1/0/-1.
+12-01 17:37:20.194 I/SF2LAN-NATIVE( 5595): Fight input source #9: remote=0 pressed=0 control=3 index=0 input=0x7bc7485f6740 fight=0x7bc7488f8000.
+12-01 17:37:20.194 I/SF2LAN-NATIVE( 5595): Input route #9: control=3 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:20.226 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=26 sourceTick=3176 localTick=3180 name=KatanaStartStanceIdle.
+12-01 17:37:20.593 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=21 tick=3202 name=StanceIdle args=1/1/0/-1.
+12-01 17:37:20.594 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=4 tick=3202 name=StanceIdle animation=stance_idle.bytes.
+12-01 17:37:20.594 I/SF2LAN-NATIVE( 5595): Fight input source #10: remote=0 pressed=0 control=0 index=0 input=0x7bc74863b820 fight=0x7bc7488f8000.
+12-01 17:37:20.594 I/SF2LAN-NATIVE( 5595): Input route #10: control=0 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:20.594 I/SF2LAN-NATIVE( 5595): Fight input source #11: remote=0 pressed=1 control=7 index=0 input=0x7bc74863b800 fight=0x7bc7488f8000.
+12-01 17:37:20.594 I/SF2LAN-NATIVE( 5595): Input route #11: control=7 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:20.594 I/SF2LAN-NATIVE( 5595): Controller activate enter #6: control=7 controller=0x7bc7517f4e60 local=1 remote=0 active=0 queue=0x7bc77269b600.
+12-01 17:37:20.595 I/SF2LAN-NATIVE( 5595): Fighter action event #3: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=1/1/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:20.595 I/SF2LAN-NATIVE( 5595): Controller activate #6: control=7 controller=0x7bc7517f4e60 local=1 remote=0 active=0->1 queue=0x7bc77269b600->0x7bc77269b600.
+12-01 17:37:20.626 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=22 tick=3204 name=StepBack args=1/1/0/-1.
+12-01 17:37:20.627 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=5 tick=3204 name=StepBack animation=step_back.bytes.
+12-01 17:37:20.627 I/SF2LAN-NATIVE( 5595): Fight input source #12: remote=0 pressed=1 control=7 index=0 input=0x7bc74863b0c0 fight=0x7bc7488f8000.
+12-01 17:37:20.627 I/SF2LAN-NATIVE( 5595): Input route #12: control=7 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:20.628 I/SF2LAN-NATIVE( 5595): Controller activate enter #7: control=7 controller=0x7bc7517f4e60 local=1 remote=0 active=1 queue=0x7bc77269b600.
+12-01 17:37:20.628 I/SF2LAN-NATIVE( 5595): Controller activate #7: control=7 controller=0x7bc7517f4e60 local=1 remote=0 active=1->1 queue=0x7bc77269b600->0x7bc77269b600.
+12-01 17:37:20.644 I/SF2LAN-NATIVE( 5595): Fight input source #13: remote=0 pressed=1 control=7 index=0 input=0x7bc74863b020 fight=0x7bc7488f8000.
+12-01 17:37:20.644 I/SF2LAN-NATIVE( 5595): Input route #13: control=7 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:20.644 I/SF2LAN-NATIVE( 5595): Controller activate enter #8: control=7 controller=0x7bc7517f4e60 local=1 remote=0 active=1 queue=0x7bc77269b600.
+12-01 17:37:20.644 I/SF2LAN-NATIVE( 5595): Controller activate #8: control=7 controller=0x7bc7517f4e60 local=1 remote=0 active=1->1 queue=0x7bc77269b600->0x7bc77269b600.
+12-01 17:37:21.027 I/SF2LAN-NATIVE( 5595): Fight input source #14: remote=0 pressed=0 control=7 index=0 input=0x7bc7486a3ee0 fight=0x7bc7488f8000.
+12-01 17:37:21.027 I/SF2LAN-NATIVE( 5595): Input route #14: control=7 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:21.292 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=23 tick=3244 name=StanceIdle args=1/1/0/-1.
+12-01 17:37:21.293 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=6 tick=3244 name=StanceIdle animation=stance_idle.bytes.
+12-01 17:37:21.327 I/SF2LAN-NATIVE( 5595): Fight input source #15: remote=0 pressed=0 control=0 index=0 input=0x7bc7486a3140 fight=0x7bc7488f8000.
+12-01 17:37:21.327 I/SF2LAN-NATIVE( 5595): Input route #15: control=0 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:21.327 I/SF2LAN-NATIVE( 5595): Fight input source #16: remote=0 pressed=1 control=3 index=0 input=0x7bc7486a3100 fight=0x7bc7488f8000.
+12-01 17:37:21.327 I/SF2LAN-NATIVE( 5595): Input route #16: control=3 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:21.327 I/SF2LAN-NATIVE( 5595): Controller activate enter #9: control=3 controller=0x7bc7517f4e60 local=1 remote=0 active=0 queue=0x7bc77269b600.
+12-01 17:37:21.327 I/SF2LAN-NATIVE( 5595): Fighter action event #4: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=1/1/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:21.327 I/SF2LAN-NATIVE( 5595): Controller activate #9: control=3 controller=0x7bc7517f4e60 local=1 remote=0 active=0->1 queue=0x7bc77269b600->0x7bc77269b600.
+12-01 17:37:21.344 I/SF2LAN-NATIVE( 5595): Fight input source #17: remote=0 pressed=1 control=3 index=0 input=0x7bc7486e8900 fight=0x7bc7488f8000.
+12-01 17:37:21.344 I/SF2LAN-NATIVE( 5595): Input route #17: control=3 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:21.344 I/SF2LAN-NATIVE( 5595): Controller activate enter #10: control=3 controller=0x7bc7517f4e60 local=1 remote=0 active=1 queue=0x7bc77269b600.
+12-01 17:37:21.344 I/SF2LAN-NATIVE( 5595): Controller activate #10: control=3 controller=0x7bc7517f4e60 local=1 remote=0 active=1->1 queue=0x7bc77269b600->0x7bc77269b600.
+12-01 17:37:21.359 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=24 tick=3248 name=StepForward args=1/1/0/-1.
+12-01 17:37:21.360 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=7 tick=3248 name=StepForward animation=step_forward.bytes.
+12-01 17:37:21.361 I/SF2LAN-NATIVE( 5595): Fight input source #18: remote=0 pressed=1 control=3 index=0 input=0x7bc7486e8860 fight=0x7bc7488f8000.
+12-01 17:37:21.361 I/SF2LAN-NATIVE( 5595): Input route #18: control=3 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:21.361 I/SF2LAN-NATIVE( 5595): Controller activate enter #11: control=3 controller=0x7bc7517f4e60 local=1 remote=0 active=1 queue=0x7bc77269b600.
+12-01 17:37:21.361 I/SF2LAN-NATIVE( 5595): Controller activate #11: control=3 controller=0x7bc7517f4e60 local=1 remote=0 active=1->1 queue=0x7bc77269b600->0x7bc77269b600.
+12-01 17:37:21.494 I/SF2LAN-NATIVE( 5595): Fight input source #19: remote=0 pressed=1 control=9 index=0 input=0x7bc7486e8420 fight=0x7bc7488f8000.
+12-01 17:37:21.494 I/SF2LAN-NATIVE( 5595): Input route #19: control=9 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:21.494 I/SF2LAN-NATIVE( 5595): Controller activate enter #12: control=9 controller=0x7bc7517f4e60 local=1 remote=0 active=0 queue=0x7bc77269b600.
+12-01 17:37:21.495 I/SF2LAN-NATIVE( 5595): Fighter action event #5: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=2/2/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:21.495 I/SF2LAN-NATIVE( 5595): Controller activate #12: control=9 controller=0x7bc7517f4e60 local=1 remote=0 active=0->1 queue=0x7bc77269b600->0x7bc77269b600.
+12-01 17:37:21.525 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=25 tick=3258 name=KnivesHeavySlash args=1/1/0/-1.
+12-01 17:37:21.526 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=8 tick=3258 name=KnivesHeavySlash animation=knives_heavy_slash.bytes.
+12-01 17:37:21.628 I/SF2LAN-NATIVE( 5595): Fight input source #20: remote=0 pressed=0 control=9 index=0 input=0x7bc74875bfc0 fight=0x7bc7488f8000.
+12-01 17:37:21.629 I/SF2LAN-NATIVE( 5595): Input route #20: control=9 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:21.711 I/SF2LAN-NATIVE( 5595): Fight input source #21: remote=0 pressed=0 control=3 index=0 input=0x7bc74875bb20 fight=0x7bc7488f8000.
+12-01 17:37:21.711 I/SF2LAN-NATIVE( 5595): Input route #21: control=3 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:22.009 I/SF2LAN-NATIVE( 5595): Autoridade de combate #1: fighter=0x7bc739da6540 acao=damage= dano=0.0000 rounds=0.
+12-01 17:37:22.109 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=27 sourceTick=3290 localTick=3293 name=HighBlock.
+12-01 17:37:22.110 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=3 tick=3293 name=HighBlock animation=high_block.bytes.
+12-01 17:37:22.544 I/SF2LAN-NATIVE( 5595): Fight input source #22: remote=0 pressed=0 control=0 index=0 input=0x7bc7487cff20 fight=0x7bc7488f8000.
+12-01 17:37:22.544 I/SF2LAN-NATIVE( 5595): Input route #22: control=0 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:22.544 I/SF2LAN-NATIVE( 5595): Fight input source #23: remote=0 pressed=1 control=7 index=0 input=0x7bc7487cff00 fight=0x7bc7488f8000.
+12-01 17:37:22.544 I/SF2LAN-NATIVE( 5595): Input route #23: control=7 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:22.544 I/SF2LAN-NATIVE( 5595): Fighter action event #6: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=1/1/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:22.544 I/SF2LAN-NATIVE( 5595): Controller activate: limite geral de 12 eventos atingido; diagnostico remoto continua ativo.
+12-01 17:37:22.560 I/SF2LAN-NATIVE( 5595): Fight input source #24: remote=0 pressed=1 control=7 index=0 input=0x7bc7487cf8e0 fight=0x7bc7488f8000.
+12-01 17:37:22.560 I/SF2LAN-NATIVE( 5595): Input route #24: control=7 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:22.576 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=26 tick=3321 name=StepBack args=1/1/0/-1.
+12-01 17:37:22.577 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=9 tick=3321 name=StepBack animation=step_back.bytes.
+12-01 17:37:22.577 I/SF2LAN-NATIVE( 5595): Fight input source #25: remote=0 pressed=1 control=7 index=0 input=0x7bc7487cf840 fight=0x7bc7488f8000.
+12-01 17:37:22.577 I/SF2LAN-NATIVE( 5595): Input route #25: control=7 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:22.578 I/SF2LAN-NATIVE( 5595): Fight input source #26: remote=0 pressed=1 control=9 index=0 input=0x7bc7487cf800 fight=0x7bc7488f8000.
+12-01 17:37:22.578 I/SF2LAN-NATIVE( 5595): Input route #26: control=9 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:22.578 I/SF2LAN-NATIVE( 5595): Fighter action event #7: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=2/2/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:22.609 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=27 tick=3323 name=KnivesSpinningSlash args=1/1/0/-1.
+12-01 17:37:22.610 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=10 tick=3323 name=KnivesSpinningSlash animation=knives_spinning_slash.bytes.
+12-01 17:37:22.660 I/SF2LAN-NATIVE( 5595): Fight input source #27: remote=0 pressed=0 control=9 index=0 input=0x7bc7487f2500 fight=0x7bc7488f8000.
+12-01 17:37:22.660 I/SF2LAN-NATIVE( 5595): Input route #27: control=9 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:22.744 I/SF2LAN-NATIVE( 5595): Fight input source #28: remote=0 pressed=1 control=9 index=0 input=0x7bc74800be80 fight=0x7bc7488f8000.
+12-01 17:37:22.744 I/SF2LAN-NATIVE( 5595): Input route #28: control=9 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:22.744 I/SF2LAN-NATIVE( 5595): Fighter action event #8: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=2/2/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:22.843 I/SF2LAN-NATIVE( 5595): Fight input source #29: remote=0 pressed=0 control=9 index=0 input=0x7bc748069800 fight=0x7bc7488f8000.
+12-01 17:37:22.844 I/SF2LAN-NATIVE( 5595): Input route #29: control=9 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:22.876 I/SF2LAN-NATIVE( 5595): Autoridade de combate #2: fighter=0x7bc739da6540 acao=damage= dano=0.0000 rounds=0.
+12-01 17:37:22.892 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=28 sourceTick=3339 localTick=3340 name=KatanaTransition.
+12-01 17:37:22.894 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=4 tick=3340 name=KatanaTransition animation=katana_transition.bytes.
+12-01 17:37:23.009 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=29 sourceTick=3343 localTick=3347 name=SpinningHit.
+12-01 17:37:23.010 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=5 tick=3347 name=SpinningHit animation=spinning_hit.bytes.
+12-01 17:37:23.293 I/SF2LAN-NATIVE( 5595): Fight input source #30: remote=0 pressed=0 control=7 index=0 input=0x7bc7480ac6e0 fight=0x7bc7488f8000.
+12-01 17:37:23.294 I/SF2LAN-NATIVE( 5595): Input route #30: control=7 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:23.327 I/SF2LAN-NATIVE( 5595): Fight input source #31: remote=0 pressed=0 control=0 index=0 input=0x7bc7480ac5a0 fight=0x7bc7488f8000.
+12-01 17:37:23.327 I/SF2LAN-NATIVE( 5595): Input route #31: control=0 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:23.327 I/SF2LAN-NATIVE( 5595): Fight input source #32: remote=0 pressed=1 control=3 index=0 input=0x7bc7480ac580 fight=0x7bc7488f8000.
+12-01 17:37:23.327 I/SF2LAN-NATIVE( 5595): Input route #32: control=3 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:23.327 I/SF2LAN-NATIVE( 5595): Fighter action event #9: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=1/1/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:23.359 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=28 tick=3368 name=StepForward args=1/1/0/-1.
+12-01 17:37:23.360 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=11 tick=3368 name=StepForward animation=step_forward.bytes.
+12-01 17:37:23.394 I/SF2LAN-NATIVE( 5595): Fight input source #33: remote=0 pressed=0 control=3 index=0 input=0x7bc7480d6e00 fight=0x7bc7488f8000.
+12-01 17:37:23.394 I/SF2LAN-NATIVE( 5595): Input route #33: control=3 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:24.026 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=29 tick=3408 name=StanceIdle args=1/1/0/-1.
+12-01 17:37:24.027 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=12 tick=3408 name=StanceIdle animation=stance_idle.bytes.
+12-01 17:37:24.092 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=30 sourceTick=3410 localTick=3412 name=KatanaTransition.
+12-01 17:37:24.093 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=6 tick=3412 name=KatanaTransition animation=katana_transition.bytes.
+12-01 17:37:24.260 I/SF2LAN-NATIVE( 5595): Fight input source #34: remote=0 pressed=1 control=9 index=0 input=0x7bc7480f7040 fight=0x7bc7488f8000.
+12-01 17:37:24.260 I/SF2LAN-NATIVE( 5595): Input route #34: control=9 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:24.260 I/SF2LAN-NATIVE( 5595): Fighter action event #10: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=1/1/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:24.292 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=30 tick=3424 name=KnivesSlash args=1/1/0/-1.
+12-01 17:37:24.294 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=13 tick=3424 name=KnivesSlash animation=knives_slash.bytes.
+12-01 17:37:24.310 I/SF2LAN-NATIVE( 5595): Fight input source #35: remote=0 pressed=0 control=0 index=0 input=0x7bc748117940 fight=0x7bc7488f8000.
+12-01 17:37:24.310 I/SF2LAN-NATIVE( 5595): Input route #35: control=0 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:24.310 I/SF2LAN-NATIVE( 5595): Fight input source #36: remote=0 pressed=1 control=7 index=0 input=0x7bc748117920 fight=0x7bc7488f8000.
+12-01 17:37:24.310 I/SF2LAN-NATIVE( 5595): Input route #36: control=7 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:24.310 I/SF2LAN-NATIVE( 5595): Fighter action event #11: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=2/2/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:24.327 I/SF2LAN-NATIVE( 5595): Fight input source #37: remote=0 pressed=1 control=7 index=0 input=0x7bc748169aa0 fight=0x7bc7488f8000.
+12-01 17:37:24.327 I/SF2LAN-NATIVE( 5595): Input route #37: control=7 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:24.344 I/SF2LAN-NATIVE( 5595): Fight input source #38: remote=0 pressed=1 control=7 index=0 input=0x7bc748169a00 fight=0x7bc7488f8000.
+12-01 17:37:24.344 I/SF2LAN-NATIVE( 5595): Input route #38: control=7 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:24.359 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=31 sourceTick=3426 localTick=3428 name=KatanaIdle.
+12-01 17:37:24.360 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=7 tick=3428 name=KatanaIdle animation=katana_idle.bytes.
+12-01 17:37:24.360 I/SF2LAN-NATIVE( 5595): Fight input source #39: remote=0 pressed=0 control=9 index=0 input=0x7bc748169900 fight=0x7bc7488f8000.
+12-01 17:37:24.360 I/SF2LAN-NATIVE( 5595): Input route #39: control=9 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:24.626 I/SF2LAN-NATIVE( 5595): Autoridade de combate #3: fighter=0x7bc739da6540 acao=damage= dano=0.0000 rounds=0.
+12-01 17:37:24.709 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=32 sourceTick=3447 localTick=3449 name=HighBlock.
+12-01 17:37:24.710 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=8 tick=3449 name=HighBlock animation=high_block.bytes.
+12-01 17:37:25.093 I/SF2LAN-NATIVE( 5595): Fight input source #40: remote=0 pressed=1 control=9 index=0 input=0x7bc74818a800 fight=0x7bc7488f8000.
+12-01 17:37:25.093 I/SF2LAN-NATIVE( 5595): Input route #40: control=9 index=0 fighter=0x7bc7704f9540 stage=2 enabled=1 controller=0x7bc7517f4e60 active=-1.
+12-01 17:37:25.094 I/SF2LAN-NATIVE( 5595): Fighter action event #12: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=1/2/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:25.176 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=31 tick=3477 name=KnivesSpinningSlash args=1/1/0/-1.
+12-01 17:37:25.177 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=14 tick=3477 name=KnivesSpinningSlash animation=knives_spinning_slash.bytes.
+12-01 17:37:25.193 I/SF2LAN-NATIVE( 5595): Fight input source #41: remote=0 pressed=0 control=9 index=0 input=0x7bc7481b0800 fight=0x7bc7488f8000.
+12-01 17:37:25.193 I/SF2LAN-NATIVE( 5595): Input route: limite diagnostico de 40 eventos atingido.
+12-01 17:37:25.442 I/SF2LAN-NATIVE( 5595): Autoridade de combate #4: fighter=0x7bc739da6540 acao=damage= dano=0.0000 rounds=0.
+12-01 17:37:25.542 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=33 sourceTick=3496 localTick=3499 name=KatanaTransition.
+12-01 17:37:25.543 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=9 tick=3499 name=KatanaTransition animation=katana_transition.bytes.
+12-01 17:37:25.642 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=34 sourceTick=3497 localTick=3505 name=SpinningHit.
+12-01 17:37:25.643 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=10 tick=3505 name=SpinningHit animation=spinning_hit.bytes.
+12-01 17:37:25.744 I/SF2LAN-NATIVE( 5595): Fight input source #42: remote=0 pressed=0 control=7 index=0 input=0x7bc7481db160 fight=0x7bc7488f8000.
+12-01 17:37:26.142 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=32 tick=3535 name=StanceIdle args=1/1/0/-1.
+12-01 17:37:26.144 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=15 tick=3535 name=StanceIdle animation=stance_idle.bytes.
+12-01 17:37:26.443 I/SF2LAN-NATIVE( 5595): Fight input source #43: remote=0 pressed=0 control=0 index=0 input=0x7bc74823fa40 fight=0x7bc7488f8000.
+12-01 17:37:26.444 I/SF2LAN-NATIVE( 5595): Fight input source #44: remote=0 pressed=1 control=3 index=0 input=0x7bc74823fa20 fight=0x7bc7488f8000.
+12-01 17:37:26.444 I/SF2LAN-NATIVE( 5595): Fighter action event #13: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=1/1/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:26.460 I/SF2LAN-NATIVE( 5595): Fight input source #45: remote=0 pressed=1 control=3 index=0 input=0x7bc74823f4c0 fight=0x7bc7488f8000.
+12-01 17:37:26.476 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=33 tick=3555 name=StepForward args=1/1/0/-1.
+12-01 17:37:26.477 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=16 tick=3555 name=StepForward animation=step_forward.bytes.
+12-01 17:37:26.477 I/SF2LAN-NATIVE( 5595): Fight input source #46: remote=0 pressed=1 control=3 index=0 input=0x7bc74823f400 fight=0x7bc7488f8000.
+12-01 17:37:26.659 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=35 sourceTick=3564 localTick=3566 name=KatanaTransition.
+12-01 17:37:26.660 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=11 tick=3566 name=KatanaTransition animation=katana_transition.bytes.
+12-01 17:37:26.877 I/SF2LAN-NATIVE( 5595): Fight input source #47: remote=0 pressed=0 control=3 index=0 input=0x7bc74828f500 fight=0x7bc7488f8000.
+12-01 17:37:26.909 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=36 sourceTick=3580 localTick=3581 name=KatanaIdle.
+12-01 17:37:26.911 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=12 tick=3581 name=KatanaIdle animation=katana_idle.bytes.
+12-01 17:37:26.993 I/SF2LAN-NATIVE( 5595): Fight input source #48: remote=0 pressed=0 control=0 index=0 input=0x7bc74828f040 fight=0x7bc7488f8000.
+12-01 17:37:26.993 I/SF2LAN-NATIVE( 5595): Fight input source #49: remote=0 pressed=1 control=7 index=0 input=0x7bc74828f020 fight=0x7bc7488f8000.
+12-01 17:37:26.993 I/SF2LAN-NATIVE( 5595): Fighter action event #14: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=1/1/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:27.010 I/SF2LAN-NATIVE( 5595): Fight input source #50: remote=0 pressed=1 control=7 index=0 input=0x7bc7482beb20 fight=0x7bc7488f8000.
+12-01 17:37:27.010 I/SF2LAN-NATIVE( 5595): Fight input source #51: remote=0 pressed=1 control=9 index=0 input=0x7bc7482beae0 fight=0x7bc7488f8000.
+12-01 17:37:27.010 I/SF2LAN-NATIVE( 5595): Fighter action event #15: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=2/2/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:27.027 I/SF2LAN-NATIVE( 5595): Fight input source #52: remote=0 pressed=1 control=7 index=0 input=0x7bc7482dd920 fight=0x7bc7488f8000.
+12-01 17:37:27.042 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=34 tick=3589 name=KnivesSpinningSlash args=1/1/0/-1.
+12-01 17:37:27.044 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=17 tick=3589 name=KnivesSpinningSlash animation=knives_spinning_slash.bytes.
+12-01 17:37:27.110 I/SF2LAN-NATIVE( 5595): Fight input source #53: remote=0 pressed=0 control=9 index=0 input=0x7bc7482dd660 fight=0x7bc7488f8000.
+12-01 17:37:27.227 I/SF2LAN-NATIVE( 5595): Fight input source #54: remote=0 pressed=1 control=9 index=0 input=0x7bc7482dd020 fight=0x7bc7488f8000.
+12-01 17:37:27.228 I/SF2LAN-NATIVE( 5595): Fighter action event #16: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=2/2/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:27.243 I/SF2LAN-NATIVE( 5595): LAN local marker: role=1 side=left originalX=-10.56 localX=-10.56 y=-186.00.
+12-01 17:37:27.328 I/SF2LAN-NATIVE( 5595): Fight input source #55: remote=0 pressed=0 control=9 index=0 input=0x7bc748343fa0 fight=0x7bc7488f8000.
+12-01 17:37:27.427 I/SF2LAN-NATIVE( 5595): Fight input source #56: remote=0 pressed=1 control=9 index=0 input=0x7bc748343ae0 fight=0x7bc7488f8000.
+12-01 17:37:27.427 I/SF2LAN-NATIVE( 5595): Fighter action event #17: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=2/2/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:27.543 I/SF2LAN-NATIVE( 5595): Fight input source #57: remote=0 pressed=0 control=9 index=0 input=0x7bc74835d4a0 fight=0x7bc7488f8000.
+12-01 17:37:27.677 I/SF2LAN-NATIVE( 5595): Fight input source #58: remote=0 pressed=1 control=9 index=0 input=0x7bc74838cf60 fight=0x7bc7488f8000.
+12-01 17:37:27.677 I/SF2LAN-NATIVE( 5595): Fighter action event #18: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=2/2/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:27.776 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=35 tick=3633 name=ThrowThroughTheBack args=1/1/0/-1.
+12-01 17:37:27.777 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=18 tick=3633 name=ThrowThroughTheBack animation=throw_through_the_back_a.bytes.
+12-01 17:37:27.777 I/SF2LAN-NATIVE( 5595): Fight input source #59: remote=0 pressed=0 control=9 index=0 input=0x7bc7483cea20 fight=0x7bc7488f8000.
+12-01 17:37:27.859 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=37 sourceTick=3635 localTick=3638 name=ThrowThroughTheBackV.
+12-01 17:37:27.860 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=13 tick=3638 name=ThrowThroughTheBackV animation=throw_through_the_back_v.bytes.
+12-01 17:37:27.861 I/SF2LAN-NATIVE( 5595): Fight input source #60: remote=0 pressed=1 control=9 index=0 input=0x7bc7483ce540 fight=0x7bc7488f8000.
+12-01 17:37:27.861 I/SF2LAN-NATIVE( 5595): Fighter action event #19: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=2/2/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:27.978 I/SF2LAN-NATIVE( 5595): Fight input source #61: remote=0 pressed=0 control=9 index=0 input=0x7bc7483ee080 fight=0x7bc7488f8000.
+12-01 17:37:28.992 I/SF2LAN-NATIVE( 5595): Autoridade de combate #5: fighter=0x7bc739da6540 acao=damage= dano=0.0000 rounds=0.
+12-01 17:37:29.175 I/SF2LAN-NATIVE( 5595): Frame pacing LAN: hold=1 local=3449 remoto=3440 lead=9.
+12-01 17:37:29.292 I/SF2LAN-NATIVE( 5595): Fight input source #62: remote=0 pressed=0 control=7 index=0 input=0x7bc747ca55c0 fight=0x7bc7488f8000.
+12-01 17:37:30.925 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=38 sourceTick=3819 localTick=3767 name=StandupAfterThrowFall.
+12-01 17:37:30.926 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=14 tick=3767 name=StandupAfterThrowFall animation=high_hit_fall.bytes.
+12-01 17:37:30.959 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=36 tick=3769 name=SetDirectionStanceIdle args=-1/1/0/-1.
+12-01 17:37:30.960 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=19 tick=3769 name=SetDirectionStanceIdle animation=stance_idle.bytes.
+12-01 17:37:31.411 I/SF2LAN-NATIVE( 5595): Fight input source #63: remote=0 pressed=0 control=0 index=0 input=0x7bc77130be20 fight=0x7bc7488f8000.
+12-01 17:37:31.411 I/SF2LAN-NATIVE( 5595): Fight input source #64: remote=0 pressed=1 control=7 index=0 input=0x7bc77130be00 fight=0x7bc7488f8000.
+12-01 17:37:31.411 I/SF2LAN-NATIVE( 5595): Fighter action event #20: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=1/1/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:31.427 I/SF2LAN-NATIVE( 5595): Fight input source #65: remote=0 pressed=1 control=7 index=0 input=0x7bc7713386c0 fight=0x7bc7488f8000.
+12-01 17:37:31.443 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=37 tick=3798 name=StepForward args=-1/1/0/-1.
+12-01 17:37:31.444 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=20 tick=3798 name=StepForward animation=step_forward.bytes.
+12-01 17:37:31.445 I/SF2LAN-NATIVE( 5595): Fight input source #66: remote=0 pressed=1 control=7 index=0 input=0x7bc771338500 fight=0x7bc7488f8000.
+12-01 17:37:31.510 I/SF2LAN-NATIVE( 5595): Fight input source #67: remote=0 pressed=1 control=9 index=0 input=0x7bc7713d0480 fight=0x7bc7488f8000.
+12-01 17:37:31.510 I/SF2LAN-NATIVE( 5595): Fighter action event #21: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=2/2/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:31.542 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=38 tick=3804 name=KnivesHeavySlash args=-1/1/0/-1.
+12-01 17:37:31.543 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=21 tick=3804 name=KnivesHeavySlash animation=knives_heavy_slash.bytes.
+12-01 17:37:31.627 I/SF2LAN-NATIVE( 5595): Fight input source #68: remote=0 pressed=0 control=9 index=0 input=0x7bc770d343c0 fight=0x7bc7488f8000.
+12-01 17:37:31.710 I/SF2LAN-NATIVE( 5595): Fight input source #69: remote=0 pressed=1 control=9 index=0 input=0x7bc7576402c0 fight=0x7bc7488f8000.
+12-01 17:37:31.711 I/SF2LAN-NATIVE( 5595): Fighter action event #22: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=2/2/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:31.742 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=39 tick=3816 name=KnivesSuperSlash args=-1/1/1/0.
+12-01 17:37:31.744 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=22 tick=3816 name=KnivesSuperSlash animation=knives_super_slash.bytes.
+12-01 17:37:31.827 I/SF2LAN-NATIVE( 5595): Fight input source #70: remote=0 pressed=0 control=9 index=0 input=0x7bc7572180c0 fight=0x7bc7488f8000.
+12-01 17:37:31.910 I/SF2LAN-NATIVE( 5595): Fight input source #71: remote=0 pressed=1 control=9 index=0 input=0x7bc7572eca80 fight=0x7bc7488f8000.
+12-01 17:37:31.911 I/SF2LAN-NATIVE( 5595): Fighter action event #23: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=2/2/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:31.975 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=39 sourceTick=3883 localTick=3830 name=KatanaTransition.
+12-01 17:37:31.976 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=15 tick=3830 name=KatanaTransition animation=katana_transition.bytes.
+12-01 17:37:32.027 I/SF2LAN-NATIVE( 5595): Fight input source #72: remote=0 pressed=0 control=9 index=0 input=0x7bc756d0c460 fight=0x7bc7488f8000.
+12-01 17:37:32.160 I/SF2LAN-NATIVE( 5595): Fight input source #73: remote=0 pressed=1 control=9 index=0 input=0x7bc756d45340 fight=0x7bc7488f8000.
+12-01 17:37:32.160 I/SF2LAN-NATIVE( 5595): Fighter action event #24: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=2/2/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:32.226 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=40 sourceTick=3899 localTick=3845 name=KatanaIdle.
+12-01 17:37:32.227 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=16 tick=3845 name=KatanaIdle animation=katana_idle.bytes.
+12-01 17:37:32.260 I/SF2LAN-NATIVE( 5595): Fight input source #74: remote=0 pressed=0 control=9 index=0 input=0x7bc756faca00 fight=0x7bc7488f8000.
+12-01 17:37:32.560 I/SF2LAN-NATIVE( 5595): Fight input source #75: remote=0 pressed=1 control=9 index=0 input=0x7bc7524541c0 fight=0x7bc7488f8000.
+12-01 17:37:32.560 I/SF2LAN-NATIVE( 5595): Fighter action event #25: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=1/2/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:32.592 I/SF2LAN-NATIVE( 5595): Autoridade de combate #6: fighter=0x7bc739da6540 acao=damage= dano=0.0000 rounds=0.
+12-01 17:37:32.642 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=41 sourceTick=3923 localTick=3870 name=OverheadBlock.
+12-01 17:37:32.643 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=17 tick=3870 name=OverheadBlock animation=overhead_block.bytes.
+12-01 17:37:32.694 I/SF2LAN-NATIVE( 5595): Fight input source #76: remote=0 pressed=0 control=9 index=0 input=0x7bc75268c880 fight=0x7bc7488f8000.
+12-01 17:37:32.727 I/SF2LAN-NATIVE( 5595): Fight input source #77: remote=0 pressed=0 control=7 index=0 input=0x7bc75268c1a0 fight=0x7bc7488f8000.
+12-01 17:37:32.810 I/SF2LAN-NATIVE( 5595): Fight input source #78: remote=0 pressed=0 control=0 index=0 input=0x7bc752009460 fight=0x7bc7488f8000.
+12-01 17:37:32.810 I/SF2LAN-NATIVE( 5595): Fight input source #79: remote=0 pressed=1 control=3 index=0 input=0x7bc7520090a0 fight=0x7bc7488f8000.
+12-01 17:37:32.810 I/SF2LAN-NATIVE( 5595): Fighter action event #26: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=2/1/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:32.827 I/SF2LAN-NATIVE( 5595): Fight input source #80: remote=0 pressed=1 control=3 index=0 input=0x7bc752189fa0 fight=0x7bc7488f8000.
+12-01 17:37:32.843 I/SF2LAN-NATIVE( 5595): Fight input source #81: remote=0 pressed=1 control=3 index=0 input=0x7bc752189ec0 fight=0x7bc7488f8000.
+12-01 17:37:32.860 I/SF2LAN-NATIVE( 5595): Fight input source #82: remote=0 pressed=1 control=9 index=0 input=0x7bc752189de0 fight=0x7bc7488f8000.
+12-01 17:37:32.860 I/SF2LAN-NATIVE( 5595): Fighter action event #27: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=2/2/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:32.977 I/SF2LAN-NATIVE( 5595): Fight input source #83: remote=0 pressed=0 control=9 index=0 input=0x7bc7521cf960 fight=0x7bc7488f8000.
+12-01 17:37:33.060 I/SF2LAN-NATIVE( 5595): Fight input source #84: remote=0 pressed=1 control=9 index=0 input=0x7bc7521fbca0 fight=0x7bc7488f8000.
+12-01 17:37:33.061 I/SF2LAN-NATIVE( 5595): Fighter action event #28: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=2/2/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:33.161 I/SF2LAN-NATIVE( 5595): Fight input source #85: remote=0 pressed=0 control=9 index=0 input=0x7bc750d7d620 fight=0x7bc7488f8000.
+12-01 17:37:33.177 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=40 tick=3902 name=ThrowThroughTheBack args=-1/1/0/-1.
+12-01 17:37:33.178 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=23 tick=3902 name=ThrowThroughTheBack animation=throw_through_the_back_a.bytes.
+12-01 17:37:33.244 I/SF2LAN-NATIVE( 5595): Fight input source #86: remote=0 pressed=1 control=9 index=0 input=0x7bc750d7d300 fight=0x7bc7488f8000.
+12-01 17:37:33.244 I/SF2LAN-NATIVE( 5595): Fighter action event #29: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=2/2/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:33.276 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=42 sourceTick=3960 localTick=3908 name=ThrowThroughTheBackV.
+12-01 17:37:33.277 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=18 tick=3908 name=ThrowThroughTheBackV animation=throw_through_the_back_v.bytes.
+12-01 17:37:33.360 I/SF2LAN-NATIVE( 5595): Fight input source #87: remote=0 pressed=0 control=9 index=0 input=0x7bc750dd6fa0 fight=0x7bc7488f8000.
+12-01 17:37:33.443 I/SF2LAN-NATIVE( 5595): Fight input source #88: remote=0 pressed=1 control=9 index=0 input=0x7bc750dd6540 fight=0x7bc7488f8000.
+12-01 17:37:33.443 I/SF2LAN-NATIVE( 5595): Fighter action event #30: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=2/2/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:33.560 I/SF2LAN-NATIVE( 5595): Fight input source #89: remote=0 pressed=0 control=9 index=0 input=0x7bc750e1db80 fight=0x7bc7488f8000.
+12-01 17:37:33.660 I/SF2LAN-NATIVE( 5595): Fight input source #90: remote=0 pressed=1 control=9 index=0 input=0x7bc750e1d5a0 fight=0x7bc7488f8000.
+12-01 17:37:33.660 I/SF2LAN-NATIVE( 5595): Fighter action event #31: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=2/2/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:33.760 I/SF2LAN-NATIVE( 5595): Fight input source #91: remote=0 pressed=0 control=9 index=0 input=0x7bc750e7d9e0 fight=0x7bc7488f8000.
+12-01 17:37:33.861 I/SF2LAN-NATIVE( 5595): Fight input source #92: remote=0 pressed=1 control=9 index=0 input=0x7bc750e7d1e0 fight=0x7bc7488f8000.
+12-01 17:37:33.862 I/SF2LAN-NATIVE( 5595): Fighter action event #32: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=2/2/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:33.961 I/SF2LAN-NATIVE( 5595): Fight input source #93: remote=0 pressed=0 control=9 index=0 input=0x7bc750ebaea0 fight=0x7bc7488f8000.
+12-01 17:37:34.079 I/SF2LAN-NATIVE( 5595): Fight input source #94: remote=0 pressed=1 control=9 index=0 input=0x7bc750eba840 fight=0x7bc7488f8000.
+12-01 17:37:34.079 I/SF2LAN-NATIVE( 5595): Fighter action event #33: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=2/2/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:34.177 I/SF2LAN-NATIVE( 5595): Fight input source #95: remote=0 pressed=0 control=9 index=0 input=0x7bc750b831e0 fight=0x7bc7488f8000.
+12-01 17:37:34.392 I/SF2LAN-NATIVE( 5595): Autoridade de combate #7: fighter=0x7bc739da6540 acao=damage= dano=0.0000 rounds=0.
+12-01 17:37:34.660 I/SF2LAN-NATIVE( 5595): Fight input source #96: remote=0 pressed=0 control=3 index=0 input=0x7bc750ba32a0 fight=0x7bc7488f8000.
+12-01 17:37:35.359 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=43 sourceTick=4084 localTick=4033 name=StandupAfterThrowFall.
+12-01 17:37:35.360 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=19 tick=4033 name=StandupAfterThrowFall animation=high_hit_fall.bytes.
+12-01 17:37:35.442 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=41 tick=4038 name=SetDirectionStanceIdle args=1/1/0/-1.
+12-01 17:37:35.443 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=24 tick=4038 name=SetDirectionStanceIdle animation=stance_idle.bytes.
+12-01 17:37:35.877 I/SF2LAN-NATIVE( 5595): Fight input source #97: remote=0 pressed=0 control=0 index=0 input=0x7bc7505b1b80 fight=0x7bc7488f8000.
+12-01 17:37:35.877 I/SF2LAN-NATIVE( 5595): Fight input source #98: remote=0 pressed=1 control=7 index=0 input=0x7bc7505b1b60 fight=0x7bc7488f8000.
+12-01 17:37:35.877 I/SF2LAN-NATIVE( 5595): Fighter action event #34: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=1/1/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:35.878 I/SF2LAN-NATIVE( 5595): Fight input source #99: remote=0 pressed=1 control=9 index=0 input=0x7bc7505b1ae0 fight=0x7bc7488f8000.
+12-01 17:37:35.878 I/SF2LAN-NATIVE( 5595): Fighter action event #35: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=2/2/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:35.894 I/SF2LAN-NATIVE( 5595): Fight input source #100: remote=0 pressed=1 control=7 index=0 input=0x7bc74f6bea80 fight=0x7bc7488f8000.
+12-01 17:37:35.909 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=42 tick=4066 name=KnivesSpinningSlash args=1/1/0/-1.
+12-01 17:37:35.910 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=25 tick=4066 name=KnivesSpinningSlash animation=knives_spinning_slash.bytes.
+12-01 17:37:35.911 I/SF2LAN-NATIVE( 5595): Fight input source #101: remote=0 pressed=1 control=7 index=0 input=0x7bc74f6be960 fight=0x7bc7488f8000.
+12-01 17:37:36.010 I/SF2LAN-NATIVE( 5595): Fight input source #102: remote=0 pressed=0 control=9 index=0 input=0x7bc74f6be280 fight=0x7bc7488f8000.
+12-01 17:37:36.127 I/SF2LAN-NATIVE( 5595): Fight input source #103: remote=0 pressed=1 control=9 index=0 input=0x7bc74f715c60 fight=0x7bc7488f8000.
+12-01 17:37:36.127 I/SF2LAN-NATIVE( 5595): Fighter action event #36: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=2/2/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:36.260 I/SF2LAN-NATIVE( 5595): Fight input source #104: remote=0 pressed=0 control=9 index=0 input=0x7bc74f7a1500 fight=0x7bc7488f8000.
+12-01 17:37:36.392 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=44 sourceTick=4148 localTick=4095 name=KatanaTransition.
+12-01 17:37:36.393 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=20 tick=4095 name=KatanaTransition animation=katana_transition.bytes.
+12-01 17:37:36.478 I/SF2LAN-NATIVE( 5595): Fight input source #105: remote=0 pressed=0 control=7 index=0 input=0x7bc74f158860 fight=0x7bc7488f8000.
+12-01 17:37:36.659 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=45 sourceTick=4164 localTick=4111 name=KatanaIdle.
+12-01 17:37:36.660 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=21 tick=4111 name=KatanaIdle animation=katana_idle.bytes.
+12-01 17:37:36.660 I/SF2LAN-NATIVE( 5595): Fight input source #106: remote=0 pressed=0 control=0 index=0 input=0x7bc74f24c600 fight=0x7bc7488f8000.
+12-01 17:37:36.660 I/SF2LAN-NATIVE( 5595): Fight input source #107: remote=0 pressed=1 control=3 index=0 input=0x7bc74f24c5a0 fight=0x7bc7488f8000.
+12-01 17:37:36.660 I/SF2LAN-NATIVE( 5595): Fighter action event #37: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=1/1/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:36.677 I/SF2LAN-NATIVE( 5595): Fight input source #108: remote=0 pressed=1 control=3 index=0 input=0x7bc74f2eab80 fight=0x7bc7488f8000.
+12-01 17:37:36.692 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=43 tick=4113 name=StepForward args=1/1/0/-1.
+12-01 17:37:36.694 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=26 tick=4113 name=StepForward animation=step_forward.bytes.
+12-01 17:37:36.727 I/SF2LAN-NATIVE( 5595): Fight input source #109: remote=0 pressed=1 control=9 index=0 input=0x7bc74f2ea640 fight=0x7bc7488f8000.
+12-01 17:37:36.727 I/SF2LAN-NATIVE( 5595): Fighter action event #38: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=2/2/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:36.759 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=44 tick=4117 name=KnivesHeavySlash args=1/1/0/-1.
+12-01 17:37:36.760 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=27 tick=4117 name=KnivesHeavySlash animation=knives_heavy_slash.bytes.
+12-01 17:37:36.827 I/SF2LAN-NATIVE( 5595): Fight input source #110: remote=0 pressed=0 control=9 index=0 input=0x7bc74ec513c0 fight=0x7bc7488f8000.
+12-01 17:37:36.943 I/SF2LAN-NATIVE( 5595): Fight input source #111: remote=0 pressed=0 control=3 index=0 input=0x7bc74ef25580 fight=0x7bc7488f8000.
+12-01 17:37:37.176 I/SF2LAN-NATIVE( 5595): Autoridade de combate #8: fighter=0x7bc739da6540 acao=damage= dano=0.0000 rounds=0.
+12-01 17:37:37.276 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=46 sourceTick=4200 localTick=4148 name=HighBlock.
+12-01 17:37:37.277 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=22 tick=4148 name=HighBlock animation=high_block.bytes.
+12-01 17:37:37.393 I/SF2LAN-NATIVE( 5595): Fight input source #112: remote=0 pressed=0 control=0 index=0 input=0x7bc74e431bc0 fight=0x7bc7488f8000.
+12-01 17:37:37.393 I/SF2LAN-NATIVE( 5595): Fight input source #113: remote=0 pressed=1 control=7 index=0 input=0x7bc74e431940 fight=0x7bc7488f8000.
+12-01 17:37:37.393 I/SF2LAN-NATIVE( 5595): Fighter action event #39: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=1/1/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:37.427 I/SF2LAN-NATIVE( 5595): Fight input source #114: remote=0 pressed=1 control=7 index=0 input=0x7bc74e431020 fight=0x7bc7488f8000.
+12-01 17:37:37.692 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=45 tick=4173 name=StepBack args=1/1/0/-1.
+12-01 17:37:37.694 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=28 tick=4173 name=StepBack animation=step_back.bytes.
+12-01 17:37:37.711 I/SF2LAN-NATIVE( 5595): Fight input source #115: remote=0 pressed=1 control=9 index=0 input=0x7bc74e454240 fight=0x7bc7488f8000.
+12-01 17:37:37.711 I/SF2LAN-NATIVE( 5595): Fighter action event #40: fighter=0x7bc7704f9540 lado=esquerdo action=0x7bc77269b600 listas=1/2/0 state=0x7bc771f13b40 dispatcher=0x7bc733eac000.
+12-01 17:37:37.742 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=46 tick=4176 name=ThrowThroughTheBack args=1/1/0/-1.
+12-01 17:37:37.743 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=29 tick=4176 name=ThrowThroughTheBack animation=throw_through_the_back_a.bytes.
+12-01 17:37:37.810 I/SF2LAN-NATIVE( 5595): Fight input source #116: remote=0 pressed=0 control=9 index=0 input=0x7bc74e485080 fight=0x7bc7488f8000.
+12-01 17:37:37.859 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=47 sourceTick=4235 localTick=4183 name=ThrowThroughTheBackV.
+12-01 17:37:37.860 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=23 tick=4183 name=ThrowThroughTheBackV animation=throw_through_the_back_v.bytes.
+12-01 17:37:37.893 I/SF2LAN-NATIVE( 5595): Fight input source #117: remote=0 pressed=1 control=9 index=0 input=0x7bc74e496ae0 fight=0x7bc7488f8000.
+12-01 17:37:38.010 I/SF2LAN-NATIVE( 5595): Fight input source #118: remote=0 pressed=0 control=9 index=0 input=0x7bc74e4bfb00 fight=0x7bc7488f8000.
+12-01 17:37:38.077 I/SF2LAN-NATIVE( 5595): Fight input source #119: remote=0 pressed=1 control=9 index=0 input=0x7bc74e4bf760 fight=0x7bc7488f8000.
+12-01 17:37:38.160 I/SF2LAN-NATIVE( 5595): LAN local marker: role=1 side=left originalX=154.36 localX=154.36 y=-186.00.
+12-01 17:37:38.194 I/SF2LAN-NATIVE( 5595): Fight input source #120: remote=0 pressed=0 control=9 index=0 input=0x7bc74e5108e0 fight=0x7bc7488f8000.
+12-01 17:37:38.293 I/SF2LAN-NATIVE( 5595): Fight input source: limite diagnostico de 120 eventos atingido.
+12-01 17:37:38.959 I/SF2LAN-NATIVE( 5595): Autoridade de combate #9: fighter=0x7bc739da6540 acao=damage= dano=0.0000 rounds=0.
+12-01 17:37:40.033 I/SF2LAN-NATIVE( 5595): Frame pacing LAN: novo round remoto generation=1 clock=3979->0.
+12-01 17:37:40.976 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=47 tick=4312 name=SetDirectionStanceIdle args=-1/1/0/-1.
+12-01 17:37:40.977 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=30 tick=4312 name=SetDirectionStanceIdle animation=stance_idle.bytes.
+12-01 17:37:44.792 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=48 tick=4541 name=StepForward args=-1/1/0/-1.
+12-01 17:37:44.794 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=31 tick=4541 name=StepForward animation=step_forward.bytes.
+12-01 17:37:44.942 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=48 sourceTick=4660 localTick=4550 name=KatanaStartStanceIdle.
+12-01 17:37:44.944 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=24 tick=4550 name=KatanaStartStanceIdle animation=katana_stance_idle.bytes.
+12-01 17:37:44.959 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=49 tick=4551 name=KnivesHeavySlash args=-1/1/0/-1.
+12-01 17:37:44.960 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=32 tick=4551 name=KnivesHeavySlash animation=knives_heavy_slash.bytes.
+12-01 17:37:45.159 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=50 tick=4563 name=KnivesSuperSlash args=-1/1/1/0.
+12-01 17:37:45.160 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=33 tick=4563 name=KnivesSuperSlash animation=knives_super_slash.bytes.
+12-01 17:37:45.359 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=49 sourceTick=4685 localTick=4575 name=HighBlockPlus.
+12-01 17:37:45.360 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=25 tick=4575 name=HighBlockPlus animation=high_block.bytes.
+12-01 17:37:46.025 I/SF2LAN-NATIVE( 5595): Autoridade de combate #10: fighter=0x7bc739da6540 acao=damage= dano=0.0000 rounds=0.
+12-01 17:37:46.192 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=50 sourceTick=4734 localTick=4625 name=KatanaTransition.
+12-01 17:37:46.193 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=26 tick=4625 name=KatanaTransition animation=katana_transition.bytes.
+12-01 17:37:46.459 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=51 sourceTick=4750 localTick=4641 name=KatanaIdle.
+12-01 17:37:46.460 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=27 tick=4641 name=KatanaIdle animation=katana_idle.bytes.
+12-01 17:37:46.575 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=51 tick=4648 name=ThrowThroughTheBack args=-1/1/0/-1.
+12-01 17:37:46.577 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=34 tick=4648 name=ThrowThroughTheBack animation=throw_through_the_back_a.bytes.
+12-01 17:37:46.659 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=52 sourceTick=4764 localTick=4653 name=ThrowThroughTheBackV.
+12-01 17:37:46.660 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=28 tick=4653 name=ThrowThroughTheBackV animation=throw_through_the_back_v.bytes.
+12-01 17:37:47.792 I/SF2LAN-NATIVE( 5595): Autoridade de combate #11: fighter=0x7bc739da6540 acao=damage= dano=0.0000 rounds=0.
+12-01 17:37:48.759 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=53 sourceTick=4888 localTick=4779 name=StandupAfterThrowFall.
+12-01 17:37:48.760 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=29 tick=4779 name=StandupAfterThrowFall animation=high_hit_fall.bytes.
+12-01 17:37:48.842 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=52 tick=4784 name=SetDirectionStanceIdle args=1/1/0/-1.
+12-01 17:37:48.844 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=35 tick=4784 name=SetDirectionStanceIdle animation=stance_idle.bytes.
+12-01 17:37:49.126 I/SF2LAN-NATIVE( 5595): LAN local marker: role=1 side=left originalX=112.41 localX=112.41 y=-186.00.
+12-01 17:37:49.792 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=54 sourceTick=4952 localTick=4841 name=KatanaTransition.
+12-01 17:37:49.793 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=30 tick=4841 name=KatanaTransition animation=katana_transition.bytes.
+12-01 17:37:50.059 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=55 sourceTick=4968 localTick=4857 name=KatanaIdle.
+12-01 17:37:50.060 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=31 tick=4857 name=KatanaIdle animation=katana_idle.bytes.
+12-01 17:37:52.026 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=56 sourceTick=5086 localTick=4975 name=KatanaIdle.
+12-01 17:37:54.009 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=57 sourceTick=5204 localTick=5094 name=KatanaIdle.
+12-01 17:37:55.959 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=58 sourceTick=5322 localTick=5211 name=KatanaIdle.
+12-01 17:37:57.959 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=59 sourceTick=5440 localTick=5331 name=KatanaIdle.
+12-01 17:37:59.126 I/SF2LAN-NATIVE( 5595): LAN local marker: role=1 side=left originalX=103.78 localX=103.78 y=-186.00.
+12-01 17:37:59.909 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=60 sourceTick=5558 localTick=5448 name=KatanaIdle.
+12-01 17:38:01.842 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=61 sourceTick=5676 localTick=5564 name=KatanaIdle.
+12-01 17:38:03.826 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=62 sourceTick=5794 localTick=5683 name=KatanaIdle.
+12-01 17:38:05.776 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=63 sourceTick=5912 localTick=5800 name=KatanaIdle.
+12-01 17:38:07.092 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=53 tick=5879 name=StepForward args=1/1/0/-1.
+12-01 17:38:07.093 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=36 tick=5879 name=StepForward animation=step_forward.bytes.
+12-01 17:38:07.759 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=64 sourceTick=6030 localTick=5919 name=KatanaIdle.
+12-01 17:38:07.759 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=54 tick=5919 name=StanceIdle args=1/1/0/-1.
+12-01 17:38:07.760 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=37 tick=5919 name=StanceIdle animation=stance_idle.bytes.
+12-01 17:38:07.875 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=55 tick=5926 name=StepBack args=1/1/0/-1.
+12-01 17:38:07.877 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=38 tick=5926 name=StepBack animation=step_back.bytes.
+12-01 17:38:08.542 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=56 tick=5966 name=StepBack args=1/1/0/-1.
+12-01 17:38:09.126 I/SF2LAN-NATIVE( 5595): LAN local marker: role=1 side=left originalX=71.47 localX=71.47 y=-186.00.
+12-01 17:38:09.209 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=57 tick=6006 name=StepBack args=1/1/0/-1.
+12-01 17:38:09.759 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=65 sourceTick=6148 localTick=6039 name=KatanaIdle.
+12-01 17:38:09.876 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=58 tick=6046 name=StepBack args=1/1/0/-1.
+12-01 17:38:10.542 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=59 tick=6086 name=StepBack args=1/1/0/-1.
+12-01 17:38:11.209 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=60 tick=6126 name=StepBack args=1/1/0/-1.
+12-01 17:38:11.725 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=66 sourceTick=6266 localTick=6157 name=KatanaIdle.
+12-01 17:38:11.875 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=61 tick=6166 name=StepBack args=1/1/0/-1.
+12-01 17:38:12.542 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=62 tick=6206 name=StepBack args=1/1/0/-1.
+12-01 17:38:13.209 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=63 tick=6246 name=StepBack args=1/1/0/-1.
+12-01 17:38:13.692 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=67 sourceTick=6384 localTick=6275 name=KatanaIdle.
+12-01 17:38:13.875 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=64 tick=6286 name=StepBack args=1/1/0/-1.
+12-01 17:38:14.542 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=65 tick=6326 name=StepBack args=1/1/0/-1.
+12-01 17:38:15.209 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=66 tick=6366 name=StepBack args=1/1/0/-1.
+12-01 17:38:15.676 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=68 sourceTick=6502 localTick=6394 name=KatanaIdle.
+12-01 17:38:15.876 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=67 tick=6406 name=StepBack args=1/1/0/-1.
+12-01 17:38:16.542 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=68 tick=6446 name=StepBack args=1/1/0/-1.
+12-01 17:38:17.209 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=69 tick=6486 name=StepBack args=1/1/0/-1.
+12-01 17:38:17.625 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=69 sourceTick=6620 localTick=6511 name=KatanaIdle.
+12-01 17:38:17.875 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=70 tick=6526 name=StepBack args=1/1/0/-1.
+12-01 17:38:18.542 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=71 tick=6566 name=StepBack args=1/1/0/-1.
+12-01 17:38:19.126 I/SF2LAN-NATIVE( 5595): LAN local marker: role=1 side=left originalX=-313.65 localX=-313.65 y=-155.64.
+12-01 17:38:19.209 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=72 tick=6606 name=StanceIdle args=1/1/0/-1.
+12-01 17:38:19.210 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=39 tick=6606 name=StanceIdle animation=stance_idle.bytes.
+12-01 17:38:19.559 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=70 sourceTick=6738 localTick=6627 name=KatanaIdle.
+12-01 17:38:21.525 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=71 sourceTick=6856 localTick=6745 name=KatanaIdle.
+12-01 17:38:22.509 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=73 tick=6804 name=StepForward args=1/1/0/-1.
+12-01 17:38:22.510 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=40 tick=6804 name=StepForward animation=step_forward.bytes.
+12-01 17:38:23.176 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=74 tick=6844 name=StepForward args=1/1/0/-1.
+12-01 17:38:23.476 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=72 sourceTick=6974 localTick=6862 name=KatanaIdle.
+12-01 17:38:23.842 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=75 tick=6884 name=StepForward args=1/1/0/-1.
+12-01 17:38:23.976 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=76 tick=6892 name=DoubleStepForward args=1/1/0/-1.
+12-01 17:38:23.977 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=41 tick=6892 name=DoubleStepForward animation=double_step_forward.bytes.
+12-01 17:38:24.592 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=77 tick=6929 name=StepForward args=1/1/0/-1.
+12-01 17:38:24.593 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=42 tick=6929 name=StepForward animation=step_forward.bytes.
+12-01 17:38:25.259 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=78 tick=6969 name=StepForward args=1/1/0/-1.
+12-01 17:38:25.392 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=79 tick=6977 name=DoubleStepForward args=1/1/0/-1.
+12-01 17:38:25.393 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=43 tick=6977 name=DoubleStepForward animation=double_step_forward.bytes.
+12-01 17:38:25.459 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=73 sourceTick=7092 localTick=6981 name=KatanaIdle.
+12-01 17:38:26.009 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=80 tick=7014 name=StanceIdle args=1/1/0/-1.
+12-01 17:38:26.010 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=44 tick=7014 name=StanceIdle animation=stance_idle.bytes.
+12-01 17:38:27.425 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=74 sourceTick=7210 localTick=7099 name=KatanaIdle.
+12-01 17:38:29.126 I/SF2LAN-NATIVE( 5595): LAN local marker: role=1 side=left originalX=-107.77 localX=-107.77 y=-186.00.
+12-01 17:38:29.409 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=75 sourceTick=7328 localTick=7218 name=KatanaIdle.
+12-01 17:38:29.675 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=81 tick=7234 name=StanceIdle args=1/1/0/-1.
+12-01 17:38:31.392 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=76 sourceTick=7446 localTick=7337 name=KatanaIdle.
+12-01 17:38:33.326 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=77 sourceTick=7564 localTick=7453 name=KatanaIdle.
+12-01 17:38:33.342 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=82 tick=7454 name=StanceIdle args=1/1/0/-1.
+12-01 17:38:35.325 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=78 sourceTick=7682 localTick=7573 name=KatanaIdle.
+12-01 17:38:37.009 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=83 tick=7674 name=StanceIdle args=1/1/0/-1.
+12-01 17:38:37.276 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=79 sourceTick=7800 localTick=7690 name=KatanaIdle.
+12-01 17:38:39.126 I/SF2LAN-NATIVE( 5595): LAN local marker: role=1 side=left originalX=-103.84 localX=-103.84 y=-186.00.
+12-01 17:38:39.226 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=80 sourceTick=7918 localTick=7807 name=KatanaIdle.
+12-01 17:38:40.676 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=84 tick=7894 name=StanceIdle args=1/1/0/-1.
+12-01 17:38:41.226 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=81 sourceTick=8036 localTick=7927 name=KatanaIdle.
+12-01 17:38:43.142 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=82 sourceTick=8154 localTick=8042 name=KatanaIdle.
+12-01 17:38:43.392 I/SF2LAN-NATIVE( 5595): Pausa LAN local: generation=1 paused=1.
+12-01 17:38:43.439 I/SF2LAN  ( 5595): Pausa LAN confirmada pelo peer: generation=1.
+12-01 17:38:45.196 I/SF2LAN-NATIVE( 5595): Pausa LAN local: generation=2 paused=0.
+12-01 17:38:45.221 I/SF2LAN  ( 5595): Pausa LAN confirmada pelo peer: generation=2.
+12-01 17:38:45.813 I/SF2LAN-NATIVE( 5595): Pausa LAN local: generation=3 paused=1.
+12-01 17:38:45.846 I/SF2LAN  ( 5595): Pausa LAN confirmada pelo peer: generation=3.
+12-01 17:38:46.594 I/SF2LAN-NATIVE( 5595): Pausa LAN local: generation=4 paused=0.
+12-01 17:38:46.614 I/SF2LAN  ( 5595): Pausa LAN confirmada pelo peer: generation=4.
+12-01 17:38:46.943 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=85 tick=8114 name=StanceIdle args=1/1/0/-1.
+12-01 17:38:47.709 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=83 sourceTick=8272 localTick=8160 name=KatanaIdle.
+12-01 17:38:49.659 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=84 sourceTick=8390 localTick=8277 name=KatanaIdle.
+12-01 17:38:50.609 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=86 tick=8334 name=StanceIdle args=1/1/0/-1.
+12-01 17:38:51.626 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=85 sourceTick=8508 localTick=8395 name=KatanaIdle.
+12-01 17:38:51.726 I/SF2LAN-NATIVE( 5595): LAN local marker: role=1 side=left originalX=-106.35 localX=-106.35 y=-186.00.
+12-01 17:38:53.592 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=86 sourceTick=8626 localTick=8513 name=KatanaIdle.
+12-01 17:38:54.276 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=87 tick=8554 name=StanceIdle args=1/1/0/-1.
+12-01 17:38:55.592 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=87 sourceTick=8744 localTick=8633 name=KatanaIdle.
+12-01 17:38:57.543 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=88 sourceTick=8862 localTick=8750 name=KatanaIdle.
+12-01 17:38:57.942 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=88 tick=8774 name=StanceIdle args=1/1/0/-1.
+12-01 17:38:59.475 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=89 sourceTick=8980 localTick=8866 name=KatanaIdle.
+12-01 17:39:00.259 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=89 tick=8913 name=StepForward args=1/1/0/-1.
+12-01 17:39:00.260 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=45 tick=8913 name=StepForward animation=step_forward.bytes.
+12-01 17:39:00.892 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=90 tick=8951 name=StepBack args=1/1/0/-1.
+12-01 17:39:00.893 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=46 tick=8951 name=StepBack animation=step_back.bytes.
+12-01 17:39:01.459 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=90 sourceTick=9098 localTick=8985 name=KatanaIdle.
+12-01 17:39:01.559 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=91 tick=8991 name=StanceIdle args=1/1/0/-1.
+12-01 17:39:01.560 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=47 tick=8991 name=StanceIdle animation=stance_idle.bytes.
+12-01 17:39:01.675 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=92 tick=8998 name=StepForward args=1/1/0/-1.
+12-01 17:39:01.677 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=48 tick=8998 name=StepForward animation=step_forward.bytes.
+12-01 17:39:01.726 I/SF2LAN-NATIVE( 5595): LAN local marker: role=1 side=left originalX=-101.88 localX=-101.88 y=-186.00.
+12-01 17:39:02.192 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=93 tick=9029 name=KnivesHeavySlash args=1/1/0/-1.
+12-01 17:39:02.194 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=49 tick=9029 name=KnivesHeavySlash animation=knives_heavy_slash.bytes.
+12-01 17:39:02.642 I/SF2LAN-NATIVE( 5595): Autoridade de combate #12: fighter=0x7bc739da6540 acao=damage= dano=0.0000 rounds=0.
+12-01 17:39:02.659 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=91 sourceTick=9169 localTick=9057 name=HighBlock.
+12-01 17:39:02.660 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=32 tick=9057 name=HighBlock animation=high_block.bytes.
+12-01 17:39:03.125 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=94 tick=9085 name=StepBack args=1/1/0/-1.
+12-01 17:39:03.127 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=50 tick=9085 name=StepBack animation=step_back.bytes.
+12-01 17:39:03.292 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=95 tick=9095 name=ThrowThroughTheBack args=1/1/0/-1.
+12-01 17:39:03.293 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=51 tick=9095 name=ThrowThroughTheBack animation=throw_through_the_back_a.bytes.
+12-01 17:39:03.392 I/SF2LAN-NATIVE( 5595): LAN action applied: player=2 seq=92 sourceTick=9212 localTick=9101 name=ThrowThroughTheBackV.
+12-01 17:39:03.393 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=33 tick=9101 name=ThrowThroughTheBackV animation=throw_through_the_back_v.bytes.
+12-01 17:39:05.210 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=52 tick=9210 name=Win_Knives animation=knives_stance.bytes.
+12-01 17:39:06.066 I/SF2LAN-NATIVE( 5595): Perfil perfil-aleatorio-LAN: nome=Shadow avatar=avatar_hero skeletonCatalogo=Skeleton.
+12-01 17:39:06.066 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Skeleton id=Skeleton item=0x7bc790cab000 resolver=item-manager.
+12-01 17:39:06.066 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Armor id=ARMOR_LEATHER item=0x7bc770cf7540 resolver=item-manager.
+12-01 17:39:06.066 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Helm id=HELM_KENDO_MASK item=0x7bc7711c9540 resolver=item-manager.
+12-01 17:39:06.066 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Weapon id=WEAPON_KATANA item=0x7bc757181a80 resolver=item-manager.
+12-01 17:39:06.066 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Ranged id=NoRanged item=0x7bc756cd7000 resolver=item-manager.
+12-01 17:39:06.066 I/SF2LAN-NATIVE( 5595): Perfil LAN: slot=Magic id=NoMagic item=0x7bc750c7f000 resolver=item-manager.
+12-01 17:39:06.066 I/SF2LAN-NATIVE( 5595): Perfil perfil-aleatorio-LAN: avatar=1 itens=6/6 nivel=52.
+12-01 17:39:06.066 I/SF2LAN-NATIVE( 5595): Perfil perfil-aleatorio-LAN: encantamentos removidos weapon=0 armor=0 helm=0 ok=1.
+12-01 17:39:06.066 I/SF2LAN-NATIVE( 5595): Fabrica RANDOM_EQUIPMENT substituida pelo loadout LAN remoto: source=0x7bc701d59c80 clone=0x7bc73e8e5320.
+12-01 17:39:06.066 I/SF2LAN-NATIVE( 5595): Perfil getter virtual: profile=0x7bc73e8e5320 slot=Weapon fallback= original=0x7bc757181a80 retorno=0x7bc757181a80 override=1.
+12-01 17:39:06.076 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=53 tick=9254 name=<none> animation=<none>.
+12-01 17:39:06.076 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=34 tick=9254 name=<none> animation=<none>.
+12-01 17:39:06.076 I/SF2LAN-NATIVE( 5595): Frame pacing LAN: novo round local generation=1 clock=8941->0.
+12-01 17:39:07.611 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=54 tick=9354 name=KnivesStartStance-Left animation=knives_stance.bytes.
+12-01 17:39:07.611 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=35 tick=9354 name=KatanaStartStance-Right animation=katana_stance.bytes.
+12-01 17:39:09.027 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=2 seq=36 tick=9439 name=KatanaStartStanceIdle animation=katana_stance_idle.bytes.
+12-01 17:39:09.227 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=55 tick=9451 name=KnivesStartStanceIdle animation=knives_stance_idle.bytes.
+12-01 17:39:11.743 I/SF2LAN-NATIVE( 5595): LAN local marker: role=1 side=left originalX=-185.03 localX=-185.03 y=-186.00.
+12-01 17:39:11.842 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=96 tick=9608 name=KnivesStartStanceIdle args=1/1/0/-1.
+12-01 17:39:14.459 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=97 tick=9765 name=KnivesStartStanceIdle args=1/1/0/-1.
+12-01 17:39:17.076 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=98 tick=9922 name=KnivesStartStanceIdle args=1/1/0/-1.
+12-01 17:39:19.692 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=99 tick=10079 name=KnivesStartStanceIdle args=1/1/0/-1.
+12-01 17:39:21.743 I/SF2LAN-NATIVE( 5595): LAN local marker: role=1 side=left originalX=-187.95 localX=-187.95 y=-186.00.
+12-01 17:39:22.310 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=100 tick=10236 name=KnivesStartStanceIdle args=1/1/0/-1.
+12-01 17:39:23.192 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=101 tick=10289 name=StepForward args=1/1/0/-1.
+12-01 17:39:23.193 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=56 tick=10289 name=StepForward animation=step_forward.bytes.
+12-01 17:39:23.859 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=102 tick=10329 name=StepForward args=1/1/0/-1.
+12-01 17:39:24.142 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=103 tick=10346 name=KnivesHeavySlash args=1/1/0/-1.
+12-01 17:39:24.143 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=57 tick=10346 name=KnivesHeavySlash animation=knives_heavy_slash.bytes.
+12-01 17:39:24.326 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=104 tick=10357 name=KnivesSuperSlash args=1/1/1/0.
+12-01 17:39:24.327 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=58 tick=10357 name=KnivesSuperSlash animation=knives_super_slash.bytes.
+12-01 17:39:25.179 I/SF2LAN-NATIVE( 5595): LAN hit notice publish: seq=1 kind=3 side=1 value=0.
+12-01 17:39:25.759 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=105 tick=10443 name=StepBack args=1/1/0/-1.
+12-01 17:39:25.760 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=59 tick=10443 name=StepBack animation=step_back.bytes.
+12-01 17:39:26.209 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=106 tick=10470 name=KnivesSpinningSlash args=1/1/0/-1.
+12-01 17:39:26.210 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=60 tick=10470 name=KnivesSpinningSlash animation=knives_spinning_slash.bytes.
+12-01 17:39:26.444 I/SF2LAN-NATIVE( 5595): LAN hit notice publish: seq=2 kind=3 side=1 value=0.
+12-01 17:39:26.942 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=107 tick=10514 name=StepBack args=1/1/0/-1.
+12-01 17:39:26.943 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=61 tick=10514 name=StepBack animation=step_back.bytes.
+12-01 17:39:27.293 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=108 tick=10535 name=ShortUpwardElbowStrike args=1/1/0/-1.
+12-01 17:39:27.294 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=62 tick=10535 name=ShortUpwardElbowStrike animation=short_upward_elbow_strike.bytes.
+12-01 17:39:27.428 I/SF2LAN-NATIVE( 5595): LAN hit notice publish: seq=3 kind=4 side=1 value=3.
+12-01 17:39:27.876 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=109 tick=10570 name=ShortUpwardElbowStrike args=1/1/0/-1.
+12-01 17:39:28.459 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=110 tick=10605 name=StepBack args=1/1/0/-1.
+12-01 17:39:28.460 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=63 tick=10605 name=StepBack animation=step_back.bytes.
+12-01 17:39:29.125 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=111 tick=10645 name=StepBack args=1/1/0/-1.
+12-01 17:39:29.459 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=112 tick=10665 name=KnivesSpinningSlash args=1/1/0/-1.
+12-01 17:39:29.460 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=64 tick=10665 name=KnivesSpinningSlash animation=knives_spinning_slash.bytes.
+12-01 17:39:29.678 I/SF2LAN-NATIVE( 5595): LAN hit notice publish: seq=4 kind=3 side=1 value=0.
+12-01 17:39:30.192 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=113 tick=10709 name=ShortUpwardElbowStrike args=1/1/0/-1.
+12-01 17:39:30.193 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=65 tick=10709 name=ShortUpwardElbowStrike animation=short_upward_elbow_strike.bytes.
+12-01 17:39:30.775 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=114 tick=10744 name=ShortUpwardElbowStrike args=-1/1/0/-1.
+12-01 17:39:30.878 I/SF2LAN-NATIVE( 5595): LAN hit notice publish: seq=5 kind=4 side=1 value=3.
+12-01 17:39:31.359 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=115 tick=10779 name=StepForward args=-1/1/0/-1.
+12-01 17:39:31.360 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=66 tick=10779 name=StepForward animation=step_forward.bytes.
+12-01 17:39:31.409 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=116 tick=10782 name=ShortUpwardElbowStrike args=1/1/0/-1.
+12-01 17:39:31.410 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=67 tick=10782 name=ShortUpwardElbowStrike animation=short_upward_elbow_strike.bytes.
+12-01 17:39:31.743 I/SF2LAN-NATIVE( 5595): LAN local marker: role=1 side=left originalX=8.18 localX=8.18 y=-186.00.
+12-01 17:39:32.009 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=117 tick=10818 name=StepBack args=-1/1/0/-1.
+12-01 17:39:32.010 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=68 tick=10818 name=StepBack animation=step_back.bytes.
+12-01 17:39:32.126 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=118 tick=10825 name=ShortUpwardElbowStrike args=-1/1/0/-1.
+12-01 17:39:32.127 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=69 tick=10825 name=ShortUpwardElbowStrike animation=short_upward_elbow_strike.bytes.
+12-01 17:39:32.709 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=119 tick=10860 name=StepBack args=-1/1/0/-1.
+12-01 17:39:32.710 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=70 tick=10860 name=StepBack animation=step_back.bytes.
+12-01 17:39:33.376 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=120 tick=10900 name=StanceIdle args=-1/1/0/-1.
+12-01 17:39:33.377 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=71 tick=10900 name=StanceIdle animation=stance_idle.bytes.
+12-01 17:39:33.492 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=121 tick=10907 name=StepBack args=-1/1/0/-1.
+12-01 17:39:33.493 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=72 tick=10907 name=StepBack animation=step_back.bytes.
+12-01 17:39:33.659 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=122 tick=10917 name=BackHandflip args=-1/1/0/-1.
+12-01 17:39:33.660 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=73 tick=10917 name=BackHandflip animation=back_handflip.bytes.
+12-01 17:39:34.942 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=123 tick=10994 name=WallJump_100 args=-1/1/0/-1.
+12-01 17:39:34.943 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=74 tick=10994 name=WallJump_100 animation=wall_jump_2.bytes.
+12-01 17:39:36.575 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=124 tick=11092 name=StepBack args=-1/1/0/-1.
+12-01 17:39:36.576 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=75 tick=11092 name=StepBack animation=step_back.bytes.
+12-01 17:39:36.976 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=125 tick=11116 name=BackHandflip args=-1/1/0/-1.
+12-01 17:39:36.977 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=76 tick=11116 name=BackHandflip animation=back_handflip.bytes.
+12-01 17:39:38.059 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=126 tick=11181 name=StepBack args=-1/1/0/-1.
+12-01 17:39:38.060 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=77 tick=11181 name=StepBack animation=step_back.bytes.
+12-01 17:39:38.226 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=127 tick=11191 name=WallJump_50 args=-1/1/0/-1.
+12-01 17:39:38.227 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=78 tick=11191 name=WallJump_50 animation=wall_jump_4.bytes.
+12-01 17:39:39.859 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=128 tick=11289 name=BackHandflip args=-1/1/0/-1.
+12-01 17:39:39.860 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=79 tick=11289 name=BackHandflip animation=back_handflip.bytes.
+12-01 17:39:40.976 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=129 tick=11356 name=StepBack args=-1/1/0/-1.
+12-01 17:39:40.977 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=80 tick=11356 name=StepBack animation=step_back.bytes.
+12-01 17:39:41.159 I/SF2LAN-NATIVE( 5595): LAN action publish: player=1 seq=130 tick=11367 name=WallJump_50 args=-1/1/0/-1.
+12-01 17:39:41.160 I/SF2LAN-NATIVE( 5595): LAN action selected: role=1 player=1 seq=81 tick=11367 name=WallJump_50 animation=wall_jump_4.bytes.

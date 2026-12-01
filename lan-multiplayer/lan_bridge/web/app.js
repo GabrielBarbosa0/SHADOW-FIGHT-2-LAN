@@ -9,6 +9,8 @@ const stopButton = $("#stop-relay");
 const roomCode = $("#room-code");
 const relayPort = $("#relay-port");
 const relayAddress = $("#relay-address");
+const equipmentMode = $("#equipment-mode");
+const rerollEquipment = $("#reroll-equipment");
 const activityLog = $("#activity-log");
 const toast = $("#toast");
 const playerCards = [$("#player-one"), $("#player-two")];
@@ -40,6 +42,10 @@ function setPlayer(card, player) {
   card.querySelector(".device").textContent = connected ? player.device : "—";
   card.querySelector(".address").textContent = connected ? player.address : "—";
   card.querySelector(".activity").textContent = connected ? player.activity : "—";
+  const loadout = player.loadout;
+  card.querySelector(".loadout-summary span").textContent = [
+    loadout.weaponLabel, loadout.armorLabel, loadout.helmLabel,
+  ].join(" • ");
   card.querySelector(".connection-state use").setAttribute(
     "href", connected ? "#icon-check" : "#icon-waiting",
   );
@@ -72,6 +78,11 @@ function render(state) {
   stopButton.disabled = !state.running || requestInFlight;
   roomCode.disabled = state.locked;
   relayPort.disabled = state.locked;
+  equipmentMode.disabled = state.equipmentLocked || requestInFlight;
+  equipmentMode.classList.toggle("is-random", state.equipmentRandom);
+  equipmentMode.querySelector("span").textContent = state.equipmentRandom
+    ? "EQUIPAMENTO ALEATÓRIO" : "EQUIPAMENTO PADRÃO";
+  rerollEquipment.disabled = !state.equipmentRandom || state.equipmentLocked || requestInFlight;
   playerCards.forEach((card, index) => setPlayer(card, state.players[index]));
   renderLogs(state.logs);
 }
@@ -119,6 +130,37 @@ stopButton.addEventListener("click", async () => {
   try {
     render(await request("/api/stop", { method: "POST", body: "{}" }));
     showToast("Relay encerrando");
+  } catch (error) {
+    showToast(error.message);
+  } finally {
+    requestInFlight = false;
+    await refresh();
+  }
+});
+
+equipmentMode.addEventListener("click", async () => {
+  const mode = lastState?.equipmentRandom ? "standard" : "random";
+  requestInFlight = true;
+  if (lastState) render(lastState);
+  try {
+    render(await request("/api/equipment/mode", {
+      method: "POST", body: JSON.stringify({ mode }),
+    }));
+    showToast(mode === "random" ? "Equipamento aleatório ativado" : "Equipamento padrão ativado");
+  } catch (error) {
+    showToast(error.message);
+  } finally {
+    requestInFlight = false;
+    await refresh();
+  }
+});
+
+rerollEquipment.addEventListener("click", async () => {
+  requestInFlight = true;
+  if (lastState) render(lastState);
+  try {
+    render(await request("/api/equipment/reroll", { method: "POST", body: "{}" }));
+    showToast("Novos equipamentos sorteados");
   } catch (error) {
     showToast(error.message);
   } finally {

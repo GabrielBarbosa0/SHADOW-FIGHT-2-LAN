@@ -21,7 +21,6 @@ import java.security.SecureRandom;
 import java.util.Arrays;
 import java.util.Locale;
 import java.util.Properties;
-import java.util.Random;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 public final class LanTransport implements Runnable {
@@ -716,15 +715,13 @@ public final class LanTransport implements Runnable {
         do {
             seed = new SecureRandom().nextLong();
         } while (seed == 0);
-        Random random = new Random(seed);
-        String playerOne = LanEquipmentPreset.NAMES[random.nextInt(LanEquipmentPreset.NAMES.length)];
-        String playerTwo = LanEquipmentPreset.NAMES[random.nextInt(LanEquipmentPreset.NAMES.length)];
         int matchLevel = Math.max(1, Math.min(52, Math.min(localProfile.level, remoteProfile.level)));
-        matchConfig = new LanMatchConfig(matchLevel, seed, playerOne, playerTwo);
+        LanEquipmentPreset standard = LanEquipmentPreset.standard();
+        matchConfig = new LanMatchConfig(matchLevel, seed, standard, standard);
         applyMatchConfigIfPossible();
         sendMatchConfig();
         Log.i(TAG, "Partida LAN sorteada pelo host: nivel=" + matchLevel
-            + " P1=" + playerOne + " P2=" + playerTwo + ".");
+            + " equipamento padrao para P1 e P2.");
     }
 
     private void updateMatchHandshake(long now) throws Exception {
@@ -757,8 +754,15 @@ public final class LanTransport implements Runnable {
             return;
         }
         if (matchConfig != null && matchConfig.fingerprint() != received.fingerprint()) {
-            Log.e(TAG, "MATCH_CONFIG divergente recebido durante a mesma sessao.");
-            return;
+            if (LanNativeBridge.arenaPhase() >= 3) {
+                Log.e(TAG, "MATCH_CONFIG divergente recebido durante a luta.");
+                return;
+            }
+            Log.i(TAG, "MATCH_CONFIG substituido por novo sorteio antes da luta.");
+            matchConfigApplied = false;
+            matchConfigConfirmed = false;
+            localMatchProfile = null;
+            remoteMatchProfile = null;
         }
         matchConfig = received;
         applyMatchConfigIfPossible();
@@ -806,8 +810,8 @@ public final class LanTransport implements Runnable {
         if (matchConfigApplied || matchConfig == null || localProfile == null || remoteProfile == null) {
             return;
         }
-        LanEquipmentPreset localPreset = LanEquipmentPreset.get(matchConfig.presetForRole(localPlayerRole));
-        LanEquipmentPreset remotePreset = LanEquipmentPreset.get(matchConfig.remotePresetForRole(localPlayerRole));
+        LanEquipmentPreset localPreset = matchConfig.loadoutForRole(localPlayerRole);
+        LanEquipmentPreset remotePreset = matchConfig.remoteLoadoutForRole(localPlayerRole);
         localMatchProfile = localProfile.withPreset(localPreset, matchConfig.matchLevel);
         remoteMatchProfile = remoteProfile.withPreset(remotePreset, matchConfig.matchLevel);
         LanNativeBridge.setMatchProfiles(localMatchProfile, remoteMatchProfile);

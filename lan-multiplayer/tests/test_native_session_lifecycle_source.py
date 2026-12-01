@@ -65,11 +65,11 @@ class NativeSessionLifecycleSourceTests(unittest.TestCase):
         viewer_init = SOURCE[start:end]
 
         self.assertIn(
-            'clone_shadow_profile(\n            player_profile, "ViewerInit-Shadow-esquerda")',
+            'player_profile, player_one_equipment, "ViewerInit-P1-esquerda")',
             viewer_init,
         )
         self.assertIn(
-            'clone_shadow_profile(\n            opponent_profile, "ViewerInit-Shadow-direita")',
+            'opponent_profile, player_two_equipment, "ViewerInit-P2-direita")',
             viewer_init,
         )
         self.assertIn(
@@ -92,6 +92,47 @@ class NativeSessionLifecycleSourceTests(unittest.TestCase):
         self.assertIn("PROFILE_WEAPON_PERKS_OFFSET", clear)
         self.assertIn("PROFILE_ARMOR_PERKS_OFFSET", clear)
         self.assertIn("PROFILE_HELM_PERKS_OFFSET", clear)
+
+    def test_random_loadouts_are_not_replaced_by_the_old_canonical_set(self) -> None:
+        clone_start = SOURCE.index("static void *clone_shadow_profile")
+        clone_end = SOURCE.index(
+            "static void *hooked_random_fighter_profile_create", clone_start
+        )
+        clone = SOURCE[clone_start:clone_end]
+        self.assertIn("apply_profile_equipment(clone, equipment", clone)
+        self.assertNotIn("canonical_shadow_profile", clone)
+
+        ctor_start = SOURCE.index("static void hooked_fighter_ctor")
+        ctor_end = SOURCE.index("static void hooked_pre_fight_viewer_init", ctor_start)
+        ctor = SOURCE[ctor_start:ctor_end]
+        self.assertNotIn("apply_profile_equipment", ctor)
+        self.assertIn("loadoutPreservado=1", ctor)
+
+    def test_each_visual_side_uses_its_own_authoritative_loadout(self) -> None:
+        prepare_start = SOURCE.index("static void *prepare_pvp_fight_config")
+        prepare_end = SOURCE.index(
+            "static void *hooked_fight_config_equipment_rule_get", prepare_start
+        )
+        prepare = SOURCE[prepare_start:prepare_end]
+        self.assertIn("snapshot_player_one_profile()", prepare)
+        self.assertIn("snapshot_player_two_profile()", prepare)
+        self.assertIn("player_profile, player_one_equipment", prepare)
+        self.assertIn("original_opponent, player_two_equipment", prepare)
+        self.assertIn("&lan_local_profile", prepare)
+        self.assertIn("&lan_remote_profile", prepare)
+
+    def test_player_identity_is_fixed_to_the_same_world_side_on_both_devices(self) -> None:
+        p1_start = SOURCE.index("static struct remote_fighter_profile snapshot_player_one_profile")
+        p2_end = SOURCE.index("static void *first_list_item", p1_start)
+        mapping = SOURCE[p1_start:p2_end]
+        self.assertIn(
+            "role == 2 ? snapshot_remote_profile() : snapshot_local_profile()",
+            mapping,
+        )
+        self.assertIn(
+            "role == 2 ? snapshot_local_profile() : snapshot_remote_profile()",
+            mapping,
+        )
 
     def test_authoritative_health_is_mirrored_only_to_transient_viewer_profiles(self) -> None:
         start = SOURCE.index("static void sync_authoritative_health_to_viewer")

@@ -9,41 +9,42 @@ import java.security.MessageDigest;
 import java.util.Arrays;
 import java.util.Locale;
 
-/** Tier e presets escolhidos uma unica vez pela autoridade da sala. */
+/** Nivel e loadouts explícitos escolhidos uma unica vez pela autoridade da sala. */
 final class LanMatchConfig {
-    private static final int VERSION = 1;
-    private static final int HEADER_SIZE = 12;
-    private static final int MAX_PRESET_BYTES = 32;
+    private static final int VERSION = 2;
+    private static final int HEADER_SIZE = 16;
+    private static final int MAX_ITEM_BYTES = 32;
 
     final int matchLevel;
     final long seed;
-    final String playerOnePreset;
-    final String playerTwoPreset;
+    final LanEquipmentPreset playerOne;
+    final LanEquipmentPreset playerTwo;
 
-    LanMatchConfig(int matchLevel, long seed, String playerOnePreset, String playerTwoPreset) {
-        if (matchLevel < 1 || matchLevel > 52 || seed == 0) {
+    LanMatchConfig(int matchLevel, long seed, LanEquipmentPreset playerOne,
+        LanEquipmentPreset playerTwo) {
+        if (matchLevel < 1 || matchLevel > 52 || seed == 0 || playerOne == null || playerTwo == null) {
             throw new IllegalArgumentException("configuracao de partida fora do intervalo");
         }
-        LanEquipmentPreset.get(playerOnePreset);
-        LanEquipmentPreset.get(playerTwoPreset);
         this.matchLevel = matchLevel;
         this.seed = seed;
-        this.playerOnePreset = playerOnePreset;
-        this.playerTwoPreset = playerTwoPreset;
+        this.playerOne = playerOne;
+        this.playerTwo = playerTwo;
     }
 
     byte[] encode() throws Exception {
-        byte[] playerOne = encodePreset(playerOnePreset);
-        byte[] playerTwo = encodePreset(playerTwoPreset);
-        ByteArrayOutputStream bytes = new ByteArrayOutputStream(HEADER_SIZE + playerOne.length + playerTwo.length);
+        byte[][] fields = {
+            encodeItem(playerOne.weapon), encodeItem(playerOne.armor), encodeItem(playerOne.helm),
+            encodeItem(playerTwo.weapon), encodeItem(playerTwo.armor), encodeItem(playerTwo.helm)
+        };
+        int size = HEADER_SIZE;
+        for (byte[] field : fields) size += field.length;
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream(size);
         try (DataOutputStream output = new DataOutputStream(bytes)) {
             output.writeByte(VERSION);
             output.writeByte(matchLevel);
             output.writeLong(seed);
-            output.writeByte(playerOne.length);
-            output.writeByte(playerTwo.length);
-            output.write(playerOne);
-            output.write(playerTwo);
+            for (byte[] field : fields) output.writeByte(field.length);
+            for (byte[] field : fields) output.write(field);
         }
         return bytes.toByteArray();
     }
@@ -55,16 +56,25 @@ final class LanMatchConfig {
         }
         int level = input.get() & 0xff;
         long seed = input.getLong();
-        int playerOneSize = input.get() & 0xff;
-        int playerTwoSize = input.get() & 0xff;
-        if (playerOneSize < 1 || playerTwoSize < 1
-            || playerOneSize > MAX_PRESET_BYTES || playerTwoSize > MAX_PRESET_BYTES
-            || input.remaining() != playerOneSize + playerTwoSize) {
-            throw new IllegalArgumentException("tamanho dos presets da partida invalido");
+        int[] sizes = new int[6];
+        int fieldsSize = 0;
+        for (int index = 0; index < sizes.length; index++) {
+            sizes[index] = input.get() & 0xff;
+            if (sizes[index] < 1 || sizes[index] > MAX_ITEM_BYTES) {
+                throw new IllegalArgumentException("tamanho dos equipamentos da partida invalido");
+            }
+            fieldsSize += sizes[index];
         }
-        String playerOne = readPreset(input, playerOneSize);
-        String playerTwo = readPreset(input, playerTwoSize);
-        return new LanMatchConfig(level, seed, playerOne, playerTwo);
+        if (input.remaining() != fieldsSize) {
+            throw new IllegalArgumentException("payload dos equipamentos da partida invalido");
+        }
+        String[] fields = new String[6];
+        for (int index = 0; index < fields.length; index++) {
+            fields[index] = readItem(input, sizes[index]);
+        }
+        return new LanMatchConfig(level, seed,
+            new LanEquipmentPreset(fields[0], fields[1], fields[2]),
+            new LanEquipmentPreset(fields[3], fields[4], fields[5]));
     }
 
     long fingerprint() {
@@ -77,32 +87,39 @@ final class LanMatchConfig {
         }
     }
 
-    String presetForRole(int role) {
-        return role == 1 ? playerOnePreset : playerTwoPreset;
+    LanEquipmentPreset loadoutForRole(int role) {
+        return role == 1 ? playerOne : playerTwo;
     }
 
-    String remotePresetForRole(int role) {
-        return role == 1 ? playerTwoPreset : playerOnePreset;
+    LanEquipmentPreset remoteLoadoutForRole(int role) {
+        return role == 1 ? playerTwo : playerOne;
     }
 
     String toJson() {
         return String.format(Locale.ROOT,
-            "{\"level\":%d,\"seed\":\"%s\",\"fingerprint\":\"%016x\","
-                + "\"playerOnePreset\":\"%s\",\"playerTwoPreset\":\"%s\"}",
-            matchLevel, Long.toUnsignedString(seed), fingerprint(), playerOnePreset, playerTwoPreset);
+            "{\"level\":%d,\"seed\":\"%s\",\"fingerprint\":\"%016x\"," +
+                "\"playerOne\":%s,\"playerTwo\":%s}",
+            matchLevel, Long.toUnsignedString(seed), fingerprint(),
+            loadoutJson(playerOne), loadoutJson(playerTwo));
     }
 
-    private static byte[] encodePreset(String value) {
-        byte[] encoded = value.getBytes(StandardCharsets.UTF_8);
-        if (encoded.length < 1 || encoded.length > MAX_PRESET_BYTES) {
-            throw new IllegalArgumentException("nome de preset invalido");
+    private static String loadoutJson(LanEquipmentPreset value) {
+        return String.format(Locale.ROOT,
+            "{\"weapon\":\"%s\",\"armor\":\"%s\",\"helm\":\"%s\"}",
+            value.weapon, value.armor, value.helm);
+    }
+
+    private static byte[] encodeItem(String value) {
+        byte[] encoded = value.getBytes(StandardCharsets.US_ASCII);
+        if (encoded.length < 1 || encoded.length > MAX_ITEM_BYTES) {
+            throw new IllegalArgumentException("ID de equipamento invalido");
         }
         return encoded;
     }
 
-    private static String readPreset(ByteBuffer input, int size) {
+    private static String readItem(ByteBuffer input, int size) {
         byte[] encoded = new byte[size];
         input.get(encoded);
-        return new String(encoded, StandardCharsets.UTF_8);
+        return new String(encoded, StandardCharsets.US_ASCII);
     }
 }

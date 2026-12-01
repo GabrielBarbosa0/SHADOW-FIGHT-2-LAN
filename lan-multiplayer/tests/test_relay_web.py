@@ -14,6 +14,7 @@ class FakeRelay:
     def __init__(self, *_args: object, port: int, **_kwargs: object) -> None:
         self.local_addresses = (("127.0.0.1", port),)
         self.closed = False
+        self.equipment_rule: tuple[str, int] | None = None
 
     def poll(self, timeout: float = 0.0) -> list[object]:
         time.sleep(min(timeout, 0.01))
@@ -24,6 +25,9 @@ class FakeRelay:
 
     def close(self) -> None:
         self.closed = True
+
+    def set_equipment_rule(self, mode: str, seed: int) -> None:
+        self.equipment_rule = (mode, seed)
 
 
 class RelayWebTests(unittest.TestCase):
@@ -94,6 +98,32 @@ class RelayWebTests(unittest.TestCase):
         )
         self.assertEqual(status, 400)
         self.assertIn("quatro", str(body["error"]))
+
+    def test_equipment_mode_and_reroll_update_both_player_cards(self) -> None:
+        status, state = self.request_json(
+            "/api/equipment/mode", method="POST", body={"mode": "random"}
+        )
+        self.assertEqual(status, 200)
+        self.assertTrue(state["equipmentRandom"])
+        first_seed = state["equipmentSeed"]
+        player_one = state["players"][0]["loadout"]
+        player_two = state["players"][1]["loadout"]
+        self.assertNotEqual(player_one["weapon"], player_two["weapon"])
+        self.assertNotEqual(player_one["armor"], player_two["armor"])
+        self.assertNotEqual(player_one["helm"], player_two["helm"])
+
+        status, rerolled = self.request_json(
+            "/api/equipment/reroll", method="POST", body={}
+        )
+        self.assertEqual(status, 200)
+        self.assertNotEqual(rerolled["equipmentSeed"], first_seed)
+
+    def test_reroll_requires_random_mode(self) -> None:
+        status, body = self.request_json(
+            "/api/equipment/reroll", method="POST", body={}
+        )
+        self.assertEqual(status, 400)
+        self.assertIn("aleatório", str(body["error"]))
 
 
 if __name__ == "__main__":
