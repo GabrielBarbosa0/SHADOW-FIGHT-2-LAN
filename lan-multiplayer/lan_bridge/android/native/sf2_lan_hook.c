@@ -425,6 +425,7 @@ static _Atomic uintptr_t lan_active_pre_fight;
 static _Atomic uintptr_t lan_viewer_profiles[2];
 static _Atomic uint32_t lan_viewer_health_bits[2];
 static _Atomic uint32_t lan_viewer_health_log_count;
+static _Atomic uint32_t lan_viewer_health_epoch;
 static _Atomic uint32_t lan_fight_generation;
 static _Atomic int64_t fight_created_at_ms;
 static _Atomic int64_t fight_start_at_ms;
@@ -1287,6 +1288,8 @@ static void disarm_lan_after_return_to_dojo(void) {
         atomic_store_explicit(
             &lan_viewer_health_bits[side], UINT32_MAX, memory_order_release);
     }
+    atomic_store_explicit(
+        &lan_viewer_health_epoch, UINT32_MAX, memory_order_release);
     atomic_store_explicit(&fight_start_at_ms, 0, memory_order_release);
     atomic_store_explicit(&fight_start_method_invoked, false, memory_order_release);
     LOGI("Arena LAN desarmada ao retornar ao dojo; Duelo original preservado.");
@@ -1617,6 +1620,8 @@ static void hooked_pre_fight_viewer_init(
         }
         atomic_store_explicit(
             &lan_viewer_health_log_count, 0, memory_order_release);
+        atomic_store_explicit(
+            &lan_viewer_health_epoch, UINT32_MAX, memory_order_release);
     }
 }
 
@@ -3133,9 +3138,43 @@ static void trace_selected_fighter_actions(void);
 // HP from those viewer profiles, while authoritative combat changes the two
 // Fighter profiles. Mirror only normalized HP into the presentation clones;
 // this preserves save isolation and leaves damage/result ownership untouched.
+static void reset_viewer_life_bars_for_new_round(void) {
+    void *pre_fight = (void *)atomic_load_explicit(
+        &lan_active_pre_fight, memory_order_acquire);
+    void *viewer = pre_fight == NULL ? NULL
+        : *(void **)((uint8_t *)pre_fight + PRE_FIGHT_VIEWER_OFFSET);
+    if (viewer == NULL) return;
+
+    const uintptr_t model_offsets[2] = {
+        VIEWER_LEFT_MODEL_OFFSET, VIEWER_RIGHT_MODEL_OFFSET
+    };
+    unsigned reset = 0;
+    for (size_t side = 0; side < 2; side++) {
+        void *screen_model = *(void **)((uint8_t *)viewer + model_offsets[side]);
+        void *life_bar = screen_model == NULL ? NULL
+            : *(void **)((uint8_t *)screen_model + SCREEN_MODEL_LIFE_BAR_OFFSET);
+        if (life_bar == NULL) continue;
+        *(float *)((uint8_t *)life_bar + LIFE_BAR_VALUE_OFFSET) = 1.0f;
+        *(float *)((uint8_t *)life_bar + LIFE_BAR_HIT_VALUE_OFFSET) = 1.0f;
+        reset++;
+    }
+    LOGI("COMBAT_HUD_ROUND_RESET epoch=%u bars=%u",
+        combat_current_epoch(), reset);
+}
+
 static void sync_authoritative_health_to_viewer(void *fight) {
     if (fight == NULL || combat_health_get == NULL ||
         original_profile_health_set == NULL) return;
+    uint32_t epoch = combat_current_epoch();
+    uint32_t previous_epoch = atomic_exchange_explicit(
+        &lan_viewer_health_epoch, epoch, memory_order_acq_rel);
+    bool new_round = previous_epoch != UINT32_MAX && previous_epoch != epoch;
+    if (previous_epoch != epoch) {
+        for (size_t side = 0; side < 2; side++) {
+            atomic_store_explicit(
+                &lan_viewer_health_bits[side], UINT32_MAX, memory_order_release);
+        }
+    }
     void *fighters[2] = {
         *(void **)((uint8_t *)fight + FIGHT_PLAYER_OFFSET),
         *(void **)((uint8_t *)fight + FIGHT_OPPONENT_OFFSET),
@@ -3159,6 +3198,10 @@ static void sync_authoritative_health_to_viewer(void *fight) {
                 side + 1, health, viewer_profile);
         }
     }
+    // O setter do perfil propaga reducoes durante o round, mas PlayerLifeBar
+    // conserva seus floats animados quando a vida aumenta de volta para 1.
+    // No avanço de época, reinicie somente esses dois valores de apresentação.
+    if (new_round) reset_viewer_life_bars_for_new_round();
 }
 #endif
 

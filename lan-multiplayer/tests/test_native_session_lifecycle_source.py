@@ -184,6 +184,15 @@ class NativeSessionLifecycleSourceTests(unittest.TestCase):
         self.assertIn("combat_health_get(fighters[side]", sync)
         self.assertIn("original_profile_health_set(viewer_profile, health", sync)
         self.assertNotIn("player_profile", sync)
+        self.assertIn("lan_viewer_health_epoch", sync)
+        self.assertIn("if (new_round) reset_viewer_life_bars_for_new_round()", sync)
+
+        reset_start = SOURCE.index("static void reset_viewer_life_bars_for_new_round")
+        reset_end = SOURCE.index("static void sync_authoritative_health_to_viewer", reset_start)
+        reset = SOURCE[reset_start:reset_end]
+        self.assertIn("LIFE_BAR_VALUE_OFFSET) = 1.0f", reset)
+        self.assertIn("LIFE_BAR_HIT_VALUE_OFFSET) = 1.0f", reset)
+        self.assertIn("COMBAT_HUD_ROUND_RESET", reset)
 
         start = SOURCE.index("static void hooked_fight_scene_fixed_update")
         end = SOURCE.index("static void hooked_fight_fixed_update", start)

@@ -592,3 +592,32 @@ Passaram 106 testes Python e a assinatura APK foi validada nos esquemas v2/v3.
 O gate manual principal é confirmar que Espada Ninja, Armadura de Kendo e Sem
 Elmo de P1 aparecem de forma idêntica nas duas telas, enquanto P2, vida, piso e
 movimentação continuam sem regressão.
+
+### Candidata p217: reinicialização visual da vida entre rounds
+
+O teste manual da p216 confirmou o equipamento correto de P1 e P2, a redução
+normal da vida e a estabilidade da luta. Na troca para o segundo round, porém,
+a barra esquerda da instância convidada conservou visualmente a vida baixa do
+round anterior, embora a vida real tivesse sido restaurada.
+
+Os logs confirmaram a separação entre estado e apresentação: no convidado, P1
+foi escrito de `0.204127401` para `1.0`; em seguida os dois Fighters foram
+amostrados com HP `1.0` e a época avançou de 1 para 2. Portanto combate,
+transporte e reset nativo estavam corretos. O valor antigo permaneceu apenas
+nos floats animados de `PlayerLifeBar`.
+
+A p217 acompanha a época já usada pelo protocolo de combate. Quando ela avança,
+o espelho de HP é invalidado para reenviar os dois valores aos perfis
+transitórios e os campos visuais `value` e `hitValue` das barras esquerda e
+direita são reiniciados em `1.0`. Essa rotina não escreve na vida dos Fighters,
+não toca no save e não é executada durante dano normal no mesmo round.
+
+APK gerada, assinada e deliberadamente não instalada:
+
+- `dist/Shadow-Fight-2-Definitive-Edition-LAN-prototype-217-round-hud-health-reset.apk`
+- SHA-256: `9D3FC11707D45171EE1F24E39E2C8421B69DB369B38662CF7C41F81921585D80`
+
+Passaram 106 testes Python e a assinatura APK foi validada nos esquemas v2/v3.
+O gate manual é encerrar um round com pelo menos um jogador ferido e confirmar
+que as duas barras aparecem cheias no início do round seguinte, voltando a
+diminuir normalmente depois do primeiro golpe.
