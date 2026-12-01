@@ -47,10 +47,12 @@ Set-Location .\lan-multiplayer
 python -m unittest discover -s tests -v
 ```
 
-## Iniciar o relay com interface gráfica
+## Iniciar o relay com interface web
 
-No Windows, abra `INICIAR-RELAY-LAN.bat` na raiz do repositório. A janela inicia
-automaticamente o relay UDP na porta `24190` e mostra:
+No Windows, abra `INICIAR-RELAY-LAN.bat` na raiz do repositório. O iniciador
+mantém um terminal pequeno para o servidor, abre `http://127.0.0.1:8765/` no
+navegador e inicia automaticamente o relay UDP na porta `24190`. A página usa
+diretamente o desenho aprovado em `lab/Relay-UI-Lab` e mostra:
 
 - os endereços IP que podem ser usados pelos celulares;
 - o código compartilhado da sala;
@@ -58,10 +60,20 @@ automaticamente o relay UDP na porta `24190` e mostra:
 - configuração da partida, início da luta e eventuais erros de conexão.
 
 Os dois celulares devem usar o mesmo IP do computador, código de sala e porta.
-O iniciador usa `pythonw`, portanto não mantém uma janela de terminal aberta. Se
-o Firewall do Windows solicitar autorização, permita o Python em redes privadas.
-A interface carrega privadamente `assets/fonts/sakkal-majalla-bold.ttf`, a mesma
-fonte utilizada pelo lobby LAN dentro do APK, sem instalá-la globalmente no Windows.
+Se o Firewall do Windows solicitar autorização, permita o Python em redes
+privadas. O servidor HTTP fica restrito ao próprio computador por padrão; a
+porta UDP continua acessível aos dois aparelhos. Fechar o terminal encerra a
+interface web e o relay. Também é possível iniciar manualmente:
+
+```powershell
+Set-Location .\lan-multiplayer
+python -m lan_bridge.relay_web
+```
+
+A interface carrega `assets/fonts/sakkal-majalla-bold.ttf`, a mesma fonte
+utilizada pelo lobby LAN dentro do APK, sem instalá-la globalmente no Windows.
+O relay UDP, o servidor HTTP e o front-end permanecem separados: alterações em
+`lan_bridge/web/` não modificam o protocolo da luta.
 
 Antes de gerar uma build, consulte
 [`docs/LAN-MODE-DEVELOPMENT.md`](docs/LAN-MODE-DEVELOPMENT.md). O APK original,
