@@ -384,3 +384,89 @@ Os logs integrais e os snapshots usados nesta análise foram preservados em
 não faz parte do commit. A p208 passa a ser o checkpoint funcional para os
 próximos experimentos; sincronização de física/posição e limpeza de efeitos de
 encantamento permanecem explicitamente fora deste marco.
+
+### Candidata p209: reconciliação espacial e perfis visuais sem perks
+
+A p209 parte integralmente da APK p208 e mantém autoridade de HP/resultado,
+pacing por geração e isolamento do save. Para atacar a divergência observada
+depois de um `CRITICAL`, ela reativa o caminho experimental validado
+parcialmente na p151: depois do `FightScene.FixedUpdate`, somente o modelo
+físico do lutador remoto é transladado até o deslocamento publicado pelo dono
+desse lutador. A aplicação continua dividida por papel (P1 publica o lutador
+esquerdo; P2 publica o direito), preserva a calibração da geração e rejeita
+pacotes velhos ou deltas não finitos/excessivos. `SF2LAN_TRACE_SPATIAL` ficou
+ativo para o teste manual conseguir correlacionar posições local, recebida e
+alvo.
+
+O efeito unilateral de encantamento foi tratado antes da criação do Fighter.
+`PreFight.ViewerInit` agora recebe duas cópias transitórias independentes do
+perfil canônico, com as listas de perks de arma, armadura e elmo vazias. Os
+perfis persistentes recebidos do save não são limpos nem modificados por essa
+etapa. `CreateVS`, a fábrica de `RANDOM_EQUIPMENT` e os demais bloqueios de
+equipamento permanecem como proteção posterior.
+
+APK gerada e assinada, deliberadamente não instalada:
+
+- `dist/Shadow-Fight-2-Definitive-Edition-LAN-prototype-209-authoritative-spatial-enchantment-cleanup.apk`
+- SHA-256: `17E0C08550405FFB536A74B11222F2C1A8F1C74E583AB010887E00294F1FDE35`
+- SHA-256 de `libsf2lanhook.so` empacotada:
+  `BFE636D99F16432A0F7668C7753298231A68F85A36A94AF5DCF0F9EB0B539B5E`
+
+Passaram 93 testes Python, a compilação ARM64 com autoridade de HP e tradução
+do modelo, a inspeção dos marcadores nativos e a verificação das assinaturas
+APK v2/v3. O gate manual deve repetir um arremesso crítico, observar possível
+jitter/teleporte, confirmar colisões dos dois lados e verificar que nenhum
+efeito de encantamento aparece no início. Esta candidata ainda não substitui o
+checkpoint p208 até esses pontos serem validados em dois aparelhos.
+
+### Candidata p210: vida autoritativa refletida na HUD isolada
+
+O teste manual da p209 confirmou que dano, fim de round e fim de luta
+continuavam funcionando, mas as duas barras de vida permaneciam visualmente
+cheias. A causa não estava na autoridade de combate: os logs mostraram HP real
+decrescendo até zero e terminais sendo consumidos. A regressão era de
+apresentação. Para impedir o efeito unilateral de encantamento, `ViewerInit`
+passou a receber clones transitórios sem perks; `PlayerLifeBar` lia a vida
+desses clones, enquanto os golpes alteravam os perfis independentes dos
+`Fighter`.
+
+A p210 conserva os clones visuais e o isolamento do save. Depois de cada
+aplicação autoritativa, ela copia somente o HP normalizado dos dois Fighters
+para os respectivos perfis transitórios usados pela HUD. A sincronização roda
+tanto antes de uma eventual retenção de pacing/pausa quanto depois da
+simulação, para cobrir dano remoto recebido e dano local calculado no frame.
+Equipamentos, perks, resultado e perfis persistentes não são modificados por
+esse caminho.
+
+APK gerada, assinada e deliberadamente não instalada:
+
+- `dist/Shadow-Fight-2-Definitive-Edition-LAN-prototype-210-authoritative-hud-health.apk`
+- SHA-256: `DC427958B2A7F65A5021466B31CCE60686E4BEF6149A9AE64F1CF4FD0A283215`
+
+Passaram 94 testes Python e a compilação ARM64 com autoridade de HP,
+reconciliação espacial e rastreamento espacial. A assinatura foi validada nos
+esquemas APK v2/v3. O gate manual é confirmar que as duas barras diminuem em
+ambos os aparelhos sem reaparecimento de efeitos de encantamento e que KO,
+troca de round e fim da luta continuam sincronizados.
+
+### Validação manual da p210 e pendências observadas
+
+O teste manual em 01/12/2026 nas duas instâncias MuMu confirmou que as barras
+de vida voltaram a diminuir e que a luta continuou avançando. Portanto, o
+espelhamento de HP dos Fighters para os perfis transitórios da HUD corrigiu a
+regressão visual introduzida na p209.
+
+O teste também confirmou duas pendências que impedem considerar completo o
+isolamento do modo LAN:
+
+1. A segunda instância recebeu a conquista `CUIDADOSO`. O bloqueio atual de
+   `CurrentValue` cobre os contadores de campanha já auditados, mas ainda não
+   intercepta todo o caminho responsável por conceder conquistas.
+2. O efeito de Frenesi apareceu nas duas telas. Isso indica que a limpeza das
+   listas de perks no `ViewerInit` não elimina todas as fontes de efeitos
+   ativos; o efeito pode ser materializado ou reutilizado depois da criação
+   dos perfis visuais.
+
+Essas ocorrências ficam documentadas como dívidas técnicas. A p210 é aceita
+como checkpoint funcional para sincronização de vida e estabilidade da luta,
+mas não como conclusão do isolamento de conquistas e encantamentos.

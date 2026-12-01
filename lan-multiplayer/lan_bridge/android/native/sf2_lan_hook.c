@@ -420,6 +420,9 @@ static _Atomic uintptr_t lan_remote_ai_planner;
 static _Atomic uintptr_t lan_active_scene;
 static _Atomic uintptr_t lan_active_fight;
 static _Atomic uintptr_t lan_active_pre_fight;
+static _Atomic uintptr_t lan_viewer_profiles[2];
+static _Atomic uint32_t lan_viewer_health_bits[2];
+static _Atomic uint32_t lan_viewer_health_log_count;
 static _Atomic uint32_t lan_fight_generation;
 static _Atomic int64_t fight_created_at_ms;
 static _Atomic int64_t fight_start_at_ms;
@@ -1256,6 +1259,11 @@ static void disarm_lan_after_return_to_dojo(void) {
     atomic_store_explicit(&lan_active_pre_fight, 0, memory_order_release);
     atomic_store_explicit(&lan_active_scene, 0, memory_order_release);
     atomic_store_explicit(&lan_active_fight, 0, memory_order_release);
+    for (size_t side = 0; side < 2; side++) {
+        atomic_store_explicit(&lan_viewer_profiles[side], 0, memory_order_release);
+        atomic_store_explicit(
+            &lan_viewer_health_bits[side], UINT32_MAX, memory_order_release);
+    }
     atomic_store_explicit(&fight_start_at_ms, 0, memory_order_release);
     atomic_store_explicit(&fight_start_method_invoked, false, memory_order_release);
     LOGI("Arena LAN desarmada ao retornar ao dojo; Duelo original preservado.");
@@ -1548,24 +1556,46 @@ static void hooked_pre_fight_viewer_init(
 ) {
     bool session_active = atomic_load_explicit(
         &session_ready, memory_order_acquire);
+    void *effective_player = player_profile;
+    void *effective_opponent = opponent_profile;
     if (session_active) {
         atomic_store_explicit(&profile_item_trace_count, 0u, memory_order_release);
         atomic_store_explicit(
             &profile_item_trace_enabled, true, memory_order_release);
         int32_t role = atomic_load_explicit(
             &lan_player_role, memory_order_acquire);
-        struct remote_fighter_profile canonical_profile = canonical_shadow_profile();
-        bool player_applied = apply_profile_equipment(
-            player_profile, canonical_profile, "ViewerInit-esquerda");
-        bool opponent_applied = apply_profile_equipment(
-            opponent_profile, canonical_profile, "ViewerInit-direita");
+        // ViewerInit e executado antes do Fighter e pode materializar efeitos
+        // do save original mesmo quando CreateVS troca o equipamento depois.
+        // Use perfis transitorios independentes, ja normalizados e sem perks.
+        // Nunca limpe as listas do perfil persistente recebido do save.
+        void *player_shadow = clone_shadow_profile(
+            player_profile, "ViewerInit-Shadow-esquerda");
+        void *opponent_shadow = clone_shadow_profile(
+            opponent_profile, "ViewerInit-Shadow-direita");
+        if (player_shadow != NULL) effective_player = player_shadow;
+        if (opponent_shadow != NULL) effective_opponent = opponent_shadow;
         LOGI(
-            "PreFight.ViewerInit LAN: config=%p player=%p opponent=%p humanoEsquerda=%d humanoDireita=%d role=%d.",
-            viewer_config, player_profile, opponent_profile,
-            player_applied ? 1 : 0, opponent_applied ? 1 : 0, role);
+            "PreFight.ViewerInit LAN: config=%p playerOriginal=%p playerShadow=%p opponentOriginal=%p opponentShadow=%p role=%d.",
+            viewer_config, player_profile, player_shadow, opponent_profile,
+            opponent_shadow, role);
     }
     original_pre_fight_viewer_init(
-        self, viewer_config, player_profile, opponent_profile, show_fight, method);
+        self, viewer_config, effective_player, effective_opponent, show_fight, method);
+    if (session_active) {
+        atomic_store_explicit(
+            &lan_viewer_profiles[0], (uintptr_t)effective_player,
+            memory_order_release);
+        atomic_store_explicit(
+            &lan_viewer_profiles[1], (uintptr_t)effective_opponent,
+            memory_order_release);
+        for (size_t side = 0; side < 2; side++) {
+            atomic_store_explicit(
+                &lan_viewer_health_bits[side], UINT32_MAX,
+                memory_order_release);
+        }
+        atomic_store_explicit(
+            &lan_viewer_health_log_count, 0, memory_order_release);
+    }
 }
 
 // CreateVS e o primeiro ponto conhecido que recebe os perfis do jogador e
@@ -3069,6 +3099,41 @@ static void trace_selected_fighter_actions(void);
 
 #include "sf2_lan_combat_probe.h"
 
+#ifdef SF2LAN_EXPERIMENT_HEALTH_AUTHORITY
+// ViewerInit receives independent no-perk profile clones so presentation can
+// never materialize enchantments from the persistent save. PlayerLifeBar reads
+// HP from those viewer profiles, while authoritative combat changes the two
+// Fighter profiles. Mirror only normalized HP into the presentation clones;
+// this preserves save isolation and leaves damage/result ownership untouched.
+static void sync_authoritative_health_to_viewer(void *fight) {
+    if (fight == NULL || combat_health_get == NULL ||
+        original_profile_health_set == NULL) return;
+    void *fighters[2] = {
+        *(void **)((uint8_t *)fight + FIGHT_PLAYER_OFFSET),
+        *(void **)((uint8_t *)fight + FIGHT_OPPONENT_OFFSET),
+    };
+    for (size_t side = 0; side < 2; side++) {
+        void *viewer_profile = (void *)atomic_load_explicit(
+            &lan_viewer_profiles[side], memory_order_acquire);
+        if (fighters[side] == NULL || viewer_profile == NULL) continue;
+        float health = combat_health_get(fighters[side], NULL);
+        if (!isfinite(health) || health < 0.0f || health > 1.0f) continue;
+        uint32_t health_bits = float_bits(health);
+        uint32_t previous = atomic_exchange_explicit(
+            &lan_viewer_health_bits[side], health_bits, memory_order_acq_rel);
+        if (previous == health_bits) continue;
+        original_profile_health_set(viewer_profile, health, NULL);
+        uint32_t log_index = atomic_fetch_add_explicit(
+            &lan_viewer_health_log_count, 1, memory_order_relaxed);
+        if (log_index < 24) {
+            LOGI(
+                "COMBAT_HUD_HP_SYNC player=%zu hp=%.9g viewerProfile=%p",
+                side + 1, health, viewer_profile);
+        }
+    }
+}
+#endif
+
 #ifdef SF2LAN_EXPERIMENT_MODEL_TRANSLATION
 static void reconcile_remote_model(void *fight) {
     void *fighters[2] = {NULL, NULL};
@@ -3238,6 +3303,7 @@ static void hooked_fight_scene_fixed_update(void *self, const void *method) {
         // Otherwise a peer waiting for the defeated owner's clock can never
         // consume that owner's KO and release the hold.
         combat_sync_step(fight);
+        sync_authoritative_health_to_viewer(fight);
 #endif
         // A aplicacao ocorre na thread Unity antes de qualquer bloqueio da
         // simulacao. Assim, um pacote de retomada ainda fecha a tela de pausa
@@ -3264,6 +3330,9 @@ static void hooked_fight_scene_fixed_update(void *self, const void *method) {
     if (lan_active) trace_selected_fighter_actions();
 #if defined(SF2LAN_TRACE_COMBAT) || defined(SF2LAN_EXPERIMENT_HEALTH_AUTHORITY)
     if (lan_active) combat_sync_step(fight);
+#ifdef SF2LAN_EXPERIMENT_HEALTH_AUTHORITY
+    if (lan_active) sync_authoritative_health_to_viewer(fight);
+#endif
     if (lan_active) trace_combat_health(fight);
 #endif
 #ifdef SF2LAN_TRACE_ACTION_PHASE
