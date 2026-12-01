@@ -181,6 +181,7 @@ static int32_t (*animation_current_frame)(void *, const void *);
 #define PROFILE_MAGIC_OFFSET 0xE0u
 #define PROFILE_NAME_OFFSET 0x188u
 #define PROFILE_AVATAR_OFFSET 0x198u
+#define PROFILE_MODEL_RESOURCES_OFFSET 0x28u
 #define PROFILE_WEAPON_PERKS_OFFSET 0x1B0u
 #define PROFILE_ARMOR_PERKS_OFFSET 0x1B8u
 #define PROFILE_HELM_PERKS_OFFSET 0x1C0u
@@ -724,6 +725,30 @@ static void *resolve_managed_class(const char *name) {
     return resolve_managed_class_in_namespace("", name);
 }
 
+// Defined by sf2_lan_arena.h later in this translation unit. Profiles copied
+// by the game's copy constructor retain references to these mutable List<T>
+// instances, so LAN clones must detach them before rebuilding resources or
+// clearing perks.
+static void *arena_copy_reference_list(void *source);
+static void set_managed_field(void *owner, void **target, void *value);
+
+static bool detach_profile_reference_list(
+    void *copy,
+    void *source,
+    size_t offset,
+    const char *label
+) {
+    void *source_list = *(void **)((uint8_t *)source + offset);
+    if (source_list == NULL) return true;
+    void *detached = arena_copy_reference_list(source_list);
+    if (detached == NULL) {
+        LOGE("Perfil LAN: falha ao isolar lista %s offset=0x%zx.", label, offset);
+        return false;
+    }
+    set_managed_field(copy, (void **)((uint8_t *)copy + offset), detached);
+    return true;
+}
+
 static void *clone_player_profile(void *source) {
     if (source == NULL || il2cpp_object_new == NULL || player_profile_copy_ctor == NULL) {
         return NULL;
@@ -738,6 +763,16 @@ static void *clone_player_profile(void *source) {
     void *copy = il2cpp_object_new(player_profile_class);
     if (copy == NULL) return NULL;
     player_profile_copy_ctor(copy, source, NULL);
+    bool detached =
+        detach_profile_reference_list(
+            copy, source, PROFILE_MODEL_RESOURCES_OFFSET, "model-resources") &&
+        detach_profile_reference_list(
+            copy, source, PROFILE_WEAPON_PERKS_OFFSET, "weapon-perks") &&
+        detach_profile_reference_list(
+            copy, source, PROFILE_ARMOR_PERKS_OFFSET, "armor-perks") &&
+        detach_profile_reference_list(
+            copy, source, PROFILE_HELM_PERKS_OFFSET, "helm-perks");
+    if (!detached) return NULL;
     return copy;
 }
 
@@ -1493,12 +1528,33 @@ static void hooked_fighter_ctor(
     void *profile,
     const void *method
 ) {
-    if (constructing_lan_fight && atomic_load_explicit(
-        &session_ready, memory_order_acquire)) {
+    if (lan_equipment_lock_active()) {
         int32_t role = atomic_load_explicit(&lan_player_role, memory_order_acquire);
+        uintptr_t profile_address = (uintptr_t)profile;
+        uintptr_t player_one_profile = atomic_load_explicit(
+            &lan_local_profile, memory_order_acquire);
+        uintptr_t player_two_profile = atomic_load_explicit(
+            &lan_remote_profile, memory_order_acquire);
+        const char *side = "auxiliar";
+        bool refreshed = true;
+
+        // PreFight reconstrói o perfil da esquerda a partir do save depois de
+        // CreateVS, enquanto a fábrica RANDOM_EQUIPMENT já protege o lado
+        // direito. Reaplique o snapshot somente aos dois perfis transitórios
+        // registrados pela arena, no último ponto antes de Fighter copiar a
+        // lista física de recursos. Nunca altere o PlayerProfile persistente.
+        if (profile_address == player_one_profile) {
+            side = "P1-esquerda";
+            refreshed = apply_profile_equipment(
+                profile, snapshot_player_one_profile(), "FighterCtor-P1-esquerda");
+        } else if (profile_address == player_two_profile) {
+            side = "P2-direita";
+            refreshed = apply_profile_equipment(
+                profile, snapshot_player_two_profile(), "FighterCtor-P2-direita");
+        }
         LOGI(
-            "Fighter.ctor LAN: fighter=%p profile=%p loadoutPreservado=1 role=%d.",
-            fighter, profile, role);
+            "Fighter.ctor LAN: fighter=%p profile=%p lado=%s loadoutReaplicado=%d role=%d.",
+            fighter, profile, side, refreshed ? 1 : 0, role);
     }
     original_fighter_ctor(fighter, profile, method);
     audit_string_list("ctor-profile+28", *(void **)((uint8_t *)profile + 0x28u));
@@ -2796,13 +2852,15 @@ static bool prepare_remote_fight_authority(
     }
 
     size_t base = remote_index * 3;
+    // X is the shared fight axis and is the coordinate needed to reconcile
+    // knockback/CRITICAL distance. Y/Z belong to each locally built model's
+    // coordinate space; copying their cross-device offset lifted the remote
+    // fighter above the floor when equipment changed its visual bounds.
     targets[remote_index] = (Vector3Value){
         spatial_anchor_local[base] +
             (remote_position.x - spatial_anchor_remote[base]),
-        spatial_anchor_local[base + 1] +
-            (remote_position.y - spatial_anchor_remote[base + 1]),
-        spatial_anchor_local[base + 2] +
-            (remote_position.z - spatial_anchor_remote[base + 2]),
+        local_position.y,
+        local_position.z,
     };
 #ifdef SF2LAN_TRACE_SPATIAL
     static uint32_t last_spatial_trace_tick;

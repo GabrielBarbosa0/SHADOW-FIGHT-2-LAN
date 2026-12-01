@@ -93,6 +93,31 @@ class NativeSessionLifecycleSourceTests(unittest.TestCase):
         self.assertIn("PROFILE_ARMOR_PERKS_OFFSET", clear)
         self.assertIn("PROFILE_HELM_PERKS_OFFSET", clear)
 
+    def test_transient_profile_detaches_visual_resources_and_perks(self) -> None:
+        start = SOURCE.index("static void *clone_player_profile")
+        end = SOURCE.index("static void set_managed_field", start)
+        clone = SOURCE[start:end]
+
+        self.assertIn("PROFILE_MODEL_RESOURCES_OFFSET", clone)
+        self.assertIn("PROFILE_WEAPON_PERKS_OFFSET", clone)
+        self.assertIn("PROFILE_ARMOR_PERKS_OFFSET", clone)
+        self.assertIn("PROFILE_HELM_PERKS_OFFSET", clone)
+        self.assertEqual(clone.count("detach_profile_reference_list("), 4)
+
+    def test_spatial_reconciliation_preserves_local_vertical_coordinates(self) -> None:
+        start = SOURCE.index("static bool prepare_remote_fight_authority")
+        end = SOURCE.index("static void *fighter_root_position_node", start)
+        authority = SOURCE[start:end]
+
+        target_start = authority.index("targets[remote_index] = (Vector3Value)")
+        target_end = authority.index("};", target_start)
+        target = authority[target_start:target_end]
+        self.assertIn("remote_position.x - spatial_anchor_remote[base]", target)
+        self.assertIn("local_position.y", target)
+        self.assertIn("local_position.z", target)
+        self.assertNotIn("remote_position.y", target)
+        self.assertNotIn("remote_position.z", target)
+
     def test_random_loadouts_are_not_replaced_by_the_old_canonical_set(self) -> None:
         clone_start = SOURCE.index("static void *clone_shadow_profile")
         clone_end = SOURCE.index(
@@ -105,8 +130,24 @@ class NativeSessionLifecycleSourceTests(unittest.TestCase):
         ctor_start = SOURCE.index("static void hooked_fighter_ctor")
         ctor_end = SOURCE.index("static void hooked_pre_fight_viewer_init", ctor_start)
         ctor = SOURCE[ctor_start:ctor_end]
-        self.assertNotIn("apply_profile_equipment", ctor)
-        self.assertIn("loadoutPreservado=1", ctor)
+        self.assertIn("profile_address == player_one_profile", ctor)
+        self.assertIn("profile_address == player_two_profile", ctor)
+        self.assertIn("snapshot_player_one_profile()", ctor)
+        self.assertIn("snapshot_player_two_profile()", ctor)
+        self.assertEqual(ctor.count("apply_profile_equipment("), 2)
+        self.assertIn("loadoutReaplicado=%d", ctor)
+
+    def test_fighter_ctor_only_repairs_registered_transient_profiles(self) -> None:
+        start = SOURCE.index("static void hooked_fighter_ctor")
+        end = SOURCE.index("static void hooked_pre_fight_viewer_init", start)
+        ctor = SOURCE[start:end]
+
+        self.assertIn("&lan_local_profile", ctor)
+        self.assertIn("&lan_remote_profile", ctor)
+        self.assertIn("if (lan_equipment_lock_active())", ctor)
+        self.assertNotIn("if (constructing_lan_fight", ctor)
+        self.assertNotIn("snapshot_local_profile()", ctor)
+        self.assertNotIn("snapshot_remote_profile()", ctor)
 
     def test_each_visual_side_uses_its_own_authoritative_loadout(self) -> None:
         prepare_start = SOURCE.index("static void *prepare_pvp_fight_config")

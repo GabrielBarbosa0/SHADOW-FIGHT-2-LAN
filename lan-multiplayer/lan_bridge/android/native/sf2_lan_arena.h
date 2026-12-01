@@ -43,6 +43,15 @@ static void hooked_arena_action_buttons_init(void *self, const void *method) {
     bool previous = arena_initializing_controls;
     arena_initializing_controls = atomic_load(&independent_arena);
     original_action_buttons_init(self, method);
+    if (arena_initializing_controls && self != NULL) {
+        // ActionButtons.Init inherits the persistent player's raid state and
+        // may enable _btnRaidCharge even though the independent LAN arena has
+        // no consumables. Hide that control after the regular initialization;
+        // punch, kick, ranged and magic keep their canonical visibility.
+        ((void (*)(void *, bool, const void *))(
+            il2cpp_image_base + 0x31928B4u))(self, false, NULL);
+        LOGI("LAN arena controls: botao de carga de incursao ocultado.");
+    }
     arena_initializing_controls = previous;
 }
 

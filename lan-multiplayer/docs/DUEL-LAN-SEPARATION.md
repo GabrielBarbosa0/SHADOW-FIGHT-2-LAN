@@ -497,3 +497,98 @@ isolamento do modo LAN:
 Essas ocorrências ficam documentadas como dívidas técnicas. A p210 é aceita
 como checkpoint funcional para sincronização de vida e estabilidade da luta,
 mas não como conclusão do isolamento de conquistas e encantamentos.
+
+### Candidata p214: restauração de vida/posição e remoção do controle de incursão
+
+O teste manual da p213 confirmou que os equipamentos aleatórios passaram a
+aparecer nos jogadores e lados corretos. A mesma candidata, porém, voltou a
+mostrar a vida cheia, apresentou divergência de movimento/posição depois da
+troca de round e exibiu o botão de carga de incursão acima do analógico.
+
+Os logs da luta mostraram que a p213 detectava a troca de round em instantes
+diferentes nos dois processos. A inspeção da biblioteca empacotada confirmou
+que a recompilação anterior não havia conservado os caminhos condicionais de
+autoridade de HP e tradução do modelo que estavam ativos e validados na p210.
+A p214 recompila a mesma base p213 com
+`SF2LAN_EXPERIMENT_HEALTH_AUTHORITY`,
+`SF2LAN_EXPERIMENT_MODEL_TRANSLATION` e `SF2LAN_TRACE_SPATIAL`.
+
+O controle adicional foi identificado no dump como
+`ActionButtons._btnRaidCharge`. `ActionButtons.Init` herda o estado de incursão
+do perfil persistente mesmo quando o loadout LAN usa `NoRanged` e `NoMagic`.
+Depois da inicialização normal dos controles, a arena independente agora chama
+`ShowRaidCharge(false)` exclusivamente no modo LAN. Soco, chute, arma de longo
+alcance e magia mantêm o comportamento original.
+
+APK gerada, assinada e deliberadamente não instalada:
+
+- `dist/Shadow-Fight-2-Definitive-Edition-LAN-prototype-214-health-spatial-no-raid-button.apk`
+- SHA-256: `3887A6160520B0CA78ABDE19F93E948C6939D241E995D422B95F3C06C1560FAC`
+
+Passaram 103 testes Python e a assinatura APK foi validada nos esquemas v2/v3.
+A biblioteca ARM64 empacotada contém os marcadores de sincronização do HUD,
+reconciliação espacial e ocultamento da carga de incursão. O gate manual deve
+confirmar: barras diminuindo nas duas telas, ausência do botão extra e duas
+trocas de round sem posição inicial quebrada ou perda de movimentação.
+
+### Candidata p215: isolamento visual do loadout e reconciliação apenas em X
+
+O teste manual da p214 confirmou a correção da barra de vida e a remoção do
+controle de incursão. O equipamento de P2 também ficou idêntico nas duas telas,
+mas P1 apareceu com arma, armadura e elmo diferentes entre os aparelhos e
+flutuou em uma das instâncias.
+
+Os logs provaram que relay, transporte e perfis transitórios entregavam os
+mesmos IDs nos dois processos. A divergência ocorria depois disso: o construtor
+de cópia de `PlayerProfile` conservava a referência para a lista mutável de
+recursos do modelo no offset `0x28`. Ao reconstruir o modelo do clone LAN, cada
+aparelho ainda reutilizava recursos provenientes do próprio save. As listas de
+perks nos offsets `0x1B0`, `0x1B8` e `0x1C0` apresentavam o mesmo risco de
+compartilhamento.
+
+A p215 cria contêineres e arrays independentes para essas quatro listas antes
+de aplicar o equipamento ou remover encantamentos. Assim, a reconstrução do
+modelo não depende do save local e a limpeza de perks não altera o perfil
+persistente. A reconciliação espacial passou a sincronizar somente o eixo X,
+necessário para distância de arremesso e golpes críticos. Y e Z são preservados
+no espaço local de cada modelo, evitando elevar o lutador acima do piso quando
+os equipamentos têm limites visuais diferentes.
+
+APK gerada, assinada e deliberadamente não instalada:
+
+- `dist/Shadow-Fight-2-Definitive-Edition-LAN-prototype-215-isolated-equipment-x-axis.apk`
+- SHA-256: `81F5F6BA48F01244CD57D2E357BEC77FF6622E0D0CB1E8E081E13E5347A22D8F`
+
+Passaram 105 testes Python e a assinatura APK foi validada nos esquemas v2/v3.
+O gate manual deve confirmar: P1 e P2 com o mesmo equipamento nas duas telas,
+ambos apoiados no piso, barras de vida diminuindo, ausência do botão de incursão
+e pelo menos uma troca de round sem regressão de movimento.
+
+### Candidata p216: guarda final do loadout de P1 no Fighter
+
+O teste manual da p215 confirmou que vida, posição vertical e equipamento de P2
+permaneceram corretos. P1, contudo, voltou a divergir entre os aparelhos. Os
+logs desta luta mostraram duas fases distintas: na primeira construção, P1
+possuía exatamente Espada Ninja, Armadura de Kendo e Sem Elmo nos dois processos;
+na reconstrução de `PreFight`, o mesmo perfil transitório passou a conter os
+itens do save local. No host surgiram bastões, armadura verde e chapéu cônico;
+no convidado, adagas, armadura acolchoada e elmo triangular. P2 permaneceu
+correto porque já era reconstruído pela fábrica `RANDOM_EQUIPMENT` interceptada.
+
+A p216 reaplica o snapshot mundial autoritativo no último ponto anterior à
+cópia física feita pelo construtor de `Fighter`. A guarda só aceita os ponteiros
+dos dois perfis transitórios registrados pela arena: P1 recebe o snapshot da
+esquerda e P2 o snapshot da direita. Perfis auxiliares e o `PlayerProfile`
+persistente não são modificados. A condição usa toda a janela de bloqueio de
+equipamento LAN, pois a reconstrução problemática ocorre depois que a flag
+curta de criação inicial já foi encerrada.
+
+APK gerada, assinada e deliberadamente não instalada:
+
+- `dist/Shadow-Fight-2-Definitive-Edition-LAN-prototype-216-p1-final-loadout-guard.apk`
+- SHA-256: `085304713C3F9A10F1D909B69E99F9DB594CAEB009C0B53561F483C6AE80A117`
+
+Passaram 106 testes Python e a assinatura APK foi validada nos esquemas v2/v3.
+O gate manual principal é confirmar que Espada Ninja, Armadura de Kendo e Sem
+Elmo de P1 aparecem de forma idêntica nas duas telas, enquanto P2, vida, piso e
+movimentação continuam sem regressão.
