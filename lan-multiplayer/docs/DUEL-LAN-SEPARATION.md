@@ -622,20 +622,26 @@ O gate manual é encerrar um round com pelo menos um jogador ferido e confirmar
 que as duas barras aparecem cheias no início do round seguinte, voltando a
 diminuir normalmente depois do primeiro golpe.
 
-### Reteste da p217: Frenesi novamente visível nas duas telas
+### Reteste da p217: efeitos de encantamento ainda visíveis
 
-Em 02/12/2026, um novo teste manual relatou que o efeito de encantamento/Frenesi
-voltou a aparecer simultaneamente nas duas perspectivas. O resultado confirma
-que a pendência observada na p210 sobrevive às correções posteriores de
-equipamento e HUD: limpar as listas de perks dos perfis transitórios durante a
-criação não cobre a fonte tardia que materializa ou reaplica o efeito.
+Em 02/12/2026, um novo teste manual relatou dois efeitos distintos: Frenesi
+proveniente da arma e Shielding proveniente da armadura. Frenesi apareceu
+simultaneamente nas duas perspectivas; Shielding também foi identificado
+visualmente durante o ensaio. A pendência correta abrange todos os efeitos de
+encantamento, que ainda podem ser materializados durante o duelo LAN, e não
+somente um perk ou um tipo de equipamento. O resultado confirma que a pendência
+observada na p210 sobrevive às correções posteriores de equipamento e HUD:
+limpar as listas de perks dos perfis transitórios durante a criação não cobre a
+fonte tardia que materializa ou reaplica esses efeitos.
 
 Este registro é evidência visual relatada pelo teste manual; não houve, neste
 ensaio, captura adicional de `logcat`, status do relay ou diff do save. A p217
 continua sendo o checkpoint de gameplay, mas ainda não pode ser considerada
-isolada de encantamentos. A correção deve instrumentar o primeiro escritor do
-efeito depois da criação dos Fighters e bloquear somente esse caminho durante a
-arena LAN, sem limpar ou editar o perfil persistente.
+isolada de encantamentos. A presença em arma e armadura indica que a investigação
+deve cobrir ao menos os slots de arma, armadura e elmo. A correção deve
+instrumentar o primeiro escritor do efeito depois da criação dos Fighters e
+bloquear todos os caminhos de ativação de encantamentos durante a arena LAN,
+sem limpar ou editar o perfil persistente.
 
 ### Expansão do catálogo de equipamentos da Definitive Edition
 

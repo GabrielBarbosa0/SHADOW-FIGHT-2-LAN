@@ -129,7 +129,7 @@ O APK gerado e ainda sujeito a gate manual está documentado em
 | Pendência | Impacto | Estado |
 | --- | --- | --- |
 | Conquista `CUIDADOSO` ainda pode ser concedida | viola isolamento completo do save/progresso | reproduzida na p210; caminho de conquistas ainda não interceptado |
-| Efeito Frenesi ainda aparece | estado visual/gameplay pode herdar efeito persistente | reproduzido novamente em 02/12/2026 nas duas telas com a p217; limpeza de perks em clones é insuficiente e a fonte tardia ainda não foi localizada |
+| Efeitos de encantamento ainda aparecem | estado visual/gameplay pode herdar qualquer efeito persistente | em 02/12/2026 foram observados Frenesi proveniente da arma e Shielding proveniente da armadura; a pendência abrange todos os encantamentos, a limpeza de perks em clones é insuficiente e a fonte tardia ainda não foi localizada |
 | W.O. por processo morto ou perda de rede | peer restante pode não convergir para terminal | saída voluntária funciona; falta janela de graça para falha abrupta |
 | Gate manual do reset da HUD p217 | barra pode ainda regredir em caso não testado | APK gerada; falta repetir round ferido em dois aparelhos |
 | Normalização real de atributos por nível | itens têm tier acordado, mas atributos internos não estão comprovadamente normalizados | `match_level` existe no protocolo; aplicação nativa completa permanece pendente |
@@ -788,8 +788,9 @@ Ordem que preserva o checkpoint atual:
 
 1. validar manualmente o reset de HUD do p217 e registrar o resultado;
 2. localizar e bloquear somente o caminho de concessão de conquistas na arena LAN;
-3. localizar a fonte tardia do Frenesi, agora reproduzido nas duas telas da
-   p217, sem modificar o perfil persistente;
+3. localizar a fonte tardia dos efeitos de encantamento, usando Frenesi da arma
+   e Shielding da armadura como casos já reproduzidos na p217, sem modificar o
+   perfil persistente;
 4. implementar perda abrupta → janela de graça → W.O. idempotente;
 5. repetir auditoria completa de save e duas partidas consecutivas;
 6. validar atributos/nível dos equipamentos aleatórios;
