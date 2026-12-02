@@ -1,28 +1,25 @@
 @echo off
 setlocal
-cd /d "%~dp0"
 
-set "INSTALLER=%~dp0mumu_installer\app.py"
+set "PROJECT_ROOT=%~dp0"
+set "LAUNCHER=%PROJECT_ROOT%scripts\run-mumu-installer.ps1"
 
-where pyw.exe >nul 2>nul
-if %errorlevel% equ 0 (
-    start "" pyw.exe -3 "%INSTALLER%"
-    exit /b 0
+if not exist "%LAUNCHER%" (
+    echo Nao foi possivel encontrar:
+    echo %LAUNCHER%
+    echo.
+    pause
+    exit /b 1
 )
 
-where pythonw.exe >nul 2>nul
-if %errorlevel% equ 0 (
-    start "" pythonw.exe "%INSTALLER%"
-    exit /b 0
+where python.exe >nul 2>nul
+if errorlevel 1 (
+    echo Python 3 nao foi encontrado no PATH do Windows.
+    echo Instale o Python 3 e tente novamente.
+    echo.
+    pause
+    exit /b 1
 )
 
-where py.exe >nul 2>nul
-if %errorlevel% equ 0 (
-    py.exe -3 "%INSTALLER%"
-    if not errorlevel 1 exit /b 0
-)
-
-echo Python 3 nao foi encontrado.
-echo Instale o Python 3 ou adicione python.exe ao PATH.
-pause
-exit /b 1
+start "" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "%LAUNCHER%"
+exit /b 0

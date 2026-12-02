@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shadow Fight 2 &mdash; Laborat&oacute;rio do Instalador MuMu</title>
+  <link rel="icon" href="../../assets/icons/favicons/mumu-installer.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="lab-header">
+    <div><p class="eyebrow">LABORAT&Oacute;RIO DE INTERFACE</p><h1>Instalador de builds LAN</h1><p>Prot&oacute;tipo visual independente do instalador Python.</p></div>
+    <span class="lab-chip"><i data-lucide="package-check" class="icon"></i> PR&Eacute;VIA DESKTOP</span>
+  </header>
+
+  <main class="workspace">
+    <section class="preview-column" aria-label="Pr&eacute;via do instalador MuMu">
+      <div id="installer-window" class="installer-window">
+        <header class="app-header">
+          <span class="title-icon"><i data-lucide="package-check" class="icon"></i></span>
+          <div class="app-title"><p>FERRAMENTA LOCAL</p><h2>SHADOW FIGHT 2 &mdash; INSTALADOR MUMU</h2></div>
+          <div id="app-status" class="status-pill is-online"><span class="status-dot"></span><span id="app-status-text">2 INST&Acirc;NCIAS PRONTAS</span></div>
+        </header>
+
+        <div class="app-body">
+          <section class="devices-panel panel">
+            <div class="section-heading"><div class="section-title"><i data-lucide="monitor-smartphone" class="icon"></i><div><small>DESTINOS ADB</small><h3>INST&Acirc;NCIAS MUMU</h3></div></div><button id="refresh-all" class="icon-button" type="button"><i data-lucide="refresh-cw" class="icon"></i><span>ATUALIZAR</span></button></div>
+            <div class="device-grid">
+              <article id="device-one" class="device-card is-connected"><span class="device-icon"><i data-lucide="smartphone" class="icon"></i></span><div><small>INST&Acirc;NCIA 1</small><strong>MuMu 1</strong><span>emulator-5554</span></div><b class="device-state"><i data-lucide="circle-check" class="icon"></i><span>CONECTADA</span></b></article>
+              <article id="device-two" class="device-card is-connected"><span class="device-icon"><i data-lucide="smartphone" class="icon"></i></span><div><small>INST&Acirc;NCIA 2</small><strong>MuMu 2</strong><span>emulator-5556</span></div><b class="device-state"><i data-lucide="circle-check" class="icon"></i><span>CONECTADA</span></b></article>
+            </div>
+          </section>
+
+          <div class="content-grid">
+            <section class="builds-panel panel">
+              <div class="section-heading"><div class="section-title"><i data-lucide="folder-open" class="icon"></i><div><small>PASTA DIST</small><h3>BUILDS DISPON&Iacute;VEIS</h3></div></div><span id="build-count" class="count-pill">4 APKs</span></div>
+              <div class="build-table-head"><span>BUILD</span><span>ARQUIVO</span><span>TAMANHO</span><span>MODIFICADO</span></div>
+              <div id="build-list" class="build-list" role="radiogroup" aria-label="Builds dispon&iacute;veis"></div>
+              <div id="empty-builds" class="empty-builds" hidden><i data-lucide="folder-x" class="icon"></i><strong>Nenhum APK encontrado</strong><span>Gere uma build na pasta dist para continuar.</span></div>
+            </section>
+
+            <aside class="install-panel panel">
+              <div class="section-title"><i data-lucide="hard-drive-download" class="icon"></i><div><small>BUILD SELECIONADA</small><h3>PRONTA PARA INSTALAR</h3></div></div>
+              <div class="selected-build"><span class="apk-icon"><i data-lucide="file-archive" class="icon"></i></span><div><small id="selected-build-name">PROT&Oacute;TIPO 210</small><strong id="selected-file">shadow-fight-2-lan-prototype-210.apk</strong><span id="selected-meta">128,4 MB &middot; hoje, 17:42</span></div></div>
+              <div class="install-target"><i data-lucide="git-compare-arrows" class="icon"></i><span><small>DESTINO</small><strong>MuMu 1 + MuMu 2</strong></span></div>
+              <button id="install-build" class="hex-button" type="button"><span><i data-lucide="package-check" class="icon"></i><b>INSTALAR NAS DUAS INST&Acirc;NCIAS</b></span></button>
+              <p class="safe-copy"><i data-lucide="shield-check" class="icon"></i><span>Atualiza com <code>-r -d</code>, preserva os dados do jogo e nunca desinstala o pacote.</span></p>
+            </aside>
+          </div>
+
+          <section class="activity-panel panel">
+            <div class="section-heading"><div class="section-title"><i data-lucide="terminal" class="icon"></i><div><small>EXECU&Ccedil;&Atilde;O</small><h3>ATIVIDADE DA INSTALA&Ccedil;&Atilde;O</h3></div></div><span id="activity-summary">Aguardando instala&ccedil;&atilde;o</span></div>
+            <div class="progress-track"><span id="progress-fill"></span></div>
+            <div class="install-steps"><article id="step-one"><span>1</span><div><small>MUMU 1</small><strong>Aguardando</strong></div><i data-lucide="circle-dashed" class="icon"></i></article><article id="step-two"><span>2</span><div><small>MUMU 2</small><strong>Aguardando</strong></div><i data-lucide="circle-dashed" class="icon"></i></article></div>
+            <div id="activity-log" class="activity-log" role="log"><p><time>17:42:08</time><span>Instalador pronto. Selecione uma build para continuar.</span></p></div>
+          </section>
+        </div>
+      </div>
+      <p class="preview-tip">Este laborat&oacute;rio n&atilde;o executa ADB e n&atilde;o instala APKs.</p>
+    </section>
+
+    <aside class="control-panel">
+      <p class="eyebrow">CONTROLES DO LAB</p><h2>Testar estados</h2>
+      <label class="control-label" for="state-select">Estado do instalador</label>
+      <select id="state-select"><option value="ready">Pronto para instalar</option><option value="one-offline">MuMu 2 desconectado</option><option value="empty">Pasta dist vazia</option><option value="installing-one">Instalando no MuMu 1</option><option value="installing-two">Instalando no MuMu 2</option><option value="success">Instala&ccedil;&atilde;o conclu&iacute;da</option><option value="error">Falha na instala&ccedil;&atilde;o</option></select>
+      <label class="control-label" for="scale-range">Escala da janela</label><div class="range-row"><input id="scale-range" type="range" min="72" max="100" value="88"><output id="scale-output">88%</output></div>
+      <button id="reset-lab" class="lab-button" type="button"><i data-lucide="rotate-ccw" class="icon"></i> RESTAURAR</button>
+      <div class="notes"><h3>Objetivo deste laborat&oacute;rio</h3><ul><li>Preservar a refer&ecirc;ncia visual da interface funcional.</li><li>Validar sele&ccedil;&atilde;o e ordena&ccedil;&atilde;o das builds.</li><li>Mostrar claramente o estado das duas inst&acirc;ncias.</li><li>Manter instala&ccedil;&atilde;o segura sem apagar dados.</li></ul></div>
+    </aside>
+  </main>
+
+  <div id="confirm-modal" class="modal" hidden><div class="modal-backdrop" data-close-modal></div><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" data-close-modal type="button" aria-label="Fechar"><i data-lucide="x" class="icon"></i></button><span class="modal-icon"><i data-lucide="package-check" class="icon"></i></span><p class="eyebrow">CONFIRMA&Ccedil;&Atilde;O NECESS&Aacute;RIA</p><h2 id="modal-title">Instalar nas duas inst&acirc;ncias?</h2><p>O mesmo APK ser&aacute; enviado ao MuMu 1 e ao MuMu 2. Os dados atuais do jogo ser&atilde;o preservados.</p><div class="modal-build"><i data-lucide="file-archive" class="icon"></i><span><small>BUILD</small><strong id="modal-file">shadow-fight-2-lan-prototype-210.apk</strong></span></div><div class="modal-actions"><button data-close-modal type="button">CANCELAR</button><button id="confirm-install" type="button">INSTALAR AGORA</button></div></section></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="vendor/lucide.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

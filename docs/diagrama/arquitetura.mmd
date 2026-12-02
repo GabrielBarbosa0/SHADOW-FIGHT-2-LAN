@@ -73,7 +73,7 @@ flowchart TB
     BUILD["<b>Build PowerShell</b><br/>apktool · javac · D8<br/>NDK · zipalign · apksigner"]
     APK["<b>APK experimental</b><br/>cópia assinada<br/>original preservado"]
     TEST["<b>106 testes</b><br/>protocolo · relay · fontes<br/>pacing · terminal · isolamento"]
-    MUMU["<b>Instalador MuMu</b><br/>ADB install -r<br/>5554 · 5556"]
+    MUMU["<b>Instalador MuMu web</b><br/>HTML/CSS/JS + API local 8767<br/>ADB install -r -d · 5554 · 5556"]
     AUDIT["<b>Auditoria</b><br/>logcat · status JSON<br/>comparação de saves"]
     SRC --> BUILD --> APK --> MUMU
     SRC --> TEST

@@ -28,5 +28,15 @@ equipamentos, aparelho ADB, geração, backup e aplicação segura. Todas as
 operações são simuladas; o laboratório não lê XML, não executa ADB e não altera
 a interface web funcional.
 
-Os três laboratórios reutilizam os favicons SVG canônicos de
-`assets/icons/favicons/`: disco para o Save Manager e rede para LAN/relay.
+Os laboratórios reutilizam os favicons SVG canônicos de
+`assets/icons/favicons/`: disco para o Save Manager, rede para LAN/relay e
+pacote validado para o instalador MuMu.
+
+## MuMu Installer UI Lab
+
+Abra `MuMu-Installer-UI-Lab/ABRIR-LAB.bat`. O protótipo simula a seleção de
+APKs da pasta `dist`, os estados de `emulator-5554` e `emulator-5556`, o
+progresso sequencial da instalação e a validação final. Ele não executa ADB nem
+instala arquivos. O frontend aprovado foi portado para a versão funcional em
+`mumu-installer/mumu_installer/web/`, com o backend Python servindo somente em
+loopback.

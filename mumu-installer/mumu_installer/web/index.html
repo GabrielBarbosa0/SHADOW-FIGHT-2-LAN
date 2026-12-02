@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shadow Fight 2 &mdash; Instalador MuMu</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="production-app">
+  <main class="production-shell">
+    <section class="installer-window" aria-label="Instalador de builds LAN no MuMu">
+      <header class="app-header">
+        <span class="title-icon"><i data-lucide="package-check" class="icon"></i></span>
+        <div class="app-title"><p>FERRAMENTA LOCAL</p><h1>SHADOW FIGHT 2 &mdash; INSTALADOR MUMU</h1></div>
+        <div id="app-status" class="status-pill"><span class="status-dot"></span><span id="app-status-text">CARREGANDO...</span></div>
+      </header>
+
+      <div class="app-body">
+        <section class="devices-panel panel">
+          <div class="section-heading">
+            <div class="section-title"><i data-lucide="monitor-smartphone" class="icon"></i><div><small>DESTINOS ADB</small><h2>INST&Acirc;NCIAS MUMU</h2></div></div>
+            <button id="refresh-all" class="icon-button" type="button"><i data-lucide="refresh-cw" class="icon"></i><span>ATUALIZAR</span></button>
+          </div>
+          <div id="device-grid" class="device-grid"></div>
+        </section>
+
+        <div class="content-grid">
+          <section class="builds-panel panel">
+            <div class="section-heading"><div class="section-title"><i data-lucide="folder-open" class="icon"></i><div><small>PASTA DIST</small><h2>BUILDS DISPON&Iacute;VEIS</h2></div></div><span id="build-count" class="count-pill">0 APKs</span></div>
+            <div class="build-table-head"><span>BUILD</span><span>ARQUIVO</span><span>TAMANHO</span><span>MODIFICADO</span></div>
+            <div id="build-list" class="build-list" role="radiogroup" aria-label="Builds dispon&iacute;veis"></div>
+            <div id="empty-builds" class="empty-builds"><i data-lucide="folder-x" class="icon"></i><strong>Nenhum APK encontrado</strong><span>Gere uma build na pasta dist para continuar.</span></div>
+          </section>
+
+          <aside class="install-panel panel">
+            <div class="section-title"><i data-lucide="hard-drive-download" class="icon"></i><div><small>BUILD SELECIONADA</small><h2>PRONTA PARA INSTALAR</h2></div></div>
+            <div class="selected-build"><span class="apk-icon"><i data-lucide="file-archive" class="icon"></i></span><div><small id="selected-build-name">NENHUMA BUILD</small><strong id="selected-file">Selecione um APK</strong><span id="selected-meta">&mdash;</span></div></div>
+            <div class="install-target"><i data-lucide="git-compare-arrows" class="icon"></i><span><small>DESTINO</small><strong>MuMu 1 + MuMu 2</strong></span></div>
+            <button id="install-build" class="hex-button" type="button" disabled><span><i data-lucide="package-check" class="icon"></i><b>INSTALAR NAS DUAS INST&Acirc;NCIAS</b></span></button>
+            <p class="safe-copy"><i data-lucide="shield-check" class="icon"></i><span>Atualiza com <code>-r -d</code>, preserva os dados do jogo e nunca desinstala o pacote.</span></p>
+          </aside>
+        </div>
+
+        <section class="activity-panel panel">
+          <div class="section-heading"><div class="section-title"><i data-lucide="terminal" class="icon"></i><div><small>EXECU&Ccedil;&Atilde;O</small><h2>ATIVIDADE DA INSTALA&Ccedil;&Atilde;O</h2></div></div><span id="activity-summary">Carregando estado...</span></div>
+          <div class="progress-track"><span id="progress-fill"></span></div>
+          <div id="install-steps" class="install-steps"></div>
+          <div id="activity-log" class="activity-log" role="log" aria-live="polite"></div>
+        </section>
+      </div>
+    </section>
+    <p class="production-tip"><i data-lucide="shield-check" class="icon"></i> Interface local em 127.0.0.1. Somente as duas inst&acirc;ncias MuMu autorizadas podem receber APKs.</p>
+  </main>
+
+  <div id="confirm-modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" data-close-modal type="button" aria-label="Fechar"><i data-lucide="x" class="icon"></i></button>
+      <span class="modal-icon"><i data-lucide="package-check" class="icon"></i></span>
+      <p class="eyebrow">CONFIRMA&Ccedil;&Atilde;O NECESS&Aacute;RIA</p>
+      <h2 id="modal-title">Instalar nas duas inst&acirc;ncias?</h2>
+      <p>O mesmo APK ser&aacute; enviado ao MuMu 1 e ao MuMu 2. Os dados atuais do jogo ser&atilde;o preservados.</p>
+      <div class="modal-build"><i data-lucide="file-archive" class="icon"></i><span><small>BUILD</small><strong id="modal-file">Nenhuma build selecionada</strong></span></div>
+      <div class="modal-actions"><button data-close-modal type="button">CANCELAR</button><button id="confirm-install" type="button">INSTALAR AGORA</button></div>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/vendor/lucide.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

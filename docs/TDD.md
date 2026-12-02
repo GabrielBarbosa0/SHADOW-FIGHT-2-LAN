@@ -266,9 +266,11 @@ Regras de UI relevantes:
 
 ### 6.6 Ferramentas auxiliares
 
-- [`mumu-installer`](../mumu-installer/) lista APKs de `dist/` e instala o
-  selecionado em `emulator-5554` e `emulator-5556` com `adb install -r`, sem
-  desinstalar nem limpar dados;
+- [`mumu-installer`](../mumu-installer/) usa uma interface HTML/CSS/JavaScript
+  servida pelo backend Python apenas em `127.0.0.1:8767`. Ela lista APKs de
+  `dist/`, exige confirmação e instala o selecionado sequencialmente apenas em
+  `emulator-5554` e `emulator-5556` com `adb install -r -d`, sem desinstalar nem
+  limpar dados;
 - [`save-manager`](../save-manager/) é o projeto original de edição/backup de
   saves e hoje funciona como ferramenta auxiliar. A interface funcional usa o
   frontend aprovado em HTML, CSS e JavaScript, servido apenas em
@@ -286,9 +288,26 @@ somente conexões locais, exige confirmação explícita e regenera/valida o XML
 antes de delegar a aplicação ao fluxo ADB com backup automático.
 
 Os favicons seguem a mesma identidade das interfaces: o Save Manager usa o
-disco circular e LAN/relay usam a topologia de rede circular. Os SVGs canônicos
-ficam em `assets/icons/favicons/` e são reutilizados pelas versões funcionais e
-pelos laboratórios, evitando cópias visuais divergentes.
+disco circular, LAN/relay usam a topologia de rede circular e o instalador MuMu
+usa o pacote validado. Os SVGs canônicos ficam em `assets/icons/favicons/` e
+são reutilizados pelas versões funcionais e pelos laboratórios, evitando cópias
+visuais divergentes.
+
+O laboratório [`MuMu-Installer-UI-Lab`](../lab/MuMu-Installer-UI-Lab/) permanece
+como referência visual isolada. O frontend aprovado foi copiado para
+[`mumu_installer/web`](../mumu-installer/mumu_installer/web/) e ligado a uma API
+HTTP local. O backend preserva ordenação por data, seleção da build mais nova,
+estado independente das instâncias, progresso sequencial, instalação com
+`-r -d` e validação de versão/data por `dumpsys package`. O laboratório continua
+sem executar ADB nem instalar APKs.
+
+Rotas do instalador funcional:
+
+| Método | Rota | Função |
+| --- | --- | --- |
+| `GET` | `/api/state` | builds, dispositivos, progresso e log atual |
+| `POST` | `/api/refresh` | relê `dist/` e consulta os dois seriais MuMu |
+| `POST` | `/api/install` | valida confirmação/build e inicia a instalação assíncrona |
 
 ## 7. Modelo de autoridade
 
@@ -564,6 +583,13 @@ terminal, mensagens de golpe e auditorias de ação/combate. O p217 registrou 10
 testes Python. Testes C dos headers nativos ficam em `tests/native` e devem ser
 executados no pipeline que compila o hook.
 
+O `mumu-installer` possui uma suíte própria com ADB simulado. Ela valida a
+ordenação das builds, confirmação explícita, recusa quando uma instância está
+ausente e os dois comandos `install -r -d` restritos a `emulator-5554` e
+`emulator-5556`. Em 2026-12-02, os quatro testes passaram junto da validação
+sintática do JavaScript e de uma prévia HTTP local com builds e dispositivos
+reais; nenhuma instalação real foi iniciada nesse ensaio.
+
 ### 14.2 Teste manual mínimo de combate
 
 1. conectar P1/P2 e conferir papel, código e loadout no relay;
@@ -621,6 +647,7 @@ assets/                    fontes e recursos próprios do projeto
 docs/                      documentação transversal e este TDD
 lab/
   LAN-UI-Lab/              laboratório visual do lobby Android
+  MuMu-Installer-UI-Lab/   laboratório visual do instalador de builds
   Relay-UI-Lab/            laboratório visual do relay web
   Save-Manager-UI-Lab/     referência visual da interface web do Save Manager
 lan-multiplayer/
@@ -649,6 +676,7 @@ backups/                   snapshots locais, não versionados
 | Reconciliação espacial só em X | Y/Z variam com bounds do equipamento | evita flutuação; não resolve toda física remota |
 | Relay web usa biblioteca padrão | implantação local de uma etapa | HTTP simples, sem framework ou autenticação |
 | Save Manager web replica o laboratório aprovado | separar prototipação visual de operações sensíveis | frontend funcional usa API HTTP exclusivamente local; geração, validação e ADB permanecem no backend Python testado |
+| Instalador MuMu web replica o laboratório aprovado | manter seleção e progresso claros sem duplicar a lógica ADB | API HTTP somente local; backend limita destinos aos dois seriais e executa instalação assíncrona confirmada |
 | Catálogo de item é allowlist | IDs arbitrários podem quebrar modelo/moveset | expansão exige validação item a item |
 | Protocolo permanece v1 com payloads versionados | compatibilidade durante prototipação | mudanças incompatíveis devem criar nova versão explícita |
 
