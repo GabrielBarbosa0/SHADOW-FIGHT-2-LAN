@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shadow Fight 2 &mdash; Save Manager</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="production-shell">
+    <section class="preview-column" aria-label="Interface do Save Manager">
+      <div id="save-window" class="save-window">
+        <header class="app-header">
+          <span class="title-icon"><i data-lucide="save" class="icon"></i></span>
+          <div class="app-title"><p>EDITOR LOCAL</p><h1>SHADOW FIGHT 2 &mdash; SAVE MANAGER</h1></div>
+          <div id="device-badge" class="status-badge"><span class="status-dot"></span><span id="device-badge-text">PROCURANDO ADB</span></div>
+        </header>
+        <div class="app-body">
+          <section class="preset-bar">
+            <label><span>CONFIGURA&Ccedil;&Atilde;O R&Aacute;PIDA</span><select id="preset-select"><option>Campanha normal</option><option>Campanha rica</option><option selected>Campanha m&aacute;xima</option><option>Tit&atilde; no in&iacute;cio</option><option>Save completo original</option></select></label>
+            <button id="apply-preset" class="small-button" type="button">APLICAR PRESET</button>
+            <p id="preset-summary">N&iacute;vel m&aacute;ximo, recursos elevados e equipamento inicial.</p>
+          </section>
+          <div class="editor-grid">
+            <section class="panel campaign-panel">
+              <div class="panel-title"><i data-lucide="book-open" class="icon"></i><div><small>PROGRESSO</small><h2>CAMPANHA E N&Iacute;VEL</h2></div></div>
+              <label class="field"><span>PERFIL-BASE</span><select id="base-profile"><option>Campanha nova</option><option>Save completo original</option></select></label>
+              <label class="field"><span>N&Iacute;VEL DO SHADOW <output id="level-output">52</output></span><input id="level-range" type="range" min="1" max="52" value="52"></label>
+              <p id="campaign-help" class="field-help">Mant&eacute;m o tutorial e inicia a campanha no Ato 1.</p>
+            </section>
+            <section class="panel resources-panel">
+              <div class="panel-title"><i data-lucide="coins" class="icon"></i><div><small>ECONOMIA</small><h2>RECURSOS</h2></div></div>
+              <div class="resource-grid">
+                <label class="resource"><span class="resource-icon"><i data-lucide="coins" class="icon"></i></span><span class="resource-copy"><b>MOEDAS</b><input id="money" value="6 144 458 734 554" inputmode="numeric"></span><input class="toggle" id="money-toggle" type="checkbox" checked></label>
+                <label class="resource"><span class="resource-icon"><i data-lucide="gem" class="icon"></i></span><span class="resource-copy"><b>GEMAS</b><input id="gems" value="10 000 000 000 035" inputmode="numeric"></span><input class="toggle" id="gems-toggle" type="checkbox" checked></label>
+                <label class="resource"><span class="resource-icon"><i data-lucide="zap" class="icon"></i></span><span class="resource-copy"><b>ENERGIA INFINITA</b><em>Sem tempo de recarga</em></span><input class="toggle" id="energy-toggle" type="checkbox" checked></label>
+                <label class="resource"><span class="resource-icon"><i data-lucide="orbit" class="icon"></i></span><span class="resource-copy"><b>ORBES</b><input id="orbs" value="2 147 000 000" inputmode="numeric"></span><input class="toggle" id="orbs-toggle" type="checkbox" checked></label>
+              </div>
+            </section>
+          </div>
+          <section class="panel equipment-panel">
+            <div class="panel-heading"><div class="panel-title"><i data-lucide="sword" class="icon"></i><div><small>APAR&Ecirc;NCIA</small><h2>EQUIPAMENTO</h2></div></div><span id="equipment-label">SHADOW INICIAL</span></div>
+            <div id="equipment-list" class="equipment-list" role="radiogroup" aria-label="Conjunto de equipamento">
+              <button class="equipment-card is-selected" data-equipment="initial" data-label="Shadow inicial" type="button"><i data-lucide="shield" class="icon"></i><span>INICIAL</span></button>
+              <button class="equipment-card" data-equipment="lynx" data-label="Conjunto de Lynx" type="button"><i data-lucide="cat" class="icon"></i><span>LYNX</span></button>
+              <button class="equipment-card" data-equipment="hermit" data-label="Conjunto do Eremita" type="button"><i data-lucide="sparkles" class="icon"></i><span>EREMITA</span></button>
+              <button class="equipment-card" data-equipment="butcher" data-label="Conjunto do A&ccedil;ougueiro" type="button"><i data-lucide="axe" class="icon"></i><span>A&Ccedil;OUGUEIRO</span></button>
+              <button class="equipment-card" data-equipment="wasp" data-label="Conjunto da Vespa" type="button"><i data-lucide="bug" class="icon"></i><span>VESPA</span></button>
+              <button class="equipment-card" data-equipment="widow" data-label="Conjunto da Vi&uacute;va" type="button"><i data-lucide="spider" class="icon"></i><span>VI&Uacute;VA</span></button>
+              <button class="equipment-card" data-equipment="shogun" data-label="Conjunto do Shogun" type="button"><i data-lucide="sword" class="icon"></i><span>SHOGUN</span></button>
+              <button class="equipment-card" data-equipment="titan" data-label="Equipamento do Tit&atilde;" type="button"><i data-lucide="crown" class="icon"></i><span>TIT&Atilde;</span></button>
+            </div>
+          </section>
+          <section class="device-panel">
+            <div class="device-icon"><i data-lucide="smartphone" class="icon"></i></div>
+            <div class="device-info"><small>ANDROID / ADB</small><select id="device-select" aria-label="Aparelho Android"><option value="">Procurando aparelhos autorizados...</option></select><span id="device-copy">Conecte o aparelho e autorize a depura&ccedil;&atilde;o USB.</span></div>
+            <button id="refresh-device" class="icon-button" type="button" title="Atualizar aparelhos" aria-label="Atualizar aparelhos"><i data-lucide="refresh-cw" class="icon"></i></button>
+          </section>
+          <section class="action-row">
+            <button id="generate-save" class="hex-button hex-light" type="button"><span class="button-content"><i data-lucide="save" class="icon"></i><b class="button-label">GERAR SAVE</b></span></button>
+            <button id="backup-save" class="hex-button hex-neutral" type="button"><span class="button-content"><i data-lucide="archive" class="icon"></i><b class="button-label">SALVAR SAVE ATUAL</b></span></button>
+            <button id="apply-save" class="hex-button hex-red" type="button"><span class="button-content"><i data-lucide="upload" class="icon"></i><b class="button-label">APLICAR NO ANDROID</b></span></button>
+          </section>
+          <section class="output-panel">
+            <div class="tabs" role="tablist"><button class="tab is-active" data-tab="preview" type="button">RESUMO DO SAVE</button><button class="tab" data-tab="log" type="button">ATIVIDADE ADB</button><button id="clear-log" class="clear-log" type="button">LIMPAR</button><span id="validation-state"><i data-lucide="triangle-alert" class="icon"></i> AINDA N&Atilde;O GERADO</span></div>
+            <div id="preview-tab" class="tab-content is-active"><div class="empty-state"><i data-lucide="save" class="icon"></i><div><strong>Configure e gere o save</strong><span>O arquivo ser&aacute; validado antes de ficar dispon&iacute;vel para aplica&ccedil;&atilde;o.</span></div></div></div>
+            <div id="log-tab" class="tab-content activity-log" role="log"></div>
+          </section>
+          <footer class="safety-note"><i data-lucide="circle-check" class="icon"></i><p>O save atual &eacute; copiado e validado antes de qualquer substitui&ccedil;&atilde;o. Nenhum arquivo &eacute; apagado sem backup.</p></footer>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="confirm-modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" data-close-modal type="button" aria-label="Fechar"><i data-lucide="x" class="icon"></i></button>
+      <span class="modal-icon"><i data-lucide="upload" class="icon"></i></span><p class="eyebrow">CONFIRMA&Ccedil;&Atilde;O NECESS&Aacute;RIA</p><h2 id="modal-title">Aplicar save no Android?</h2>
+      <p>O save atual ser&aacute; copiado e validado antes da substitui&ccedil;&atilde;o. O jogo ser&aacute; reiniciado depois da opera&ccedil;&atilde;o.</p>
+      <div class="modal-device"><i data-lucide="smartphone" class="icon"></i><span><small>DESTINO</small><strong id="modal-device-name">Selecione um aparelho</strong></span></div>
+      <div class="modal-actions"><button data-close-modal type="button">CANCELAR</button><button id="confirm-apply" type="button">FAZER BACKUP E APLICAR</button></div>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="vendor/lucide.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

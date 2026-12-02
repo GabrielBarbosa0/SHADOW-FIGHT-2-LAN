@@ -17,7 +17,17 @@ Set-Location .\save-manager
 python -m save_manager.app
 ```
 
-O programa usa apenas a biblioteca padrão do Python 3: Tkinter para a interface, `ElementTree` para XML e `subprocess` para ADB.
+O programa usa apenas a biblioteca padrão do Python 3. A interface HTML, CSS e
+JavaScript é servida somente em `http://127.0.0.1:8766`; o backend usa
+`ElementTree` para XML e `subprocess` para ADB.
+
+## Laboratório visual
+
+O protótipo que originou a interface está em
+[`../lab/Save-Manager-UI-Lab`](../lab/Save-Manager-UI-Lab/). Abra
+`ABRIR-LAB.bat` para testar estados visuais isoladamente. O laboratório continua
+simulado; a interface funcional equivalente vive em `save_manager/web/` e chama
+o backend local de `save_manager/web_app.py`.
 
 ## Segurança
 

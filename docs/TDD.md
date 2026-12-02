@@ -270,11 +270,25 @@ Regras de UI relevantes:
   selecionado em `emulator-5554` e `emulator-5556` com `adb install -r`, sem
   desinstalar nem limpar dados;
 - [`save-manager`](../save-manager/) é o projeto original de edição/backup de
-  saves e hoje funciona como ferramenta auxiliar;
+  saves e hoje funciona como ferramenta auxiliar. A interface funcional usa o
+  frontend aprovado em HTML, CSS e JavaScript, servido apenas em
+  `127.0.0.1:8766` pelo backend Python de biblioteca padrão;
 - [`scripts/compare-lan-save.py`](../lan-multiplayer/scripts/compare-lan-save.py)
   compara semanticamente snapshots de `users.xml`;
 - scripts de auditoria e evidências em `docs/evidence` preservam descobertas de
   engenharia reversa sem versionar o APK ou dumps proprietários.
+
+O laboratório do Save Manager continua como referência visual isolada e simula
+presets, campanha e nível, recursos, oito conjuntos e estados ADB. A versão
+funcional copia esse frontend para `save_manager/web/`, mas mantém geração,
+validação, backup e aplicação no backend Python existente. O servidor aceita
+somente conexões locais, exige confirmação explícita e regenera/valida o XML
+antes de delegar a aplicação ao fluxo ADB com backup automático.
+
+Os favicons seguem a mesma identidade das interfaces: o Save Manager usa o
+disco circular e LAN/relay usam a topologia de rede circular. Os SVGs canônicos
+ficam em `assets/icons/favicons/` e são reutilizados pelas versões funcionais e
+pelos laboratórios, evitando cópias visuais divergentes.
 
 ## 7. Modelo de autoridade
 
@@ -608,13 +622,14 @@ docs/                      documentação transversal e este TDD
 lab/
   LAN-UI-Lab/              laboratório visual do lobby Android
   Relay-UI-Lab/            laboratório visual do relay web
+  Save-Manager-UI-Lab/     referência visual da interface web do Save Manager
 lan-multiplayer/
   lan_bridge/              protocolo, relay, web e bridge Android/nativa
   scripts/                 build, repack, auditoria, comparação e limpeza
   tests/                   testes Python, fonte e componentes nativos
   docs/                    diário técnico, evidências e checkpoints
 mumu-installer/            instalador gráfico de APKs em duas instâncias
-save-manager/              editor/backup auxiliar de saves
+save-manager/              editor/backup web local de saves e backend ADB
 game/                      APK original local, não versionado
 dist/                      APKs gerados, não versionados
 build/ e tmp/              intermediários e evidências locais descartáveis
@@ -633,6 +648,7 @@ backups/                   snapshots locais, não versionados
 | Perfis são clones gerenciados | save local difere entre aparelhos | requer listas independentes e barreiras de escrita |
 | Reconciliação espacial só em X | Y/Z variam com bounds do equipamento | evita flutuação; não resolve toda física remota |
 | Relay web usa biblioteca padrão | implantação local de uma etapa | HTTP simples, sem framework ou autenticação |
+| Save Manager web replica o laboratório aprovado | separar prototipação visual de operações sensíveis | frontend funcional usa API HTTP exclusivamente local; geração, validação e ADB permanecem no backend Python testado |
 | Catálogo de item é allowlist | IDs arbitrários podem quebrar modelo/moveset | expansão exige validação item a item |
 | Protocolo permanece v1 com payloads versionados | compatibilidade durante prototipação | mudanças incompatíveis devem criar nova versão explícita |
 

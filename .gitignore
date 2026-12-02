@@ -30,6 +30,8 @@ assets/marketing/*
 assets/icons/*
 !assets/icons/lan-ui/
 !assets/icons/lan-ui/**
+!assets/icons/favicons/
+!assets/icons/favicons/**
 AppPackages/
 *.user
 *.suo

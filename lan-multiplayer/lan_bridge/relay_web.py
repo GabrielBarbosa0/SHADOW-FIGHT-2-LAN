@@ -34,6 +34,7 @@ DEFAULT_WEB_HOST = "127.0.0.1"
 DEFAULT_WEB_PORT = 8765
 WEB_ROOT = Path(__file__).with_name("web")
 FONT_PATH = Path(__file__).resolve().parents[2] / "assets" / "fonts" / "sakkal-majalla-bold.ttf"
+FAVICON_PATH = Path(__file__).resolve().parents[2] / "assets" / "icons" / "favicons" / "lan-relay.svg"
 
 
 @dataclass(slots=True)
@@ -414,6 +415,7 @@ class RelayWebHandler(BaseHTTPRequestHandler):
         "/index.html": (WEB_ROOT / "index.html", "text/html; charset=utf-8"),
         "/styles.css": (WEB_ROOT / "styles.css", "text/css; charset=utf-8"),
         "/app.js": (WEB_ROOT / "app.js", "text/javascript; charset=utf-8"),
+        "/favicon.svg": (FAVICON_PATH, "image/svg+xml"),
         "/assets/fonts/sakkal-majalla-bold.ttf": (FONT_PATH, "font/ttf"),
     }
 
