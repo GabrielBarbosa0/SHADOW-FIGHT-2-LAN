@@ -129,10 +129,11 @@ O APK gerado e ainda sujeito a gate manual está documentado em
 | Pendência | Impacto | Estado |
 | --- | --- | --- |
 | Conquista `CUIDADOSO` ainda pode ser concedida | viola isolamento completo do save/progresso | reproduzida na p210; caminho de conquistas ainda não interceptado |
-| Efeito Frenesi ainda aparece | estado visual/gameplay pode herdar efeito persistente | limpeza de perks em clones é insuficiente; fonte tardia ainda não localizada |
+| Efeito Frenesi ainda aparece | estado visual/gameplay pode herdar efeito persistente | reproduzido novamente em 02/12/2026 nas duas telas com a p217; limpeza de perks em clones é insuficiente e a fonte tardia ainda não foi localizada |
 | W.O. por processo morto ou perda de rede | peer restante pode não convergir para terminal | saída voluntária funciona; falta janela de graça para falha abrupta |
 | Gate manual do reset da HUD p217 | barra pode ainda regredir em caso não testado | APK gerada; falta repetir round ferido em dois aparelhos |
 | Normalização real de atributos por nível | itens têm tier acordado, mas atributos internos não estão comprovadamente normalizados | `match_level` existe no protocolo; aplicação nativa completa permanece pendente |
+| Catálogo completo de equipamentos da Definitive Edition | o sorteio oferece somente uma fração dos equipamentos do jogo | catálogo atual tem 8 armas, 6 armaduras e 6 opções de elmo; falta inventariar os IDs da DE e validar cada item antes de promovê-lo à allowlist aleatória |
 | Revanche/teardown prolongado | estado residual pode aparecer em ciclos incomuns | requer matriz repetida lobby → luta → resultado → lobby → luta |
 | Rede host/cliente direta em aparelhos físicos | relay/MuMu é o caminho mais validado | requer ensaio em dois celulares na mesma LAN |
 
@@ -378,6 +379,25 @@ gerações coincidem, a limitação de deriva volta a valer.
 O catálogo em `equipment.py` inclui oito armas, seis armaduras e seis opções de
 elmo. Exclui deliberadamente magia, ranged, corpos, esqueletos especiais,
 equipamentos de chefes e encantamentos.
+
+O inventário versionado está em
+[`equipment-inventory.json`](../lan-multiplayer/lan_bridge/data/equipment-inventory.json)
+e é reproduzível pelo script
+[`build-equipment-inventory.py`](../lan-multiplayer/scripts/build-equipment-inventory.py).
+Ele combina o save `titan-complete`, fonte mais abrangente disponível no
+repositório, com a allowlist LAN atual. A primeira geração contém 615 IDs: 188
+armas, 152 armaduras, 144 elmos, 74 armas de longo alcance e 57 magias. Desses,
+20 estão aprovados no sorteio atual, 421 aguardam validação e 174 permanecem
+bloqueados pela política inicial.
+
+Inventário completo e allowlist aleatória são conceitos separados: um item
+pode estar documentado sem ser liberado para sorteio. A entrada na allowlist
+exige validação manual nas duas perspectivas, durante troca de round e em uma
+segunda luta consecutiva. Magia, armas de longo alcance, corpos/esqueletos
+especiais, equipamentos de chefes e itens com encantamento continuam
+bloqueados até receberem regras e gates próprios. Os níveis e tipos de aquisição
+observados no JSON descrevem o save de origem e não são tratados como atributos
+intrínsecos de balanceamento.
 
 ### 8.3 Materialização nativa
 
@@ -729,11 +749,15 @@ Ordem que preserva o checkpoint atual:
 
 1. validar manualmente o reset de HUD do p217 e registrar o resultado;
 2. localizar e bloquear somente o caminho de concessão de conquistas na arena LAN;
-3. localizar a fonte tardia do Frenesi sem modificar o perfil persistente;
+3. localizar a fonte tardia do Frenesi, agora reproduzido nas duas telas da
+   p217, sem modificar o perfil persistente;
 4. implementar perda abrupta → janela de graça → W.O. idempotente;
 5. repetir auditoria completa de save e duas partidas consecutivas;
 6. validar atributos/nível dos equipamentos aleatórios;
-7. somente depois expandir para equipamento personalizável.
+7. revisar e enriquecer o inventário da Definitive Edition com nomes exibidos,
+   tier e compatibilidade de modelo/moveset;
+8. ampliar a allowlist segura item a item e somente depois expandir para
+   equipamento personalizável.
 
 Os diagramas versionados de fluxo da tarefa e arquitetura já estão disponíveis
 em Mermaid e SVG na pasta [`docs/diagrama`](diagrama/README.md).

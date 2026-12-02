@@ -621,3 +621,39 @@ Passaram 106 testes Python e a assinatura APK foi validada nos esquemas v2/v3.
 O gate manual é encerrar um round com pelo menos um jogador ferido e confirmar
 que as duas barras aparecem cheias no início do round seguinte, voltando a
 diminuir normalmente depois do primeiro golpe.
+
+### Reteste da p217: Frenesi novamente visível nas duas telas
+
+Em 02/12/2026, um novo teste manual relatou que o efeito de encantamento/Frenesi
+voltou a aparecer simultaneamente nas duas perspectivas. O resultado confirma
+que a pendência observada na p210 sobrevive às correções posteriores de
+equipamento e HUD: limpar as listas de perks dos perfis transitórios durante a
+criação não cobre a fonte tardia que materializa ou reaplica o efeito.
+
+Este registro é evidência visual relatada pelo teste manual; não houve, neste
+ensaio, captura adicional de `logcat`, status do relay ou diff do save. A p217
+continua sendo o checkpoint de gameplay, mas ainda não pode ser considerada
+isolada de encantamentos. A correção deve instrumentar o primeiro escritor do
+efeito depois da criação dos Fighters e bloquear somente esse caminho durante a
+arena LAN, sem limpar ou editar o perfil persistente.
+
+### Expansão do catálogo de equipamentos da Definitive Edition
+
+O catálogo aleatório atual permanece uma allowlist pequena: 8 armas, 6
+armaduras e 6 opções de elmo. O primeiro inventário versionado foi criado em
+`lan-multiplayer/lan_bridge/data/equipment-inventory.json`, combinando os IDs do
+save `titan-complete` com a allowlist LAN. Ele contém 615 IDs: 188 armas, 152
+armaduras, 144 elmos, 74 armas de longo alcance e 57 magias. O estado LAN ficou
+registrado por item: 20 `approved`, 421 `unvalidated` e 174 `blocked`.
+
+O arquivo é reproduzível por
+`lan-multiplayer/scripts/build-equipment-inventory.py` e protegido por testes
+que conferem unicidade, ordenação, correspondência com as fontes e equivalência
+entre `approved`/`randomPool` e a allowlist efetiva. O inventário não libera
+automaticamente o item no sorteio.
+
+Cada candidato deve ser validado nas duas telas, nos dois lados, após troca de
+round e em uma segunda luta. Itens que dependam de magia, ranged, corpo,
+esqueleto especial, chefe ou encantamento permanecem fora da allowlist segura
+até existir tratamento específico. Essa separação evita transformar a expansão
+do catálogo em regressão de pose, arma, controles ou sincronização.
