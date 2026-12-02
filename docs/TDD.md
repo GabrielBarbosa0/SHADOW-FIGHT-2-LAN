@@ -384,11 +384,29 @@ O inventário versionado está em
 [`equipment-inventory.json`](../lan-multiplayer/lan_bridge/data/equipment-inventory.json)
 e é reproduzível pelo script
 [`build-equipment-inventory.py`](../lan-multiplayer/scripts/build-equipment-inventory.py).
-Ele combina o save `titan-complete`, fonte mais abrangente disponível no
-repositório, com a allowlist LAN atual. A primeira geração contém 615 IDs: 188
-armas, 152 armaduras, 144 elmos, 74 armas de longo alcance e 57 magias. Desses,
-20 estão aprovados no sorteio atual, 421 aguardam validação e 174 permanecem
-bloqueados pela política inicial.
+Ele combina o save `titan-complete`, a allowlist LAN atual e um snapshot
+reproduzível da Shadow Fight Wiki em
+[`equipment-wiki-catalog.json`](../lan-multiplayer/lan_bridge/data/equipment-wiki-catalog.json).
+O inventário contém 755 entradas: 234 armas, 182 armaduras, 183 elmos, 93 armas
+de longo alcance e 63 magias. Há 615 IDs confirmados por fontes internas do
+repositório e 140 candidatos adicionais derivados do nome de arquivos de imagem
+da wiki. Desses, 20 estão aprovados no sorteio atual, 536 aguardam validação e
+199 permanecem bloqueados pela política inicial.
+
+O snapshot preserva 580 nomes publicados nas cinco páginas da wiki. Para 413
+deles, o arquivo de imagem fornece um candidato a ID; 273 coincidem com IDs já
+conhecidos e 140 ainda precisam ser verificados na build. Os outros 167 nomes
+continuam em `unmappedWikiEntries`, sem inventar um ID quando a página não
+oferece evidência suficiente.
+
+A Definitive Edition inclui o conteúdo da Special Edition. Portanto, qualquer
+entrada marcada pela wiki como `SE` ou `Special Edition` pertence explicitamente
+ao escopo do inventário e recebe `definitiveEditionScope: included`. A marca
+`Nintendo Switch only` não é promovida pela mesma regra: quando não há também a
+marca SE, fica `out-of-scope-unless-runtime-confirmed`. Esses itens permanecem
+no JSON apenas como referência e não entram na fila normal de validação. Só
+podem ser promovidos se o ID e o recurso forem encontrados na build Android
+usada pelo projeto.
 
 Inventário completo e allowlist aleatória são conceitos separados: um item
 pode estar documentado sem ser liberado para sorteio. A entrada na allowlist
@@ -397,9 +415,30 @@ segunda luta consecutiva. Magia, armas de longo alcance, corpos/esqueletos
 especiais, equipamentos de chefes e itens com encantamento continuam
 bloqueados até receberem regras e gates próprios. Os níveis e tipos de aquisição
 observados no JSON descrevem o save de origem e não são tratados como atributos
-intrínsecos de balanceamento.
+intrínsecos de balanceamento. Da mesma forma, a presença na wiki confirma que o
+item é documentado no jogo, mas um ID inferido do arquivo de imagem só pode ser
+promovido depois de existir no runtime da build e materializar corretamente nas
+duas telas. Esses casos recebem a flag `wiki-derived-id-unverified`.
 
-### 8.3 Materialização nativa
+### 8.3 Catálogo de encantamentos
+
+Os encantamentos possuem inventário próprio em
+[`enchantment-catalog.json`](../lan-multiplayer/lan_bridge/data/enchantment-catalog.json),
+reproduzido por
+[`sync-enchantments-wiki.py`](../lan-multiplayer/scripts/sync-enchantments-wiki.py).
+A página atual da wiki produziu 37 entradas: 8 receitas simples, 9 médias, 12
+míticas, 1 efeito exclusivo de desafio e 7 efeitos não obtíveis ou não usados.
+O snapshot também preserva 50 IDs internos de perks observados no save para
+mapeamento posterior; eles não são tratados automaticamente como equivalentes
+aos nomes públicos.
+
+O sincronizador de equipamentos associa por nome os encantamentos declarados em
+cada linha da wiki. Foram encontradas 432 peças com pelo menos um encantamento,
+incluindo 36 referências a Frenesi. Todos os 37 encantamentos permanecem
+`blocked` para LAN. A futura ativação exige protocolo determinístico para
+disparo, duração, stacks e efeitos sobre HP/posição, além de isolamento do save.
+
+### 8.4 Materialização nativa
 
 O ID correto no protocolo não basta. O jogo reconstrói perfis em diferentes
 fases (`ViewerInit`, `CreateVS`, fábrica `RANDOM_EQUIPMENT`, `Fighter.ctor` e
@@ -754,8 +793,9 @@ Ordem que preserva o checkpoint atual:
 4. implementar perda abrupta → janela de graça → W.O. idempotente;
 5. repetir auditoria completa de save e duas partidas consecutivas;
 6. validar atributos/nível dos equipamentos aleatórios;
-7. revisar e enriquecer o inventário da Definitive Edition com nomes exibidos,
-   tier e compatibilidade de modelo/moveset;
+7. verificar os 140 candidatos derivados da wiki contra os recursos da build,
+   mapear os 167 nomes ainda sem ID e enriquecer o inventário com tier e
+   compatibilidade de modelo/moveset;
 8. ampliar a allowlist segura item a item e somente depois expandir para
    equipamento personalizável.
 

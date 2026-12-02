@@ -640,13 +640,33 @@ arena LAN, sem limpar ou editar o perfil persistente.
 ### Expansão do catálogo de equipamentos da Definitive Edition
 
 O catálogo aleatório atual permanece uma allowlist pequena: 8 armas, 6
-armaduras e 6 opções de elmo. O primeiro inventário versionado foi criado em
-`lan-multiplayer/lan_bridge/data/equipment-inventory.json`, combinando os IDs do
-save `titan-complete` com a allowlist LAN. Ele contém 615 IDs: 188 armas, 152
-armaduras, 144 elmos, 74 armas de longo alcance e 57 magias. O estado LAN ficou
-registrado por item: 20 `approved`, 421 `unvalidated` e 174 `blocked`.
+armaduras e 6 opções de elmo. O inventário versionado em
+`lan-multiplayer/lan_bridge/data/equipment-inventory.json` combina os IDs do
+save `titan-complete`, a allowlist LAN e um snapshot da Shadow Fight Wiki. Ele
+contém 755 entradas: 234 armas, 182 armaduras, 183 elmos, 93 armas de longo
+alcance e 63 magias. O estado LAN ficou registrado por item: 20 `approved`, 536
+`unvalidated` e 199 `blocked`.
+
+Foram preservados 580 nomes extraídos das cinco páginas de equipamento da wiki.
+Em 413 casos o arquivo de imagem fornece um candidato a ID: 273 correspondem a
+IDs já conhecidos internamente e 140 foram inferidos apenas do nome do arquivo.
+Os outros 167 nomes permanecem em `unmappedWikiEntries`, sem ID inventado. Os
+140 candidatos ficam marcados como
+`wiki-derived-id-unverified`: são candidatos plausíveis, mas não entram no
+sorteio até o ID ser encontrado nos recursos da build e o item passar pelo gate
+manual. A fonte comunitária aumenta a cobertura do inventário sem transformar
+uma convenção de nome de imagem em garantia de compatibilidade nativa.
+
+Decisão de escopo: a Definitive Edition incorpora os itens da Special Edition.
+Entradas identificadas como `SE`/`Special Edition` são, portanto, parte do alvo
+do projeto e ficam marcadas como incluídas no snapshot. Os 54 itens identificados
+exclusivamente como Nintendo Switch ficam `out-of-scope-unless-runtime-confirmed`:
+permanecem como referência, mas não consomem a fila normal de validação. Essa
+distinção evita excluir conteúdo válido da DE sem presumir que recursos do port
+de Switch existam na build Android atual.
 
 O arquivo é reproduzível por
+`lan-multiplayer/scripts/sync-equipment-wiki.py`, consolidado por
 `lan-multiplayer/scripts/build-equipment-inventory.py` e protegido por testes
 que conferem unicidade, ordenação, correspondência com as fontes e equivalência
 entre `approved`/`randomPool` e a allowlist efetiva. O inventário não libera
@@ -657,3 +677,18 @@ round e em uma segunda luta. Itens que dependam de magia, ranged, corpo,
 esqueleto especial, chefe ou encantamento permanecem fora da allowlist segura
 até existir tratamento específico. Essa separação evita transformar a expansão
 do catálogo em regressão de pose, arma, controles ou sincronização.
+
+### Catálogo de encantamentos
+
+Os encantamentos publicados na Shadow Fight Wiki foram separados em
+`lan-multiplayer/lan_bridge/data/enchantment-catalog.json`. O snapshot atual
+contém 37 entradas: 8 simples, 9 médias, 12 míticas, 1 exclusiva de desafio e 7
+não obtíveis ou não utilizadas. O catálogo de equipamentos registra os nomes de
+encantamento declarados pela wiki; 432 peças possuem pelo menos uma associação e
+36 declaram Frenesi.
+
+O catálogo não habilita efeitos na arena. Todos permanecem `blocked`, inclusive
+Frenesi, até que ativação, duração, stacks, dano, vida e deslocamento sejam
+transmitidos de forma determinística. Os 50 IDs internos de perks observados no
+save ficam preservados como não mapeados, pois semelhança nominal não prova
+equivalência entre o ID nativo e o nome público.

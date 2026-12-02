@@ -62,6 +62,64 @@ class EquipmentInventoryTests(unittest.TestCase):
                 self.assertEqual(item["lan"]["status"], "blocked")
                 self.assertFalse(item["lan"]["randomPool"])
 
+    def test_wiki_only_candidates_are_never_enabled_implicitly(self) -> None:
+        candidates = [
+            item
+            for item in self.items
+            if "wiki-derived-id-unverified" in item["flags"]
+        ]
+        self.assertGreater(len(candidates), 0)
+        for item in candidates:
+            self.assertNotEqual(item["lan"]["status"], "approved")
+            self.assertFalse(item["lan"]["randomPool"])
+            self.assertEqual(item["sourceOccurrences"], 0)
+
+    def test_unmapped_wiki_entries_remain_visible_in_inventory(self) -> None:
+        unmapped = self.inventory["unmappedWikiEntries"]
+        self.assertEqual(
+            len(unmapped),
+            self.inventory["statistics"]["wikiEntriesWithoutCandidateId"],
+        )
+        for entry in unmapped:
+            self.assertIsNone(entry["candidateId"])
+            self.assertTrue(entry["name"])
+            self.assertTrue(entry["sourceUrl"])
+
+    def test_special_edition_items_are_in_definitive_edition_scope(self) -> None:
+        wiki = json.loads(
+            (ROOT / "lan_bridge" / "data" / "equipment-wiki-catalog.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        self.assertTrue(wiki["editionPolicy"]["specialEditionItemsAreInScope"])
+        special_edition = [
+            item for item in wiki["entries"] if "special-edition" in item["editionFlags"]
+        ]
+        self.assertGreater(len(special_edition), 0)
+        self.assertTrue(
+            all(item["definitiveEditionScope"] == "included" for item in special_edition)
+        )
+
+    def test_switch_only_items_are_out_of_scope_without_runtime_evidence(self) -> None:
+        wiki = json.loads(
+            (ROOT / "lan_bridge" / "data" / "equipment-wiki-catalog.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        switch_only = [
+            item
+            for item in wiki["entries"]
+            if item["editionFlags"] == ["nintendo-switch"]
+        ]
+        self.assertGreater(len(switch_only), 0)
+        self.assertTrue(
+            all(
+                item["definitiveEditionScope"]
+                == "out-of-scope-unless-runtime-confirmed"
+                for item in switch_only
+            )
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

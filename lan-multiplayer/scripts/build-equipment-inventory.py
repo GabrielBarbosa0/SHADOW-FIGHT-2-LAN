@@ -15,6 +15,7 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 LAN_ROOT = REPOSITORY_ROOT / "lan-multiplayer"
 SOURCE_PATH = REPOSITORY_ROOT / "save-manager" / "saves" / "titan-complete" / "users.xml"
 DEFAULT_OUTPUT_PATH = LAN_ROOT / "lan_bridge" / "data" / "equipment-inventory.json"
+WIKI_CATALOG_PATH = LAN_ROOT / "lan_bridge" / "data" / "equipment-wiki-catalog.json"
 
 sys.path.insert(0, str(LAN_ROOT))
 
@@ -84,14 +85,31 @@ def build_inventory(source_path: Path = SOURCE_PATH) -> dict[str, object]:
     for item_id in APPROVED_IDS:
         occurrences.setdefault(item_id, [])
 
+    wiki_by_id: dict[str, dict[str, object]] = {}
+    unmapped_wiki_entries: list[dict[str, object]] = []
+    if WIKI_CATALOG_PATH.is_file():
+        wiki_catalog = json.loads(WIKI_CATALOG_PATH.read_text(encoding="utf-8"))
+        for entry in wiki_catalog["entries"]:
+            item_id = entry["candidateId"]
+            if not item_id:
+                unmapped_wiki_entries.append(entry)
+                continue
+            wiki_by_id[item_id] = entry
+            occurrences.setdefault(item_id, [])
+
     items: list[dict[str, object]] = []
     for item_id in sorted(occurrences):
         elements = occurrences[item_id]
         category = equipment_category(item_id)
         assert category is not None
         status, flags, reasons = lan_classification(item_id, category)
-        if not elements:
+        if not elements and item_id in APPROVED_IDS:
             flags.append("declared-in-current-lan-allowlist")
+        if item_id in wiki_by_id:
+            flags.append("wiki-listed")
+        if not elements and item_id not in APPROVED_IDS:
+            flags.append("wiki-derived-id-unverified")
+            reasons.append("candidate-id-derived-from-wiki-image-requires-runtime-verification")
         upgrade_levels = sorted(
             {
                 int(value)
@@ -110,7 +128,7 @@ def build_inventory(source_path: Path = SOURCE_PATH) -> dict[str, object]:
             {
                 "id": item_id,
                 "category": category,
-                "label": ITEM_LABELS.get(item_id),
+                "label": ITEM_LABELS.get(item_id) or wiki_by_id.get(item_id, {}).get("name"),
                 "sourceOccurrences": len(elements),
                 "observedUpgradeLevels": upgrade_levels,
                 "observedAcquireTypes": acquire_types,
@@ -120,6 +138,7 @@ def build_inventory(source_path: Path = SOURCE_PATH) -> dict[str, object]:
                     "randomPool": status == "approved",
                     "reasons": reasons,
                 },
+                "wiki": wiki_by_id.get(item_id),
             }
         )
 
@@ -134,10 +153,14 @@ def build_inventory(source_path: Path = SOURCE_PATH) -> dict[str, object]:
             "paths": [
                 source_path.relative_to(REPOSITORY_ROOT).as_posix(),
                 "lan-multiplayer/lan_bridge/equipment.py",
+                "lan-multiplayer/lan_bridge/data/equipment-wiki-catalog.json",
+                "lan-multiplayer/lan_bridge/data/enchantment-catalog.json",
             ],
             "notes": [
                 "The template is the repository's most complete known item-ID source.",
                 "The current LAN allowlist supplements IDs absent from the template.",
+                "The wiki catalog supplies names and candidate IDs derived from image filenames.",
+                "Wiki-declared enchantments are linked by name and remain disabled in LAN.",
                 "Observed upgrade levels and acquire types describe this save, not intrinsic item balance.",
                 "Enchantments in the modified save are intentionally not treated as intrinsic item metadata.",
             ],
@@ -157,8 +180,14 @@ def build_inventory(source_path: Path = SOURCE_PATH) -> dict[str, object]:
             "total": len(items),
             "byCategory": dict(sorted(by_category.items())),
             "byLanStatus": dict(sorted(by_status.items())),
+            "wikiListed": sum("wiki-listed" in item["flags"] for item in items),
+            "wikiOnlyCandidates": sum(
+                "wiki-derived-id-unverified" in item["flags"] for item in items
+            ),
+            "wikiEntriesWithoutCandidateId": len(unmapped_wiki_entries),
         },
         "items": items,
+        "unmappedWikiEntries": unmapped_wiki_entries,
     }
 
 

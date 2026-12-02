@@ -1,0 +1,699 @@
+{
+  "schemaVersion": 1,
+  "fetchedOn": "2026-12-02",
+  "source": {
+    "name": "Shadow Fight Wiki",
+    "type": "community-maintained-reference",
+    "page": "Enchantments",
+    "url": "https://shadowfight.fandom.com/wiki/Enchantments",
+    "api": "https://shadowfight.fandom.com/api.php"
+  },
+  "policy": {
+    "lanEnchantmentsEnabled": false,
+    "reason": "All enchantments remain blocked until deterministic activation, state synchronization and save isolation are implemented."
+  },
+  "statistics": {
+    "total": 37,
+    "byRecipeType": {
+      "medium": 9,
+      "mythical": 12,
+      "simple": 8,
+      "special-challenge": 1,
+      "unobtainable-or-unused": 7
+    },
+    "observedInternalPerkIds": 50
+  },
+  "entries": [
+    {
+      "id": "bleeding",
+      "name": "Bleeding",
+      "recipeType": "medium",
+      "availability": "forge",
+      "applicableTo": [
+        "weapon",
+        "ranged",
+        "magic"
+      ],
+      "icon": "EnchantmentBleeding.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "damage-return",
+      "name": "Damage Return",
+      "recipeType": "medium",
+      "availability": "forge",
+      "applicableTo": [
+        "armor",
+        "helm"
+      ],
+      "icon": "EnchantmentDamageReturn.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "enfeeble",
+      "name": "Enfeeble",
+      "recipeType": "medium",
+      "availability": "forge",
+      "applicableTo": [
+        "weapon",
+        "ranged",
+        "magic"
+      ],
+      "icon": "EnchantmentEnfeeble.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "frenzy",
+      "name": "Frenzy",
+      "recipeType": "medium",
+      "availability": "forge",
+      "applicableTo": [
+        "weapon",
+        "armor",
+        "helm",
+        "ranged",
+        "magic"
+      ],
+      "icon": "EnchantmentFrenzy.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "lifesteal",
+      "name": "Lifesteal",
+      "recipeType": "medium",
+      "availability": "forge",
+      "applicableTo": [
+        "weapon",
+        "ranged",
+        "magic"
+      ],
+      "icon": "EnchantmentLifeDrain.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "regeneration",
+      "name": "Regeneration",
+      "recipeType": "medium",
+      "availability": "forge",
+      "applicableTo": [
+        "armor",
+        "helm"
+      ],
+      "icon": "EnchantmentRegeneration.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "shielding",
+      "name": "Shielding",
+      "recipeType": "medium",
+      "availability": "forge",
+      "applicableTo": [
+        "armor",
+        "helm"
+      ],
+      "icon": "EnchantmentShielding.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "stun",
+      "name": "Stun",
+      "recipeType": "medium",
+      "availability": "forge",
+      "applicableTo": [
+        "weapon",
+        "ranged",
+        "magic"
+      ],
+      "icon": "EnchantmentStun.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "time-bomb",
+      "name": "Time Bomb",
+      "recipeType": "medium",
+      "availability": "forge",
+      "applicableTo": [
+        "weapon",
+        "ranged",
+        "magic"
+      ],
+      "icon": "EnchantmentTimeBomb.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "arcane-martial-art",
+      "name": "Arcane Martial Art",
+      "recipeType": "mythical",
+      "availability": "equipment-set",
+      "applicableTo": [
+        "weapon",
+        "armor",
+        "helm",
+        "ranged",
+        "magic"
+      ],
+      "icon": "EnchantmentArcane.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "cordyceps",
+      "name": "Cordyceps",
+      "recipeType": "mythical",
+      "availability": "equipment-set",
+      "applicableTo": [
+        "weapon",
+        "armor",
+        "helm",
+        "ranged",
+        "magic"
+      ],
+      "icon": "EnchantmentCordyceps.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "crimson-corruption",
+      "name": "Crimson Corruption",
+      "recipeType": "mythical",
+      "availability": "equipment-set",
+      "applicableTo": [
+        "weapon",
+        "armor",
+        "helm",
+        "ranged",
+        "magic"
+      ],
+      "icon": "Enchantments.EnchantmentBloodCurse.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "icy-resistance",
+      "name": "Icy Resistance",
+      "recipeType": "mythical",
+      "availability": "equipment-set",
+      "applicableTo": [
+        "weapon",
+        "armor",
+        "helm",
+        "ranged",
+        "magic"
+      ],
+      "icon": "Enchantments.EnchantmentsBlizzard.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "karma",
+      "name": "Karma",
+      "recipeType": "mythical",
+      "availability": "equipment-set",
+      "applicableTo": [
+        "weapon",
+        "armor",
+        "helm",
+        "ranged",
+        "magic"
+      ],
+      "icon": "Enchantments.EnchantmentKarma.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "plot-twist",
+      "name": "Plot Twist",
+      "recipeType": "mythical",
+      "availability": "equipment-set",
+      "applicableTo": [
+        "weapon",
+        "armor",
+        "helm",
+        "ranged",
+        "magic"
+      ],
+      "icon": "Enchantments.PlotTwist.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "predator-s-fury",
+      "name": "Predator's Fury",
+      "recipeType": "mythical",
+      "availability": "equipment-set",
+      "applicableTo": [
+        "weapon",
+        "armor",
+        "helm",
+        "ranged",
+        "magic"
+      ],
+      "icon": "Enchantments.KarcerHunger.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "roaring-luminary",
+      "name": "Roaring Luminary",
+      "recipeType": "mythical",
+      "availability": "equipment-set",
+      "applicableTo": [
+        "weapon",
+        "armor",
+        "helm",
+        "ranged",
+        "magic"
+      ],
+      "icon": "Enchantments.Magma.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "squall",
+      "name": "Squall",
+      "recipeType": "mythical",
+      "availability": "equipment-set",
+      "applicableTo": [
+        "weapon",
+        "armor",
+        "helm",
+        "ranged",
+        "magic"
+      ],
+      "icon": "Enchantments.WindMaker.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "tempest-rage",
+      "name": "Tempest Rage",
+      "recipeType": "mythical",
+      "availability": "equipment-set",
+      "applicableTo": [
+        "weapon",
+        "armor",
+        "helm",
+        "ranged",
+        "magic"
+      ],
+      "icon": "EnchantmentTornado_desatu.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "time-shift",
+      "name": "Time Shift",
+      "recipeType": "mythical",
+      "availability": "equipment-set",
+      "applicableTo": [
+        "weapon",
+        "armor",
+        "helm",
+        "ranged",
+        "magic"
+      ],
+      "icon": "Enchantments.TimeShift.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "typhoon-of-spirits",
+      "name": "Typhoon of Spirits",
+      "recipeType": "mythical",
+      "availability": "equipment-set",
+      "applicableTo": [
+        "weapon",
+        "armor",
+        "helm",
+        "ranged",
+        "magic"
+      ],
+      "icon": "EnchantmentSuperReturn_desatu.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "bloodrage",
+      "name": "Bloodrage",
+      "recipeType": "simple",
+      "availability": "forge",
+      "applicableTo": [
+        "weapon",
+        "ranged",
+        "magic"
+      ],
+      "icon": "EnchantmentBloodrage.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "damage-absorption",
+      "name": "Damage Absorption",
+      "recipeType": "simple",
+      "availability": "forge",
+      "applicableTo": [
+        "armor",
+        "helm"
+      ],
+      "icon": "EnchantmentHeadProtection.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "magic-recharge",
+      "name": "Magic Recharge",
+      "recipeType": "simple",
+      "availability": "forge",
+      "applicableTo": [
+        "weapon",
+        "armor",
+        "helm"
+      ],
+      "icon": "EnchantmentMagicRecharge.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "overheat",
+      "name": "Overheat",
+      "recipeType": "simple",
+      "availability": "forge",
+      "applicableTo": [
+        "weapon",
+        "armor",
+        "helm",
+        "ranged",
+        "magic"
+      ],
+      "icon": "EnchantmentOverheat.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "poisoning",
+      "name": "Poisoning",
+      "recipeType": "simple",
+      "availability": "forge",
+      "applicableTo": [
+        "weapon",
+        "ranged",
+        "magic"
+      ],
+      "icon": "EnchantmentIntoxication.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "precision",
+      "name": "Precision",
+      "recipeType": "simple",
+      "availability": "forge",
+      "applicableTo": [
+        "weapon",
+        "ranged"
+      ],
+      "icon": "EnchantmentCriticalChance.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "rejuvenation",
+      "name": "Rejuvenation",
+      "recipeType": "simple",
+      "availability": "forge",
+      "applicableTo": [
+        "armor",
+        "helm"
+      ],
+      "icon": "EnchantmentRejuvenation.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "weakness",
+      "name": "Weakness",
+      "recipeType": "simple",
+      "availability": "forge",
+      "applicableTo": [
+        "weapon",
+        "ranged",
+        "magic"
+      ],
+      "icon": "EnchantmentWeakness.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "burning",
+      "name": "Burning",
+      "recipeType": "special-challenge",
+      "availability": "challenge-only",
+      "applicableTo": [],
+      "icon": "EnchantmentFire.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "critical-damage",
+      "name": "Critical Damage",
+      "recipeType": "unobtainable-or-unused",
+      "availability": "unavailable-or-restricted",
+      "applicableTo": [],
+      "icon": "Critical Damage.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "critical-protection",
+      "name": "Critical Protection",
+      "recipeType": "unobtainable-or-unused",
+      "availability": "unavailable-or-restricted",
+      "applicableTo": [],
+      "icon": "Critical Protection.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "revival-heal",
+      "name": "Revival Heal",
+      "recipeType": "unobtainable-or-unused",
+      "availability": "unavailable-or-restricted",
+      "applicableTo": [],
+      "icon": "EnchantmentRegen.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "searing-luminary",
+      "name": "Searing Luminary",
+      "recipeType": "unobtainable-or-unused",
+      "availability": "unavailable-or-restricted",
+      "applicableTo": [],
+      "icon": "EnchantmentBurn.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "shocking-strike",
+      "name": "Shocking Strike",
+      "recipeType": "unobtainable-or-unused",
+      "availability": "unavailable-or-restricted",
+      "applicableTo": [],
+      "icon": "EnchantmentShock.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "static-charge",
+      "name": "Static Charge",
+      "recipeType": "unobtainable-or-unused",
+      "availability": "unavailable-or-restricted",
+      "applicableTo": [],
+      "icon": "EnchantmentStaticCharge.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    },
+    {
+      "id": "stone-fetters",
+      "name": "Stone Fetters",
+      "recipeType": "unobtainable-or-unused",
+      "availability": "unavailable-or-restricted",
+      "applicableTo": [],
+      "icon": "EnchantmentStone.png",
+      "sourceUrl": "https://shadowfight.fandom.com/wiki/Enchantments",
+      "lan": {
+        "status": "blocked",
+        "reason": "enchantments-disabled-in-initial-lan-equipment-scope"
+      }
+    }
+  ],
+  "unmappedInternalPerkIds": [
+    "PERK_ARCANE_MARTIAL_ART_SET_NEO_WANDERER",
+    "PERK_ASSISTANTS",
+    "PERK_CORDYCEPS_FUNGUS_SET",
+    "PERK_DIRECTOR_SET_PLOT_TWIST",
+    "PERK_EARTHQUAKE",
+    "PERK_GUARDIAN_SET_PROTECTION",
+    "PERK_GUST_SET_WIND_MAKER",
+    "PERK_HERMITSTORM",
+    "PERK_ITEM_SPECIAL_BLEEDING_MAGIC",
+    "PERK_ITEM_SPECIAL_BLEEDING_RANGED",
+    "PERK_ITEM_SPECIAL_BLEEDING_WEAPON",
+    "PERK_ITEM_SPECIAL_BLOODRAGE_MAGIC",
+    "PERK_ITEM_SPECIAL_DAMAGE_ABSORPTION_BODY_ARMOR",
+    "PERK_ITEM_SPECIAL_DAMAGE_ABSORPTION_HEAD_HELM",
+    "PERK_ITEM_SPECIAL_DAMAGE_RETURN_ARMOR",
+    "PERK_ITEM_SPECIAL_DAMAGE_RETURN_HELM",
+    "PERK_ITEM_SPECIAL_ENFEEBLE_RANGED",
+    "PERK_ITEM_SPECIAL_ENFEEBLE_WEAPON",
+    "PERK_ITEM_SPECIAL_FRENZY_DEFENSE_ARMOR",
+    "PERK_ITEM_SPECIAL_FRENZY_DEFENSE_HELM",
+    "PERK_ITEM_SPECIAL_FRENZY_MAGIC",
+    "PERK_ITEM_SPECIAL_FRENZY_RANGED",
+    "PERK_ITEM_SPECIAL_FRENZY_WEAPON",
+    "PERK_ITEM_SPECIAL_LIFESTEAL_MAGIC",
+    "PERK_ITEM_SPECIAL_LIFESTEAL_RANGED",
+    "PERK_ITEM_SPECIAL_LIFESTEAL_WEAPON",
+    "PERK_ITEM_SPECIAL_MAGIC_PAIN_RECHARGE_ARMOR",
+    "PERK_ITEM_SPECIAL_OVERHEAT_MAGIC",
+    "PERK_ITEM_SPECIAL_OVERHEAT_RANGED",
+    "PERK_ITEM_SPECIAL_OVERHEAT_WEAPON",
+    "PERK_ITEM_SPECIAL_PRECISION_RANGED",
+    "PERK_ITEM_SPECIAL_PRECISION_WEAPON",
+    "PERK_ITEM_SPECIAL_REGENERATION_ARMOR",
+    "PERK_ITEM_SPECIAL_REGENERATION_HELM",
+    "PERK_ITEM_SPECIAL_SHIELDING_ARMOR",
+    "PERK_ITEM_SPECIAL_SHIELDING_HELM",
+    "PERK_ITEM_SPECIAL_TIME_BOMB_MAGIC",
+    "PERK_ITEM_SPECIAL_TIME_BOMB_RANGED",
+    "PERK_ITEM_SPECIAL_TIME_BOMB_WEAPON",
+    "PERK_KARCER_HUNGER_SET",
+    "PERK_MAGMA_VOLCANO_SET",
+    "PERK_MONK_SET_WHIRL",
+    "PERK_SENTINEL_SET_SUPER_RETURN",
+    "PERK_SHADOW_CLOAK",
+    "PERK_SKANDA_SET_KARMA",
+    "PERK_TELEPORTATION",
+    "PERK_TIME_SHIFT_SET_TIME_SHIFTER",
+    "PERK_TITANS_SHIELD",
+    "PERK_WARLOCK_SET_CURSE",
+    "PERK_WASPFLY"
+  ]
+}
