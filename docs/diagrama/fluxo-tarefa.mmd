@@ -1,0 +1,155 @@
+sequenceDiagram
+  autonumber
+  actor OP as Operador
+  participant WEB as Interface web
+  participant R as Relay Python
+  participant P1 as Android P1 · Java
+  participant N1 as Hook nativo P1
+  participant N2 as Hook nativo P2
+  participant P2 as Android P2 · Java
+
+  rect rgb(246, 237, 211)
+    Note over OP,R: 1 · CONFIGURAÇÃO DA SALA
+    OP->>WEB: define código, porta e equipamento
+    opt equipamento aleatório
+      WEB->>R: modo random + seed ou sortear novamente
+      R->>R: escolhe loadouts distintos da allowlist
+    end
+    WEB->>R: iniciar relay UDP
+    R-->>WEB: relay ativo em 24190
+  end
+
+  rect rgb(232, 242, 224)
+    Note over R,P2: 2 · ENTRADA E NEGOCIAÇÃO
+    P1->>R: HELLO + nome do aparelho
+    R-->>P1: WELCOME + PLAYER_ROLE=P1
+    P2->>R: HELLO + nome do aparelho
+    R-->>P2: WELCOME + PLAYER_ROLE=P2
+    Note over P1,P2: P1 é sempre o lado mundial esquerdo e P2 é o direito
+
+    P1->>R: PROFILE
+    R->>P2: PROFILE de P1
+    P2->>R: PROFILE
+    R->>P1: PROFILE de P2
+    P1->>R: READY
+    P2->>R: READY
+
+    R->>R: menor nível + seed + IDs de 6 itens
+    par mesma configuração para os dois
+      R->>P1: MATCH_CONFIG v2
+      R->>P2: MATCH_CONFIG v2
+    end
+    P1->>P1: aplica loadout mundial P1/P2
+    P2->>P2: aplica loadout mundial P1/P2
+    P1->>R: MATCH_CONFIG_ACK(fingerprint)
+    P2->>R: MATCH_CONFIG_ACK(fingerprint)
+    R-->>WEB: sala pronta + resumo dos equipamentos
+  end
+
+  rect rgb(235, 226, 246)
+    Note over P1,P2: 3 · ABERTURA DA ARENA E BARREIRA DE INÍCIO
+    OP->>P1: INICIAR LUTA em P1
+    P1->>R: ARENA_OPEN(requestId)
+    R->>P2: ARENA_OPEN(requestId)
+    P2->>R: ARENA_OPEN_ACK
+    R->>P1: ARENA_OPEN_ACK
+
+    par thread Unity nos dois aparelhos
+      P1->>N1: consumir pedido confirmado
+      N1->>N1: clonar perfis, listas e perks
+      N1->>N1: aplicar P1 esquerdo e P2 direito
+      N1-->>P1: arena e Fighters prontos
+    and
+      P2->>N2: consumir pedido confirmado
+      N2->>N2: clonar perfis, listas e perks
+      N2->>N2: aplicar P1 esquerdo e P2 direito
+      N2-->>P2: arena e Fighters prontos
+    end
+
+    P1->>R: FIGHT_CONFIG + FIGHT_READY
+    P2->>R: FIGHT_CONFIG + FIGHT_READY
+    R->>R: validar fingerprints da mesma arena
+    par START idêntico e agendado
+      R->>P1: START(roundId, delay=2000ms)
+      R->>P2: START(roundId, delay=2000ms)
+    end
+    P1->>R: START_ACK
+    P2->>R: START_ACK
+    Note over N1,N2: simulação liberada somente após a barreira
+  end
+
+  rect rgb(230, 238, 247)
+    Note over P1,P2: 4 · LUTA COM AUTORIDADE DIVIDIDA
+    loop aproximadamente 30 Hz
+      N1-->>P1: controle e ação local de P1
+      P1->>R: INPUT / ACTION de P1
+      R->>P2: encaminha sem alterar
+      P2->>N2: injeta no Fighter esquerdo remoto
+      N2-->>P2: controle e ação local de P2
+      P2->>R: INPUT / ACTION de P2
+      R->>P1: encaminha sem alterar
+      P1->>N1: injeta no Fighter direito remoto
+    end
+
+    loop estado e combate
+      N1-->>P1: P1 publica HP, rounds e X do lado esquerdo
+      P1->>R: FIGHT_AUTHORITY / COMBAT_HP
+      R->>P2: estado autoritativo de P1
+      P2->>N2: aplica somente ao lado esquerdo remoto
+      N2-->>P2: P2 publica HP, rounds e X do lado direito
+      P2->>R: FIGHT_AUTHORITY / COMBAT_HP
+      R->>P1: estado autoritativo de P2
+      P1->>N1: aplica somente ao lado direito remoto
+    end
+
+    opt CRITICAL · HEAD HIT · COMBO · SHOCK
+      P1->>R: HIT_NOTICE com sequência
+      R->>P2: evento cosmético confiável
+      P2->>R: HIT_NOTICE_ACK
+      Note over P1,P2: apresentação remota não reaplica dano nem gera eco
+    end
+
+    opt pausa solicitada por qualquer jogador
+      P2->>R: PAUSE_STATE(roundId, geração, true)
+      R->>P1: PAUSE_STATE
+      P1->>R: PAUSE_ACK
+      Note over N1,N2: relógio, simulação, entrada e ações congelam juntos
+    end
+  end
+
+  rect rgb(250, 235, 224)
+    Note over N1,N2: 5 · TROCA DE ROUND
+    N1->>N1: detecta regressão do relógio e avança época
+    N2->>N2: detecta regressão do relógio e avança época
+    Note over N1,N2: pacing não compara gerações diferentes
+    N1->>N1: restaura HP real e reinicia barras value/hitValue
+    N2->>N2: restaura HP real e reinicia barras value/hitValue
+    Note over N1,N2: loadouts permanecem os mesmos durante toda a partida
+  end
+
+  rect rgb(237, 244, 229)
+    Note over P1,P2: 6 · TERMINAL, ISOLAMENTO E RETORNO
+    alt KO ou timeout
+      N1-->>P1: terminal canônico com época e sequência
+      P1->>R: COMBAT_HP terminal
+      R->>P2: terminal autoritativo
+      P2->>N2: aplica uma única vez
+    else desistência voluntária
+      P2->>R: intenção terminal antes do teardown
+      R->>P1: P1 vence por W.O.
+      Note over P1,P2: P2 perde com resultado idempotente
+    end
+
+    par settlement isolado
+      N1->>N1: recompensas zero e bloqueio de CurrentValue
+      N2->>N2: recompensas zero e bloqueio de CurrentValue
+    end
+    Note over N1,N2: perfis persistentes não são usados como destino
+    N1-->>P1: Win/Lose e retorno ao lobby
+    N2-->>P2: Win/Lose e retorno ao lobby
+    P1-->>R: sessão encerrada
+    P2-->>R: sessão encerrada
+    R-->>WEB: sala reutilizável
+  end
+
+  Note over OP,P2: Dívidas abertas: conquista CUIDADOSO · Frenesi · W.O. por perda abrupta

@@ -1,0 +1,104 @@
+flowchart TB
+
+  subgraph PC["① COMPUTADOR DO OPERADOR · WINDOWS"]
+    direction LR
+    BROWSER["<b>Navegador</b><br/>interface do relay<br/>127.0.0.1:8765"]
+    WEB["<b>RelayWebService</b><br/>HTTP + estado + logs<br/>thread-safe"]
+    RELAY["<b>LanRoomRelay</b><br/>autoridade da sala<br/>P1 · P2 · loadouts · START"]
+    UDP["<b>Sockets UDP</b><br/>porta 24190<br/>encaminhamento de pacotes"]
+    BROWSER ==>|"API JSON"| WEB
+    WEB ==>|"comandos por fila"| RELAY
+    RELAY ==> UDP
+  end
+
+  subgraph CLIENTS["②/③ CLIENTES ANDROID · MESMA ARENA EM DUAS SIMULAÇÕES"]
+    direction LR
+    subgraph A1["ANDROID P1 · PAPEL MUNDIAL ESQUERDO"]
+      direction TB
+      UI1["<b>LanRoomOverlay</b><br/>lobby dentro do jogo"]
+      T1["<b>LanTransport</b><br/>sessão · ACK · retry<br/>status JSON"]
+      J1["<b>LanNativeBridge</b><br/>contrato JNI"]
+      N1["<b>libsf2lanhook.so</b><br/>hooks IL2CPP ARM64<br/>autoridade de P1"]
+      G1["<b>Unity / IL2CPP</b><br/>arena · Fighter · HUD<br/>entrada nativa"]
+      S1[("<b>users.xml</b><br/>save persistente<br/><i>somente leitura na LAN</i>")]
+      UI1 --> T1
+      T1 <==>|"JNI / snapshots"| J1
+      J1 <==> N1
+      N1 <==>|"hooks"| G1
+      S1 -.->|"origem clonada"| N1
+    end
+
+    subgraph A2["ANDROID P2 · PAPEL MUNDIAL DIREITO"]
+      direction TB
+      UI2["<b>LanRoomOverlay</b><br/>lobby dentro do jogo"]
+      T2["<b>LanTransport</b><br/>sessão · ACK · retry<br/>status JSON"]
+      J2["<b>LanNativeBridge</b><br/>contrato JNI"]
+      N2["<b>libsf2lanhook.so</b><br/>hooks IL2CPP ARM64<br/>autoridade de P2"]
+      G2["<b>Unity / IL2CPP</b><br/>arena · Fighter · HUD<br/>entrada nativa"]
+      S2[("<b>users.xml</b><br/>save persistente<br/><i>somente leitura na LAN</i>")]
+      UI2 --> T2
+      T2 <==>|"JNI / snapshots"| J2
+      J2 <==> N2
+      N2 <==>|"hooks"| G2
+      S2 -.->|"origem clonada"| N2
+    end
+  end
+
+  UDP <==>|"SF2L v1 · UDP"| T1
+  UDP <==>|"SF2L v1 · UDP"| T2
+
+  subgraph CONTRACT["④ CONTRATOS COMPARTILHADOS"]
+    direction LR
+    PROTO["<b>protocol.py ↔ LanTransport</b><br/>envelope · tipos · validação<br/>sequência · sessão · ACK"]
+    MATCH["<b>Configuração autoritativa</b><br/>papéis · nível · seed<br/>arma · armadura · elmo"]
+    AUTH["<b>Autoridade dividida</b><br/>P1 publica esquerda<br/>P2 publica direita"]
+    LIFE["<b>Ciclo da partida</b><br/>época · pacing · pausa<br/>round · terminal idempotente"]
+    ISO["<b>Isolamento LAN</b><br/>perfis transitórios<br/>recompensas zero · sem progressão"]
+    PROTO --- MATCH --- AUTH --- LIFE --- ISO
+  end
+
+  RELAY -.-> MATCH
+  T1 -.-> PROTO
+  T2 -.-> PROTO
+  N1 -.-> AUTH
+  N2 -.-> AUTH
+  N1 -.-> LIFE
+  N2 -.-> LIFE
+  N1 -.-> ISO
+  N2 -.-> ISO
+
+  subgraph DEV["⑤ BUILD · TESTE · DIAGNÓSTICO"]
+    direction LR
+    SRC["<b>Fontes</b><br/>Java · C · Python<br/>HTML · CSS · JS"]
+    BUILD["<b>Build PowerShell</b><br/>apktool · javac · D8<br/>NDK · zipalign · apksigner"]
+    APK["<b>APK experimental</b><br/>cópia assinada<br/>original preservado"]
+    TEST["<b>106 testes</b><br/>protocolo · relay · fontes<br/>pacing · terminal · isolamento"]
+    MUMU["<b>Instalador MuMu</b><br/>ADB install -r<br/>5554 · 5556"]
+    AUDIT["<b>Auditoria</b><br/>logcat · status JSON<br/>comparação de saves"]
+    SRC --> BUILD --> APK --> MUMU
+    SRC --> TEST
+    MUMU --> AUDIT
+  end
+
+  MUMU -.->|"instala"| A1
+  MUMU -.->|"instala"| A2
+  A1 -.->|"telemetria"| AUDIT
+  A2 -.->|"telemetria"| AUDIT
+
+  classDef control fill:#6f4025,stroke:#e7c98f,color:#fff7d6,stroke-width:2px
+  classDef android fill:#d9bd7a,stroke:#6f4025,color:#2f251b,stroke-width:2px
+  classDef native fill:#8f3f28,stroke:#4d1f16,color:#fff7d6,stroke-width:2px
+  classDef unity fill:#33302b,stroke:#e7c98f,color:#fff7d6,stroke-width:2px
+  classDef protocol fill:#7a633e,stroke:#f8f880,color:#fff,stroke-width:2px
+  classDef safe fill:#486632,stroke:#91b76d,color:#fff,stroke-width:2px
+  classDef tooling fill:#e8dcc0,stroke:#8a6b43,color:#2f251b,stroke-width:1px
+  classDef persistent fill:#efe5c8,stroke:#a85a35,color:#2f251b,stroke-width:2px
+
+  class BROWSER,WEB,RELAY,UDP control
+  class UI1,T1,J1,UI2,T2,J2 android
+  class N1,N2 native
+  class G1,G2 unity
+  class PROTO,MATCH,AUTH,LIFE protocol
+  class ISO safe
+  class SRC,BUILD,APK,TEST,MUMU,AUDIT tooling
+  class S1,S2 persistent

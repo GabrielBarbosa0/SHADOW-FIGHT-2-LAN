@@ -54,6 +54,10 @@ um evento remoto seja reenviada em loop.
 
 Detalhes técnicos:
 
+- [política e índice da documentação](docs/README.md);
+- [documento de design técnico](docs/TDD.md);
+- [diagrama de arquitetura](docs/diagrama/arquitetura.svg);
+- [fluxo completo de uma partida LAN](docs/diagrama/fluxo-tarefa.svg);
 - [desenvolvimento do modo LAN](lan-multiplayer/docs/LAN-MODE-DEVELOPMENT.md);
 - [protocolo de rede](lan-multiplayer/docs/LAN-PROTOCOL.md);
 - [análise com REA](lan-multiplayer/docs/REA-DEFINITIVE-EDITION-ANALYSIS.md);
