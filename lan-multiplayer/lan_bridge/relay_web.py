@@ -25,7 +25,7 @@ from .equipment import (
     select_match_loadouts,
 )
 from .protocol import PacketType
-from .relay import LanRoomRelay, RelayEvent
+from .relay import LanRoomRelay, RelayEvent, hello_device_name
 
 
 DEFAULT_TOKEN = "SF2L"
@@ -87,7 +87,7 @@ def event_player_number(event: RelayEvent) -> int | None:
 def event_device_name(event: RelayEvent) -> str:
     if event.packet is None or event.packet.kind is not PacketType.HELLO:
         return ""
-    return event.packet.payload.decode("utf-8", "replace").strip() or "Android"
+    return hello_device_name(event.packet.payload)
 
 
 class RelayWebService:

@@ -194,6 +194,19 @@ os dois `START_ACK`. Sem essa opção, o relay permanece genérico e apenas enca
 os pacotes. Em celulares na mesma rede local, o modo direto `host`/`client` continua
 sendo o caminho preferido.
 
+O MuMu tambem pode remapear a porta UDP de origem durante a vida do processo
+Android. A bridge atual envia `HELLO` com o payload UTF-8
+`modelo|ANDROID_ID`. O relay usa o payload completo como identidade estavel,
+mas apresenta somente o modelo na interface. Quando a mesma identidade reaparece
+em outra porta, o relay migra o endpoint, perfis, ACKs, configuracao de luta e
+acoes atrasadas sem mudar a ordem que define P1/P2.
+
+Para compatibilidade com APKs anteriores, um `HELLO` contendo somente o modelo
+pode ser migrado quando a sala ja possui dois participantes e existe uma unica
+correspondencia. Essa heuristica nao distingue duas VMs com o mesmo modelo; esse
+caso exige a bridge atual com `ANDROID_ID`. `DISCONNECT` e timeout real continuam
+removendo o participante normalmente.
+
 ## Formato binário v1
 
 Todos os inteiros usam ordem de bytes de rede, big-endian.
@@ -229,6 +242,10 @@ Tipos definidos:
 - `15`: `FIGHT_AUTHORITY`;
 - `16`: `MATCH_CONFIG`;
 - `17`: `MATCH_CONFIG_ACK`.
+
+O payload de `HELLO` nao altera o envelope v1. Na bridge atual ele e
+`modelo|ANDROID_ID`; a parte antes do primeiro `|` e o nome visivel e o payload
+completo identifica a instancia para sobreviver a mudancas da porta UDP da NAT.
 
 O payload de `INPUT` possui eixo horizontal `float32`, eixo vertical `float32` e máscara `uint16` de botões. Os bits atuais são soco, chute, arma de longo alcance, magia, habilidade de chefe e pausa.
 

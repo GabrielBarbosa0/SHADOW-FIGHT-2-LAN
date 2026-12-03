@@ -131,7 +131,9 @@ O APK gerado e ainda sujeito a gate manual está documentado em
 | Conquista `CUIDADOSO` ainda pode ser concedida | viola isolamento completo do save/progresso | reproduzida na p210; caminho de conquistas ainda não interceptado |
 | Efeitos de encantamento ainda aparecem | estado visual/gameplay pode herdar qualquer efeito persistente | em 02/12/2026 foram observados Frenesi proveniente da arma e Shielding proveniente da armadura; a pendência abrange todos os encantamentos, a limpeza de perks em clones é insuficiente e a fonte tardia ainda não foi localizada |
 | W.O. por processo morto ou perda de rede | peer restante pode não convergir para terminal | saída voluntária funciona; falta janela de graça para falha abrupta |
-| Gate manual do reset da HUD p217 | barra pode ainda regredir em caso não testado | APK gerada; falta repetir round ferido em dois aparelhos |
+| Reset visual da HUD entre rounds | barra conserva vida reduzida do round anterior | reproduzido pelo usuário no retorno da p219: instância 2 permanece visualmente ferida; HP real e lado mundial ainda precisam de auditoria |
+| Movimentos de armas versus sincronização de posição | algumas armas apresentam movimento divergente | relato após p219 e em builds anteriores com arsenal além do Ato I; exige triagem arma por arma e identificação dos IDs |
+| Seletor de equipamentos por Atos I–VII no relay | restringir sorteio e habilitar slots por ato | planejado: Ato I sem ranged/magia; Ato II com ranged e sem magia; Atos III–VII com ambos; não implementado |
 | Normalização real de atributos por nível | itens têm tier acordado, mas atributos internos não estão comprovadamente normalizados | `match_level` existe no protocolo; aplicação nativa completa permanece pendente |
 | Pool expandido dos Atos I-III com magia | novos modelos, movesets, itens super e carga de magia podem divergir entre as simulações | 83 peças de loja dos níveis 1–18, 11 candidatos anteriores e 7 magias estão isolados no modo `expanded`; ainda falta gate manual por item |
 | Catálogo completo de equipamentos da Definitive Edition | os Atos IV–VII e parte do conteúdo especial ainda não entram no sorteio | inventário geral existe, mas a cobertura selecionável foi fechada somente para os Atos I–III; expansão posterior continua item a item |
@@ -249,6 +251,15 @@ O front-end usa HTML, CSS e JavaScript sem framework em
 [`lab/Relay-UI-Lab`](../lab/Relay-UI-Lab/) não abre portas nem altera o relay;
 ele é somente protótipo de interface.
 
+No MuMu, a NAT do host pode trocar a porta UDP de origem sem que o processo
+Android tenha mudado. Por isso, a bridge nova envia no `HELLO` a identidade
+`modelo|ANDROID_ID`. O relay separa o nome visível dessa identidade, migra o
+endpoint e todo o estado por jogador para a nova porta e preserva a ordem de
+entrada, portanto P1/P2 não mudam. Para bridges antigas, cujo `HELLO` contém
+somente o modelo, a migração só ocorre quando a sala já está cheia e existe um
+único participante com o mesmo valor; dois aparelhos de modelo igual continuam
+exigindo a bridge com identidade estruturada.
+
 ### 6.5 Lobby Android e laboratório visual
 
 O lobby de produção é construído programaticamente por `LanRoomOverlay` para
@@ -350,6 +361,11 @@ Rotas do instalador funcional:
 O relay aceita exatamente dois participantes. A ordem de entrada define
 `PLAYER_ONE` e `PLAYER_TWO`. Ele valida token, controla o ciclo de início e cria
 o `MATCH_CONFIG` no modo coordenado.
+
+A autoridade do papel acompanha a identidade do processo Android, não a porta
+efêmera observada no pacote UDP. Uma mudança de porta por NAT migra perfil,
+ACKs, configuração de luta e ações atrasadas para o endpoint substituto sem
+retirar e reinserir o jogador na ordem da sala.
 
 ### 7.2 Autoridade de configuração
 
@@ -549,6 +565,11 @@ ser usado apenas em LAN confiável.
 | 23–24 | `ARENA_OPEN`, `ARENA_OPEN_ACK` | abertura idempotente da arena |
 | 25–26 | `PAUSE_STATE`, `PAUSE_ACK` | pausa por round/geração |
 
+O payload de `HELLO` usa UTF-8 no formato `modelo|ANDROID_ID`. A parte anterior
+ao primeiro `|` é somente apresentação; o payload completo é a identidade de
+transporte usada para reconhecer a mesma instância depois de uma remapeação de
+porta UDP. O envelope e a versão geral do protocolo permanecem inalterados.
+
 ### 9.4 Frequências e retransmissão
 
 - input: aproximadamente 30 Hz (`33 ms`);
@@ -565,7 +586,8 @@ estado convergente.
 
 1. O operador abre `INICIAR-RELAY-LAN.bat`; HTTP e UDP são iniciados.
 2. O relay define código, porta, modo de equipamento e seed.
-3. Cada Android abre o lobby e envia `HELLO`.
+3. Cada Android abre o lobby e envia `HELLO(modelo|ANDROID_ID)`; se a NAT trocar
+   a porta, o relay migra o endpoint sem trocar o papel.
 4. O relay atribui P1/P2 e responde `WELCOME` + `PLAYER_ROLE`.
 5. Os clientes trocam `PROFILE`/`READY`.
 6. O relay cria e envia `MATCH_CONFIG`; ambos aplicam e confirmam o fingerprint.
@@ -610,6 +632,10 @@ Todo teardown deve limpar entrada, pausa, sequências, confirmações, época,
 perfis transitórios, configuração e caches da arena anterior. O relay reinicia o
 ciclo quando recebe um novo pedido válido de arena, sem apagar estado em uma
 retransmissão do mesmo pedido.
+
+Uma troca isolada da porta UDP de origem não é teardown. Quando o `HELLO`
+identifica a mesma instância, o relay deve migrar o endpoint e conservar papel,
+perfil e handshakes; somente `DISCONNECT` ou timeout real removem o participante.
 
 ## 12. Isolamento de save e campanha
 
@@ -740,6 +766,32 @@ anterior. A fonte passou a derivar os dois vetores de `ITEM_FIELD_COUNT = 8` e
 ganhou teste de regressão. A correção ainda exige nova APK e gate manual; a p218
 não deve ser considerada apta para salas no protocolo v3.
 
+Um segundo ensaio da p218, depois de reiniciar o relay corrigido, reproduziu a
+mesma queda. O snapshot HTTP mostrou novos `HELLO`, portas efêmeras e timeout,
+mas `sf2lan-status.json` e `adb logcat` nas duas VMs provaram que esses endpoints
+eram consequência do transporte reiniciar após o mesmo
+`ArrayIndexOutOfBoundsException: length=6; index=6`. Portanto, a p218 instalada
+ainda contém o decodificador de seis campos; não era uma bridge v3 corrigida.
+No commit `abbd10e`, seis campos eram corretos porque relay e APK ainda usavam
+juntos o payload v2. A fonte atual usa oito campos de forma consistente, mas
+precisa ser empacotada em uma nova APK antes de qualquer novo gate de conexão.
+
+A migração de endpoint pela identidade `modelo|ANDROID_ID` permanece como
+hardening independente para mudanças reais da NAT. Em 03/12/2026, os 129 testes
+Python passaram, incluindo regressões para identidade estruturada e modelo
+legado que trocam a porta de P1 sem inverter P1/P2. Esses testes não tornam a
+p218 binariamente compatível com `MATCH_CONFIG` v3.
+
+A candidata p219 foi gerada em 03/12/2026 pelo build-generator em modo completo,
+com Java e ARM64 atuais e flags de autoridade de vida e translação preservadas.
+SHA-256: `505B2E2FB8B0B0C539EEF926405B77D130EBCD9C798CED301141ECF10C135B61`.
+A assinatura v2/v3 passou; um teste executado em Java validou round-trip dos
+oito campos, fingerprint, magia de P2 e rejeição de pacote truncado. A inspeção
+do `classes8.dex` extraído da APK final confirmou arrays de oito posições no
+decodificador. A p219 ainda não foi instalada nem validada em gameplay: o
+usuário fará a instalação e o próximo gate é a conexão bilateral e liberação
+do início da luta. Detalhes em `EQUIPMENT-EXPANSION-EXPERIMENTAL.md`.
+
 ### 14.2 Teste manual mínimo de combate
 
 1. conectar P1/P2 e conferir papel, código e loadout no relay;
@@ -821,6 +873,7 @@ backups/                   snapshots locais, não versionados
 | --- | --- | --- |
 | Dois clientes simulam a luta | não existe servidor com runtime do jogo | requer autoridade dividida e reconciliação explícita |
 | Relay é autoridade de sala, não de física | mantém implementação simples e local | clientes ainda precisam convergir combate/posição |
+| Papel acompanha identidade estável, não porta UDP | a NAT do MuMu pode remapear a porta durante a sessão | relay migra endpoint e estado sem reordenar P1/P2 |
 | P1/P2 são papéis mundiais fixos | elimina espelhamento ambíguo | toda comparação usa esquerda/direita canônica |
 | Eventos usam canais separados | evita dano duplicado por evento cosmético | protocolo possui tipos e ACKs específicos |
 | Arena LAN é transitória | protege Duelo e campanha | exige preparação IL2CPP própria e teardown completo |
@@ -872,6 +925,7 @@ Esta tabela resume commits que mudaram o design, não cada ajuste visual.
 | simulações divergirem em reação física | distância diferente após crítico | autoridade por dono e reconciliação X; investigar impulso/velocidade |
 | round misturar gerações | freeze até relógio remoto alcançar valor antigo | geração de pacing local/remota |
 | bridge e `.so` ficarem incompatíveis | `UnsatisfiedLinkError` em loop | rebuild conjunto e testes de símbolos JNI |
+| NAT do MuMu trocar a porta UDP | um jogador derruba o outro, `sala cheia` e papéis instáveis | identidade `modelo|ANDROID_ID` e migração atômica do endpoint preservando a ordem |
 | evento confiável aplicar duas vezes | resultado/round duplicado | época, sequência, ACK e idempotência |
 | relay encerrar durante luta | terminal ausente | implementar W.O. por timeout de transporte |
 | catálogo conter item incompatível | pose/moveset/modelo incorreto | allowlist e gate manual por item |
@@ -881,7 +935,10 @@ Esta tabela resume commits que mudaram o design, não cada ajuste visual.
 
 Ordem que preserva o checkpoint atual:
 
-1. validar manualmente o reset de HUD do p217 e registrar o resultado;
+1. investigar a recorrência da HUD reduzida na instância 2 após troca de round,
+   relatada depois da p219, e executar a triagem arma por arma da sincronização
+   espacial; em seguida implementar o seletor de atos conforme o
+   [plano de validação por ato](../lan-multiplayer/docs/ACT-EQUIPMENT-VALIDATION-PLAN.md);
 2. localizar e bloquear somente o caminho de concessão de conquistas na arena LAN;
 3. localizar a fonte tardia dos efeitos de encantamento, usando Frenesi da arma
    e Shielding da armadura como casos já reproduzidos na p217, sem modificar o
@@ -899,6 +956,8 @@ Os diagramas versionados de fluxo da tarefa e arquitetura já estão disponívei
 em Mermaid e SVG na pasta [`docs/diagrama`](diagrama/README.md).
 
 ## 21. Documentos de referência
+
+- [Plano de validação de armas e seletor de Atos I–VII](../lan-multiplayer/docs/ACT-EQUIPMENT-VALIDATION-PLAN.md)
 
 - [Plano de evolução para multiplayer pela internet](INTERNET-MULTIPLAYER-PLAN.md)
 - [Diagrama de arquitetura — fonte Mermaid](diagrama/arquitetura.mmd)

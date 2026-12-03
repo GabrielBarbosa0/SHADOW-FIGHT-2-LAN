@@ -1,6 +1,7 @@
 package com.sf2.lan;
 
 import android.content.Context;
+import android.provider.Settings;
 import android.util.Log;
 
 import java.io.ByteArrayOutputStream;
@@ -217,7 +218,11 @@ public final class LanTransport implements Runnable {
         this.peerHost = properties.getProperty("peer", "").trim();
         this.port = Integer.parseInt(properties.getProperty("port", "24190").trim());
         this.token = properties.getProperty("token", "").trim();
-        this.deviceName = properties.getProperty("name", android.os.Build.MODEL).getBytes(StandardCharsets.UTF_8);
+        String model = properties.getProperty("name", android.os.Build.MODEL).trim();
+        String androidId = Settings.Secure.getString(
+            context.getContentResolver(), Settings.Secure.ANDROID_ID);
+        String stableIdentity = model + "|" + (androidId == null ? "unknown" : androidId);
+        this.deviceName = stableIdentity.getBytes(StandardCharsets.UTF_8);
         this.controllerMode = Boolean.parseBoolean(properties.getProperty("controller", "false").trim());
         this.nativeControls = Boolean.parseBoolean(properties.getProperty("nativeControls", "false").trim());
         this.fightStartDelayMs = Integer.parseInt(properties.getProperty("startDelayMs", "2000").trim());

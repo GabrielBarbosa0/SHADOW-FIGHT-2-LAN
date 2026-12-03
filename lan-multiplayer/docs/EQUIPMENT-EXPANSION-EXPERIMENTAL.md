@@ -161,6 +161,87 @@ transporta oito IDs (arma, armadura, elmo e magia de cada jogador), mas
 teste de regressão de fonte. A p218 permanece reprovada para o gate de conexão;
 uma nova build deve ser gerada e validada antes do teste de combate.
 
+### Reprodução confirmada e aparente remapeamento UDP
+
+Depois de reiniciar o relay com hardening de endpoint, a p218 instalada voltou a
+exibir P1/P2, mas entrar com a segunda instância ainda fazia a primeira cair. Em
+algumas tentativas os dois cartões apareciam conectados, enquanto ambos os
+lobbies indicavam procura de sala e o botão de iniciar luta permanecia
+desabilitado.
+
+O snapshot HTTP e o log do relay mostraram a sequência determinística: P1 e P2
+entravam, novos `HELLO` chegavam com outra porta de origem em `127.0.0.1`, o
+relay respondia `sala cheia` e, 15 segundos depois, expirava os endpoints
+antigos. Isoladamente, isso sugeria remapeamento da NAT do MuMu.
+
+Porém, `sf2lan-status.json` e `adb logcat` das duas VMs registraram repetidamente
+`ArrayIndexOutOfBoundsException: length=6; index=6` em
+`LanMatchConfig.decode()`. Cada nova porta era criada quando o transporte
+reiniciava depois desse crash; portanto, o remapeamento não era a causa primária
+da queda observada. A p218 instalada ainda contém o vetor de seis campos.
+
+A comparação com `abbd10e83af5fa248bc52f8374732299503deacd` esclareceu por que
+a versão antiga funcionava: naquele commit, relay e APK compartilhavam o
+`MATCH_CONFIG` v2 de seis campos. A versão atual envia v3 com oito campos para
+incluir magia. A fonte Java atual já usa `ITEM_FIELD_COUNT = 8`, mas essa fonte
+ainda precisa entrar em uma nova APK.
+
+O hardening de NAT permanece válido para um problema independente:
+
+1. a bridge envia `modelo|ANDROID_ID` no `HELLO` e a UI continua mostrando
+   somente o modelo;
+2. o relay migra todo o estado do participante para o novo endpoint sem mudar a
+   posição no dicionário que define P1/P2.
+
+Perfis, configuração de luta, ACKs e a fila de ações atrasadas acompanham a
+migração. APKs antigas com nome baseado somente no modelo recebem uma
+compatibilidade limitada quando a sala já está cheia e a correspondência é
+única. Em 03/12/2026, 129 testes Python passaram; os testes com identidade
+estruturada e modelo legado substituem a porta de P1 e confirmam que ele
+continua P1 e que P2 não é removido. Ainda assim, o próximo gate exige uma nova
+APK contendo o decodificador v3 corrigido; reiniciar somente o relay não corrige
+a p218 instalada.
+
+### Build candidata p219: decodificador corrigido no APK
+
+Em 03/12/2026, a API do build-generator (`127.0.0.1:8768`) gerou a p219 em
+modo completo, partindo do original homologado. Base de código: `6d2e608` com
+as alterações locais de identidade/reconexão descritas acima. A build recompila
+Java e ARM64, preservando `ExperimentalHealthAuthority` e
+`ExperimentalModelTranslation`, sem flags extras de diagnóstico.
+
+- Arquivo: `Shadow-Fight-2-Definitive-Edition-LAN-prototype-219.apk`.
+- Tamanho: `1.123.258.245` bytes.
+- SHA-256: `505B2E2FB8B0B0C539EEF926405B77D130EBCD9C798CED301141ECF10C135B61`.
+- Assinatura v2/v3 verificada pelo gerador.
+- Teste Java executado com os loadouts do último erro: round-trip dos oito
+  campos, preservação do fingerprint e magia de P2, rejeição de payload truncado.
+- Inspeção com `dexdump` do `classes8.dex` extraído da APK final confirmou
+  `const/16 v0, #int 8`, ambos os `new-array` usando esse tamanho e leitura do
+  índice 7. A correção foi verificada no binário, além da fonte.
+- Evidências locais: `build/match-config-check/` e `build/p219-verification/`.
+
+Nenhuma instalação foi executada. O usuário instalará a candidata nas duas VMs.
+O próximo gate é conectar P1/P2, confirmar `sessionReady` e liberação de iniciar
+luta, sem exceção em `LanMatchConfig.decode`, antes de testar combate.
+
+### Retorno manual após entrega da p219
+
+Em 03/12/2026, o usuário relatou conflito entre movimentos de algumas armas e
+sincronização de posição, também observado em builds anteriores ao usar arsenal
+além do Ato I. Os IDs e a causa técnica ainda não foram isolados. Relatou ainda
+que, ao reiniciar o round, a vida de um personagem na instância 2 permaneceu
+visualmente reduzida. Isso reabre o defeito de reset da HUD; HP real e lado
+mundial afetado ainda precisam ser auditados. A hash instalada não foi conferida
+neste retorno, associado por contexto à p219 entregue acima.
+
+Decisão: testar arma por arma e depois implementar um seletor de Atos I–VII no
+relay. Ato I usa somente seus equipamentos, sem ranged/magia; Ato II adiciona
+ranged e mantém magia desativada; Atos III–VII habilitam os dois slots, sempre
+restringindo o pool ao ato escolhido. O contrato v3 ainda não transporta ranged.
+O [plano detalhado](ACT-EQUIPMENT-VALIDATION-PLAN.md) registra a matriz, os gates
+e as dependências. Trata-se de planejamento; nenhuma expansão foi aplicada.
+
 ## Gate manual obrigatório
 
 Para cada combinação sorteada no modo expandido:

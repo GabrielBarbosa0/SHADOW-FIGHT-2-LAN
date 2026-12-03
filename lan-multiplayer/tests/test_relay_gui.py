@@ -29,7 +29,7 @@ class RelayGuiTests(unittest.TestCase):
 
     def test_extracts_android_name_from_hello(self) -> None:
         packet = decode_packet(
-            encode_packet(PacketType.HELLO, 1, "sala", b"Poco X7 Pro"),
+            encode_packet(PacketType.HELLO, 1, "sala", b"Poco X7 Pro|instance-123"),
             "sala",
         )
         event = RelayEvent("joined", ("192.168.1.25", 45000), packet)

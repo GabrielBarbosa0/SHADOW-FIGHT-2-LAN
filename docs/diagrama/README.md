@@ -2,7 +2,8 @@
 
 Estes diagramas são derivados do
 [`docs/TDD.md`](../TDD.md) e representam o estado da branch `main` no
-checkpoint p217 (`24c0bb7`). Os arquivos `.mmd` são as fontes editáveis; os
+checkpoint p217, acrescido das candidatas e correções documentadas depois dele.
+Os arquivos `.mmd` são as fontes editáveis; os
 `.svg` são artefatos gerados e devem ser atualizados junto com as fontes.
 
 ## O que cada diagrama mostra
@@ -27,6 +28,7 @@ Diagrama de sequência de uma partida LAN completa:
 
 - configuração e sorteio no relay;
 - entrada de P1/P2 e atribuição de papéis;
+- migração do endpoint quando a NAT do MuMu troca a porta UDP;
 - negociação de perfil e equipamento;
 - abertura da arena e barreira de início;
 - controles, ações, combate e posição durante a luta;

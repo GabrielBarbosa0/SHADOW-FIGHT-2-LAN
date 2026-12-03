@@ -15,7 +15,7 @@ from tkinter import messagebox, ttk
 from tkinter import font as tkfont
 
 from .protocol import PacketType
-from .relay import LanRoomRelay, RelayEvent
+from .relay import LanRoomRelay, RelayEvent, hello_device_name
 
 
 APP_TITLE = "Shadow Fight 2 LAN — Relay"
@@ -103,7 +103,7 @@ def player_number(event: RelayEvent) -> int | None:
 def device_name(event: RelayEvent) -> str:
     if event.packet is None or event.packet.kind is not PacketType.HELLO:
         return ""
-    return event.packet.payload.decode("utf-8", "replace").strip() or "Android"
+    return hello_device_name(event.packet.payload)
 
 
 class RelayWorker(threading.Thread):

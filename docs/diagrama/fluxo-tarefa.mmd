@@ -23,11 +23,17 @@ sequenceDiagram
 
   rect rgb(232, 242, 224)
     Note over R,P2: 2 · ENTRADA E NEGOCIAÇÃO
-    P1->>R: HELLO + nome do aparelho
+    P1->>R: HELLO(modelo|ANDROID_ID)
     R-->>P1: WELCOME + PLAYER_ROLE=P1
-    P2->>R: HELLO + nome do aparelho
+    P2->>R: HELLO(modelo|ANDROID_ID)
     R-->>P2: WELCOME + PLAYER_ROLE=P2
     Note over P1,P2: P1 é sempre o lado mundial esquerdo e P2 é o direito
+
+    opt NAT do MuMu troca a porta UDP
+      P1->>R: HELLO com a mesma identidade e novo endpoint
+      R->>R: migra estado e preserva a ordem P1/P2
+      R-->>P1: WELCOME + PLAYER_ROLE=P1
+    end
 
     P1->>R: PROFILE
     R->>P2: PROFILE de P1

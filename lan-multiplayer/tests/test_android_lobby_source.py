@@ -14,6 +14,16 @@ SOURCE = (
     / "lan"
     / "LanRoomOverlay.java"
 ).read_text(encoding="utf-8")
+TRANSPORT_SOURCE = (
+    Path(__file__).parents[1]
+    / "lan_bridge"
+    / "android"
+    / "src"
+    / "com"
+    / "sf2"
+    / "lan"
+    / "LanTransport.java"
+).read_text(encoding="utf-8")
 
 
 class AndroidLobbySourceTests(unittest.TestCase):
@@ -42,6 +52,10 @@ class AndroidLobbySourceTests(unittest.TestCase):
     def test_modal_hides_and_restores_floating_trigger(self) -> None:
         self.assertIn("trigger.setVisibility(View.INVISIBLE)", SOURCE)
         self.assertIn("trigger.setVisibility(View.VISIBLE)", SOURCE)
+
+    def test_transport_hello_has_stable_instance_identity(self) -> None:
+        self.assertIn("Settings.Secure.ANDROID_ID", TRANSPORT_SOURCE)
+        self.assertIn('model + "|"', TRANSPORT_SOURCE)
 
 
 if __name__ == "__main__":

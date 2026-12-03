@@ -413,6 +413,91 @@ class RelayTests(unittest.TestCase):
         expected_role = PlayerRole.PLAYER_ONE if player is self.player_one else PlayerRole.PLAYER_TWO
         self.assertEqual(role_event.player_role, expected_role)
 
+    def test_rebinds_changed_nat_port_without_swapping_player_roles(self) -> None:
+        probe = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        probe.bind(("127.0.0.1", 0))
+        port = probe.getsockname()[1]
+        probe.close()
+        relay = LanRoomRelay("nat-room", bind_host="127.0.0.1", port=port)
+        player_one = LanPeer(
+            PeerMode.CLIENT, "nat-room", bind_host="127.0.0.1", port=port,
+            server_host="127.0.0.1", device_name="SM-A156E|instance-one",
+        )
+        player_two = LanPeer(
+            PeerMode.CLIENT, "nat-room", bind_host="127.0.0.1", port=port,
+            server_host="127.0.0.1", device_name="SM-A546E|instance-two",
+        )
+        replacement = LanPeer(
+            PeerMode.CLIENT, "nat-room", bind_host="127.0.0.1", port=port,
+            server_host="127.0.0.1", device_name="SM-A156E|instance-one",
+        )
+        self.addCleanup(relay.close)
+        self.addCleanup(player_one.close)
+        self.addCleanup(player_two.close)
+        self.addCleanup(replacement.close)
+
+        for player, expected in (
+            (player_one, PlayerRole.PLAYER_ONE),
+            (player_two, PlayerRole.PLAYER_TWO),
+        ):
+            player.start()
+            self.assertEqual(relay.poll(1.0)[0].name, "joined")
+            self.assertEqual(player.poll(1.0)[0].name, "connected")
+            self.assertEqual(player.poll(1.0)[0].player_role, expected)
+
+        old_player_one = tuple(relay._participants)[0]
+        replacement.start()
+        migrated = relay.poll(1.0)[0]
+        self.assertEqual(migrated.name, "hello")
+        self.assertIn("player=1", migrated.detail)
+        self.assertEqual(replacement.poll(1.0)[0].name, "connected")
+        self.assertEqual(replacement.poll(1.0)[0].player_role, PlayerRole.PLAYER_ONE)
+        self.assertEqual(len(relay.participants), 2)
+        self.assertNotIn(old_player_one, relay._participants)
+        self.assertEqual(tuple(relay._participants)[0][1], replacement.local_address)
+        self.assertEqual(relay._player_number(tuple(relay._participants)[1]), 2)
+
+    def test_rebinds_legacy_model_identity_when_room_is_full(self) -> None:
+        probe = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        probe.bind(("127.0.0.1", 0))
+        port = probe.getsockname()[1]
+        probe.close()
+        relay = LanRoomRelay("legacy-nat-room", bind_host="127.0.0.1", port=port)
+        player_one = LanPeer(
+            PeerMode.CLIENT, "legacy-nat-room", bind_host="127.0.0.1", port=port,
+            server_host="127.0.0.1", device_name="SM-A156E",
+        )
+        player_two = LanPeer(
+            PeerMode.CLIENT, "legacy-nat-room", bind_host="127.0.0.1", port=port,
+            server_host="127.0.0.1", device_name="SM-A546E",
+        )
+        replacement = LanPeer(
+            PeerMode.CLIENT, "legacy-nat-room", bind_host="127.0.0.1", port=port,
+            server_host="127.0.0.1", device_name="SM-A156E",
+        )
+        self.addCleanup(relay.close)
+        self.addCleanup(player_one.close)
+        self.addCleanup(player_two.close)
+        self.addCleanup(replacement.close)
+
+        for player in (player_one, player_two):
+            player.start()
+            self.assertEqual(relay.poll(1.0)[0].name, "joined")
+            self.assertEqual(player.poll(1.0)[0].name, "connected")
+            player.poll(1.0)
+
+        old_player_one = tuple(relay._participants)[0]
+        replacement.start()
+        migrated = relay.poll(1.0)[0]
+        self.assertEqual(migrated.name, "hello")
+        self.assertIn("player=1", migrated.detail)
+        self.assertEqual(replacement.poll(1.0)[0].name, "connected")
+        self.assertEqual(replacement.poll(1.0)[0].player_role, PlayerRole.PLAYER_ONE)
+        self.assertEqual(len(relay.participants), 2)
+        self.assertNotIn(old_player_one, relay._participants)
+        self.assertEqual(tuple(relay._participants)[0][1], replacement.local_address)
+        self.assertEqual(relay._player_number(tuple(relay._participants)[1]), 2)
+
     def test_action_retry_and_ack_are_forwarded_unchanged(self) -> None:
         self.connect(self.player_one)
         self.connect(self.player_two)

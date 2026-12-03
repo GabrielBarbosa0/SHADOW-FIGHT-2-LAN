@@ -39,6 +39,19 @@ class RelayEvent:
     detail: str = ""
 
 
+def hello_device_name(payload: bytes) -> str:
+    """Return the human-readable model from a HELLO identity payload."""
+
+    model = payload.split(b"|", 1)[0]
+    return model.decode("utf-8", "replace").strip() or "Android"
+
+
+def hello_device_identity(payload: bytes) -> bytes:
+    """Return the stable identity used to survive UDP/NAT source-port changes."""
+
+    return payload.strip()
+
+
 class LanRoomRelay:
     """Relay UDP autenticado para dois clientes separados por NAT.
 
@@ -106,6 +119,7 @@ class LanRoomRelay:
             raise
         self.socket = self.sockets[0]
         self._participants: dict[tuple[int, tuple[str, int]], float] = {}
+        self._participant_identities: dict[tuple[int, tuple[str, int]], bytes] = {}
         self._sequence = 0
         self.fight_start_delay_ms = fight_start_delay_ms
         self._fight_ready: set[tuple[int, tuple[str, int]]] = set()
@@ -165,6 +179,7 @@ class LanRoomRelay:
             except OSError:
                 pass
         self._participants.clear()
+        self._participant_identities.clear()
         self._delayed_actions.clear()
         self._reset_fight()
         self._reset_match()
@@ -193,10 +208,23 @@ class LanRoomRelay:
 
         now = time.monotonic()
         if packet.kind is PacketType.HELLO:
+            identity = hello_device_identity(packet.payload)
+            matches = [
+                current for current, known in self._participant_identities.items()
+                if known == identity and current != endpoint
+            ]
+            # MuMu exposes its UDP traffic through a host-side NAT. That NAT can
+            # replace the source port while the Android process is still the same.
+            # A structured identity is unambiguous; legacy model-only identities
+            # are rebound only when the room is already full, avoiding accidental
+            # merging while two equal phone models initially join.
+            if len(matches) == 1 and (b"|" in identity or len(self._participants) >= 2):
+                self._migrate_endpoint(matches[0], endpoint, now)
             if endpoint not in self._participants and len(self._participants) >= 2:
                 return [RelayEvent("room-full", address, packet, "A sala ja possui dois jogadores.")]
             joined = endpoint not in self._participants
             self._participants[endpoint] = now
+            self._participant_identities[endpoint] = identity
             self._send(PacketType.WELCOME, endpoint, self.name)
             player = self._player_number(endpoint)
             self._send(PacketType.PLAYER_ROLE, endpoint, encode_player_role(player))
@@ -215,6 +243,7 @@ class LanRoomRelay:
         if packet.kind is PacketType.DISCONNECT:
             self._forward(data, endpoint)
             del self._participants[endpoint]
+            self._participant_identities.pop(endpoint, None)
             self._reset_fight()
             self._reset_match()
             return [RelayEvent("left", address, packet)]
@@ -269,6 +298,7 @@ class LanRoomRelay:
             if now - last_seen <= self.PEER_TIMEOUT:
                 continue
             del self._participants[endpoint]
+            self._participant_identities.pop(endpoint, None)
             self._reset_fight()
             self._reset_match()
             events.append(RelayEvent("timeout", endpoint[1]))
@@ -459,6 +489,47 @@ class LanRoomRelay:
         if len(self.sockets) == 2:
             return endpoint[0] + 1
         return tuple(self._participants).index(endpoint) + 1
+
+    def _migrate_endpoint(
+        self,
+        previous: tuple[int, tuple[str, int]],
+        replacement: tuple[int, tuple[str, int]],
+        now: float,
+    ) -> None:
+        """Move all per-player state to a new NAT endpoint without changing role."""
+
+        if previous == replacement or previous not in self._participants:
+            return
+        self._participants = {
+            (replacement if endpoint == previous else endpoint): (now if endpoint == previous else seen)
+            for endpoint, seen in self._participants.items()
+        }
+        identity = self._participant_identities.pop(previous, b"")
+        self._participant_identities[replacement] = identity
+
+        def migrated_set(values: set[tuple[int, tuple[str, int]]]) -> set[tuple[int, tuple[str, int]]]:
+            return {replacement if endpoint == previous else endpoint for endpoint in values}
+
+        def migrated_dict(values: dict) -> dict:
+            return {
+                (replacement if endpoint == previous else endpoint): value
+                for endpoint, value in values.items()
+            }
+
+        self._fight_ready = migrated_set(self._fight_ready)
+        self._start_acked = migrated_set(self._start_acked)
+        self._match_config_acked = migrated_set(self._match_config_acked)
+        self._fight_configs = migrated_dict(self._fight_configs)
+        self._profiles = migrated_dict(self._profiles)
+        self._delayed_actions = deque(
+            (
+                due,
+                data,
+                replacement if sender == previous else sender,
+                replacement if recipient == previous else recipient,
+            )
+            for due, data, sender, recipient in self._delayed_actions
+        )
 
     def _handle_start_ack(
         self,

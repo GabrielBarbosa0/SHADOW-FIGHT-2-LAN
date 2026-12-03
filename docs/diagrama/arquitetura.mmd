@@ -4,7 +4,7 @@ flowchart TB
     direction LR
     BROWSER["<b>Navegador</b><br/>interface do relay<br/>127.0.0.1:8765"]
     WEB["<b>RelayWebService</b><br/>HTTP + estado + logs<br/>thread-safe"]
-    RELAY["<b>LanRoomRelay</b><br/>autoridade da sala<br/>P1 · P2 · loadouts · START"]
+    RELAY["<b>LanRoomRelay</b><br/>autoridade da sala<br/>P1/P2 por identidade · loadouts · START"]
     UDP["<b>Sockets UDP</b><br/>porta 24190<br/>encaminhamento de pacotes"]
     BROWSER ==>|"API JSON"| WEB
     WEB ==>|"comandos por fila"| RELAY
@@ -49,7 +49,7 @@ flowchart TB
 
   subgraph CONTRACT["④ CONTRATOS COMPARTILHADOS"]
     direction LR
-    PROTO["<b>protocol.py ↔ LanTransport</b><br/>envelope · tipos · validação<br/>sequência · sessão · ACK"]
+    PROTO["<b>protocol.py ↔ LanTransport</b><br/>envelope · tipos · validação<br/>identidade estável · sequência · sessão · ACK"]
     MATCH["<b>Configuração autoritativa</b><br/>papéis · nível · seed<br/>Atos I-III · arma · armadura · elmo · magia"]
     AUTH["<b>Autoridade dividida</b><br/>P1 publica esquerda<br/>P2 publica direita"]
     LIFE["<b>Ciclo da partida</b><br/>época · pacing · pausa<br/>round · terminal idempotente"]
@@ -73,7 +73,7 @@ flowchart TB
     GENERATOR["<b>Gerador de build web</b><br/>HTML/CSS/JS + API local 8768<br/>validação · flags · saída protegida"]
     BUILD["<b>Build PowerShell</b><br/>apktool · javac · D8<br/>NDK · zipalign · apksigner"]
     APK["<b>APK experimental</b><br/>cópia assinada<br/>original preservado"]
-    TEST["<b>125 testes</b><br/>protocolo · relay · fontes<br/>pacing · terminal · isolamento · catálogo"]
+    TEST["<b>129 testes</b><br/>protocolo · relay · fontes<br/>pacing · terminal · isolamento · catálogo"]
     MUMU["<b>Instalador MuMu web</b><br/>HTML/CSS/JS + API local 8767<br/>ADB install -r -d · 5554 · 5556"]
     AUDIT["<b>Auditoria</b><br/>logcat · status JSON<br/>comparação de saves"]
     SRC --> GENERATOR --> BUILD --> APK --> MUMU
