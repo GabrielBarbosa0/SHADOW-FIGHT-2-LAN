@@ -300,6 +300,15 @@ usa o pacote validado e o gerador de build usa a ferramenta circular. Os SVGs ca
 são reutilizados pelas versões funcionais e pelos laboratórios, evitando cópias
 visuais divergentes.
 
+As ferramentas web locais compartilham também convenções operacionais de
+interface: margem superior de 24 px em desktop, título identificável na janela
+PowerShell, ícone do cabeçalho coerente com o favicon e remoção de avisos
+redundantes abaixo da janela principal. Mensagens dinâmicas ocupam uma faixa
+própria, sem disputar espaço horizontal com botões. No gerador de build, os
+diagnósticos permanecem sempre visíveis e checkboxes obrigatórios usam contraste
+próprio mesmo quando bloqueados. No instalador MuMu, a lista de builds tem altura
+limitada para manter seleção, execução e atividade no mesmo quadro visual.
+
 O laboratório [`LAN-Build-UI-Lab`](../lab/LAN-Build-UI-Lab/) permanece como
 referência visual isolada. O frontend aprovado foi copiado para
 [`build_generator/web`](../build-generator/build_generator/web/) e conectado a
@@ -821,6 +830,7 @@ backups/                   snapshots locais, não versionados
 | Save Manager web replica o laboratório aprovado | separar prototipação visual de operações sensíveis | frontend funcional usa API HTTP exclusivamente local; geração, validação e ADB permanecem no backend Python testado |
 | Instalador MuMu web replica o laboratório aprovado | manter seleção e progresso claros sem duplicar a lógica ADB | API HTTP somente local; backend limita destinos aos dois seriais e executa instalação assíncrona confirmada |
 | Gerador de build web replica o laboratório aprovado | permitir que o operador gere APKs sem depender de uma IA | API HTTP somente local; valida e orquestra scripts existentes, cria saída nova e nunca executa ADB |
+| Interfaces funcionais preservam as convenções visuais dos laboratórios | reduzir divergência entre protótipo aprovado e ferramenta usada nos testes | ajustes de identidade, hierarquia, mensagens e responsividade devem ser replicados no lab correspondente |
 | Catálogo de item é allowlist | IDs arbitrários podem quebrar modelo/moveset | expansão exige validação item a item |
 | Protocolo permanece v1 com payloads versionados | compatibilidade durante prototipação | mudanças incompatíveis devem criar nova versão explícita |
 

@@ -66,9 +66,9 @@ button { cursor: pointer; }
 .input-action button { position: absolute; top: 4px; right: 4px; display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid #9f774d; border-radius: 2px; background: #d8b77d; color: #5d3b25; }
 .input-action button:hover { background: #efd49b; }
 
-.relay-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 2px 0; }
-.toolbar-actions { display: grid; width: min(850px, 78%); grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.relay-toolbar > p { margin: 0; color: #715139; font-size: 16px; text-align: right; }
+.relay-toolbar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; padding: 2px 0; }
+.toolbar-actions { display: grid; width: min(850px, 100%); grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.relay-toolbar > p { width: 100%; min-height: 28px; margin: 0; border-top: 1px solid #a77d52; padding: 8px 4px 0; color: #715139; font-size: 16px; line-height: 1.25; overflow-wrap: anywhere; text-align: left; }
 .hex-button { position: relative; min-width: 0; height: 54px; border: 0; padding: 0; clip-path: polygon(8% 0, 92% 0, 100% 50%, 92% 100%, 8% 100%, 0 50%); background: #402b1e; color: var(--ink); isolation: isolate; }
 .hex-button::before { content: ""; position: absolute; z-index: -1; inset: 3px; clip-path: inherit; background: linear-gradient(#fffbd0 0%, #d4bc8d 52%, #a9855d 100%); }
 .hex-button span { display: grid; height: 100%; place-items: center; font-size: 18px; line-height: .8; }
@@ -147,20 +147,20 @@ button { cursor: pointer; }
   .field-address { grid-column: 1 / -1; }
   .players { grid-template-columns: 1fr; }
   .link-icon { display: none; }
-  .relay-toolbar { align-items: stretch; flex-direction: column; }
+  .relay-toolbar { align-items: stretch; }
   .toolbar-actions { width: 100%; }
   .relay-toolbar > p { text-align: left; }
 }
 
 @media (max-width: 1060px) {
-  .relay-toolbar { align-items: stretch; flex-direction: column; }
+  .relay-toolbar { align-items: stretch; }
   .toolbar-actions { width: 100%; grid-template-columns: repeat(2, 1fr); }
   .relay-toolbar > p { text-align: left; }
 }
 
 /* Aplicação real: conserva exatamente o cartão aprovado no laboratório,
    removendo somente a moldura e os controles de simulação do protótipo. */
-body { display: grid; place-items: center; padding: clamp(12px, 3vw, 36px); }
+body { display: grid; place-items: start center; padding: 24px; }
 .live-workspace { display: block; width: min(1180px, 100%); padding: 0; }
 .live-workspace .relay-window { width: 100%; --window-scale: 1; }
 .live-workspace .preview-column { display: block; }

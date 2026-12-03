@@ -8,7 +8,7 @@
 <body class="production-app">
   <main class="production-shell">
     <section class="installer-window" aria-label="Gerador local de builds LAN">
-      <header class="app-header"><span class="title-icon"><i data-lucide="package-check" class="icon"></i></span><div class="app-title"><p>FERRAMENTA LOCAL</p><h1>SHADOW FIGHT 2 — GERADOR DE BUILD</h1></div><div id="app-status" class="status-pill"><span class="status-dot"></span><span id="app-status-text">CARREGANDO...</span></div></header>
+      <header class="app-header"><span class="title-icon"><i data-lucide="wrench" class="icon"></i></span><div class="app-title"><p>FERRAMENTA LOCAL</p><h1>SHADOW FIGHT 2 — GERADOR DE BUILD</h1></div><div id="app-status" class="status-pill"><span class="status-dot"></span><span id="app-status-text">CARREGANDO...</span></div></header>
       <div class="app-body">
         <section class="panel source-panel">
           <div class="section-heading"><div class="section-title"><i data-lucide="layers-3" class="icon"></i><div><small>FONTE DA BUILD</small><h2>BASE E PERFIL</h2></div></div><span id="base-chip" class="count-pill"><i data-lucide="shield-check" class="icon"></i> AGUARDANDO</span></div>
@@ -28,7 +28,7 @@
               <label class="option-row"><span class="option-icon"><i data-lucide="heart-pulse" class="icon"></i></span><span><strong>Autoridade de vida</strong><small>Preserva o perfil funcional de HP por dono.</small></span><input id="health-toggle" type="checkbox" checked></label>
               <label class="option-row"><span class="option-icon"><i data-lucide="move-3d" class="icon"></i></span><span><strong>Translação do modelo</strong><small>Preserva a correção espacial do checkpoint.</small></span><input id="model-toggle" type="checkbox" checked></label>
             </div>
-            <details class="diagnostics"><summary><i data-lucide="bug" class="icon"></i><span>DIAGNÓSTICOS AVANÇADOS</span><i data-lucide="chevron-down" class="icon chevron"></i></summary><div><label><input id="trace-combat" type="checkbox"> Rastrear combate</label><label><input id="trace-spatial" type="checkbox"> Rastrear posição</label><label><input id="trace-action" type="checkbox"> Rastrear fase da ação</label><label><input id="remote-ai" type="checkbox"> Permitir IA remota</label><label><input id="trace-floats" type="checkbox"> Rastrear floats</label></div></details>
+            <section class="diagnostics" aria-labelledby="diagnostics-title"><header class="diagnostics-heading"><i data-lucide="bug" class="icon"></i><span id="diagnostics-title">DIAGNÓSTICOS AVANÇADOS</span></header><div><label><input id="trace-combat" type="checkbox"> Rastrear combate</label><label><input id="trace-spatial" type="checkbox"> Rastrear posição</label><label><input id="trace-action" type="checkbox"> Rastrear fase da ação</label><label><input id="remote-ai" type="checkbox"> Permitir IA remota</label><label><input id="trace-floats" type="checkbox"> Rastrear floats</label></div></section>
           </section>
           <aside class="panel preflight-panel">
             <div class="section-title"><i data-lucide="list-checks" class="icon"></i><div><small>SEGURANÇA</small><h2>PRÉ-VALIDAÇÃO</h2></div></div>
@@ -40,7 +40,6 @@
         <section class="activity-panel panel"><div class="section-heading"><div class="section-title"><i data-lucide="terminal" class="icon"></i><div><small>EXECUÇÃO</small><h2>ATIVIDADE DA BUILD</h2></div></div><span id="activity-summary">Carregando estado...</span></div><div class="progress-track"><span id="progress-fill"></span></div><div id="activity-log" class="activity-log" role="log" aria-live="polite"></div></section>
       </div>
     </section>
-    <p class="production-tip"><i data-lucide="shield-check" class="icon"></i> Interface local em 127.0.0.1. Gera uma nova cópia em dist e nunca instala o APK.</p>
   </main>
   <div id="confirm-modal" class="modal" hidden><div class="modal-backdrop" data-close-modal></div><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" data-close-modal type="button" aria-label="Fechar"><i data-lucide="x" class="icon"></i></button><span class="modal-icon"><i data-lucide="package-check" class="icon"></i></span><p class="eyebrow">CONFIRMAÇÃO NECESSÁRIA</p><h2 id="modal-title">Gerar uma nova cópia?</h2><p>A base e as dependências serão validadas novamente. Nenhuma build existente será substituída.</p><div class="modal-build"><i data-lucide="file-archive" class="icon"></i><span><small>SAÍDA</small><strong id="modal-file">—</strong></span></div><div class="modal-actions"><button data-close-modal type="button">CANCELAR</button><button id="confirm-build" type="button">GERAR AGORA</button></div></section></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div><script src="/vendor/lucide.min.js"></script><script src="/app.js"></script>

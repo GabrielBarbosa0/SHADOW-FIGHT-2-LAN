@@ -21,5 +21,5 @@ if errorlevel 1 (
     exit /b 1
 )
 
-start "" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "%LAUNCHER%"
+start "Shadow Fight 2 Save Manager Web" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "%LAUNCHER%"
 exit /b 0
