@@ -241,9 +241,10 @@ armadura, elmo, arma, arma de longo alcance e magia. Cada texto aceita no máxim
 confirmação do outro. `sessionReady` no status só fica verdadeiro quando ambos
 possuem e confirmaram o perfil adversário.
 
-A sessão também exige `MATCH_CONFIG` versão 2: versão `uint8`, tier `uint8`, seed
-`uint64`, seis tamanhos `uint8` e seis IDs ASCII. A ordem é arma, armadura e elmo
-de P1, seguidos por arma, armadura e elmo de P2. Cada ID aceita até 32 bytes.
+A sessão também exige `MATCH_CONFIG` versão 3: versão `uint8`, tier `uint8`, seed
+`uint64`, oito tamanhos `uint8` e oito IDs ASCII. A ordem é arma, armadura, elmo
+e magia de P1, seguidos por arma, armadura, elmo e magia de P2. Cada ID aceita
+até 32 bytes.
 O fingerprint é formado pelos primeiros oito bytes de `SHA-256(payload)`. Cada
 Android aplica o loadout correspondente ao seu `PLAYER_ROLE` e responde com
 `MATCH_CONFIG_ACK`, cujo payload é esse fingerprint `uint64`. `sessionReady` só fica
@@ -251,10 +252,17 @@ verdadeiro quando perfis e configuração de partida foram aplicados e confirmad
 
 No modo direto, o host cria a configuração. No modo relay coordenado, o relay espera
 os dois `PROFILE`, usa o menor nível (limitado a 1..52) e envia a mesma configuração
-aos dois clientes. No modo padrão, ambos recebem Espada Ninja, Couro Simples e nenhum
-elmo. No modo aleatório, P1 e P2 recebem armas, armaduras e elmos distintos, retirados
-de um catálogo humano seguro. Magia, arma de longo alcance, equipamento de chefe e
-encantamentos ficam excluídos. O tier comum já faz parte do acordo, mas ainda não
+aos dois clientes. A interface web do relay inicia no modo expandido experimental,
+com o sorteio e o botão `SORTEAR NOVAMENTE` ativos; o operador ainda pode alternar
+para os modos aleatório validado ou padrão antes da luta. No modo padrão, ambos
+recebem Espada Ninja, Couro Simples e nenhum
+elmo. No modo aleatório validado, P1 e P2 recebem armas, armaduras e elmos
+distintos, retirados de um catálogo humano seguro, e `NoMagic`. O modo expandido
+experimental acrescenta magia explícita, todas as 83 peças de loja dos Atos
+I–III e 11 candidatos preservados do lote anterior. Itens exclusivos do Nintendo
+Switch, arma de longo alcance e equipamento de chefe ficam excluídos. IDs ou
+efeitos de encantamento não são enviados, embora equipamentos super ainda exijam
+gate contra o vazamento tardio já observado. O tier comum já faz parte do acordo, mas ainda não
 altera com segurança o campo interno de nível do perfil IL2CPP; a normalização real
 dos atributos continua exigindo validação nativa.
 

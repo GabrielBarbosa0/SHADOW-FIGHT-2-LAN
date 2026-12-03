@@ -40,3 +40,10 @@ progresso sequencial da instalação e a validação final. Ele não executa ADB
 instala arquivos. O frontend aprovado foi portado para a versão funcional em
 `mumu-installer/mumu_installer/web/`, com o backend Python servindo somente em
 loopback.
+
+## LAN Build UI Lab
+
+Abra `LAN-Build-UI-Lab/ABRIR-LAB.bat`. O protótipo simula a escolha do APK-base,
+o perfil Java/nativo, a pré-validação e a geração de uma nova build em `dist/`.
+Ele não compila, não assina e não instala APKs; a instalação permanece separada
+no MuMu Installer.

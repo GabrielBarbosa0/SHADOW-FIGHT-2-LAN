@@ -22,14 +22,41 @@ sys.path.insert(0, str(LAN_ROOT))
 from lan_bridge.equipment import (  # noqa: E402
     ALLOWED_ARMOR_IDS,
     ALLOWED_HELM_IDS,
+    ALLOWED_MAGIC_IDS,
     ALLOWED_WEAPON_IDS,
+    CATALOG_ONLY_ACTS_1_TO_3_IDS,
+    EXPANDED_ARMOR_IDS,
+    EXPANDED_HELM_IDS,
+    EXPANDED_WEAPON_IDS,
+    EXPERIMENTAL_ARMOR_IDS,
+    EXPERIMENTAL_HELM_IDS,
+    EXPERIMENTAL_MAGIC_IDS,
+    EXPERIMENTAL_WEAPON_IDS,
     ITEM_LABELS,
+    VALIDATED_ARMOR_IDS,
+    VALIDATED_HELM_IDS,
+    VALIDATED_WEAPON_IDS,
 )
 
 
 DEFAULT_IDS = {"Fists", "Body", "Head", "NoRanged", "NoMagic"}
 LEGACY_MAGIC_IDS = {"Sphere1", "Sphere2", "Sphere3", "ComboSphere3"}
-APPROVED_IDS = ALLOWED_WEAPON_IDS | ALLOWED_ARMOR_IDS | ALLOWED_HELM_IDS
+APPROVED_IDS = VALIDATED_WEAPON_IDS | VALIDATED_ARMOR_IDS | VALIDATED_HELM_IDS
+EXPERIMENTAL_IDS = (
+    EXPERIMENTAL_WEAPON_IDS
+    | EXPERIMENTAL_ARMOR_IDS
+    | EXPERIMENTAL_HELM_IDS
+    | EXPERIMENTAL_MAGIC_IDS
+)
+EXPANDED_POOL_IDS = (
+    EXPANDED_WEAPON_IDS
+    | EXPANDED_ARMOR_IDS
+    | EXPANDED_HELM_IDS
+    | EXPERIMENTAL_MAGIC_IDS
+)
+KNOWN_RUNTIME_IDS = (
+    ALLOWED_WEAPON_IDS | ALLOWED_ARMOR_IDS | ALLOWED_HELM_IDS | ALLOWED_MAGIC_IDS
+)
 
 
 def equipment_category(item_id: str) -> str | None:
@@ -62,6 +89,8 @@ def lan_classification(item_id: str, category: str) -> tuple[str, list[str], lis
 
     if item_id in APPROVED_IDS:
         return "approved", flags, ["validated-in-current-lan-random-pool"]
+    if item_id in EXPERIMENTAL_IDS:
+        return "experimental", flags, ["enabled-only-in-expanded-manual-validation-pool"]
     if category in {"ranged", "magic"}:
         reasons.append("category-disabled-in-initial-lan-equipment-scope")
         return "blocked", flags, reasons
@@ -82,7 +111,7 @@ def build_inventory(source_path: Path = SOURCE_PATH) -> dict[str, object]:
             occurrences[item_id].append(element)
     # A allowlist atual também é fonte canônica. WEAPON_KATANA, por exemplo,
     # é usada e validada no LAN, mas não aparece no template titan-complete.
-    for item_id in APPROVED_IDS:
+    for item_id in KNOWN_RUNTIME_IDS:
         occurrences.setdefault(item_id, [])
 
     wiki_by_id: dict[str, dict[str, object]] = {}
@@ -103,11 +132,14 @@ def build_inventory(source_path: Path = SOURCE_PATH) -> dict[str, object]:
         category = equipment_category(item_id)
         assert category is not None
         status, flags, reasons = lan_classification(item_id, category)
-        if not elements and item_id in APPROVED_IDS:
-            flags.append("declared-in-current-lan-allowlist")
+        if not elements and item_id in KNOWN_RUNTIME_IDS:
+            flags.append("declared-in-current-lan-catalog")
+        if item_id in CATALOG_ONLY_ACTS_1_TO_3_IDS:
+            flags.append("runtime-presence-unconfirmed")
+            reasons.append("acts-1-to-3-wiki-id-not-observed-in-reference-save")
         if item_id in wiki_by_id:
             flags.append("wiki-listed")
-        if not elements and item_id not in APPROVED_IDS:
+        if not elements and item_id not in KNOWN_RUNTIME_IDS:
             flags.append("wiki-derived-id-unverified")
             reasons.append("candidate-id-derived-from-wiki-image-requires-runtime-verification")
         upgrade_levels = sorted(
@@ -136,6 +168,7 @@ def build_inventory(source_path: Path = SOURCE_PATH) -> dict[str, object]:
                 "lan": {
                     "status": status,
                     "randomPool": status == "approved",
+                    "expandedPool": item_id in EXPANDED_POOL_IDS,
                     "reasons": reasons,
                 },
                 "wiki": wiki_by_id.get(item_id),
@@ -168,6 +201,7 @@ def build_inventory(source_path: Path = SOURCE_PATH) -> dict[str, object]:
         "policy": {
             "inventoryIsRandomAllowlist": False,
             "randomPoolRequiredStatus": "approved",
+            "expandedPoolRequiredStatus": ["approved", "experimental"],
             "blockedByDefault": [
                 "magic",
                 "ranged",

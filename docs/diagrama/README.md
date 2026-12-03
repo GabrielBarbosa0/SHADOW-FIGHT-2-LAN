@@ -14,7 +14,8 @@ Mostra a arquitetura em quatro áreas:
 1. operação no computador: navegador, API HTTP e relay UDP;
 2. runtime Android de P1 e P2: lobby, transporte Java, JNI/hook nativo e Unity;
 3. contratos compartilhados: protocolo SF2L e autoridade dividida;
-4. ferramentas de desenvolvimento: build, testes, instalação e auditoria.
+4. ferramentas de desenvolvimento: gerador web, build, testes, instalação e
+   auditoria.
 
 As setas contínuas representam fluxo de runtime. As setas pontilhadas representam
 build, teste, instalação ou observabilidade. P1 permanece o lado mundial esquerdo

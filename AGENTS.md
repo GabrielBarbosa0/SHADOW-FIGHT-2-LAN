@@ -160,7 +160,8 @@ Consulte o TDD para o estado mais recente. No p217, permanecem explicitamente
 abertos:
 
 - conquista `CUIDADOSO` ainda pode ser concedida;
-- efeito Frenesi ainda pode aparecer;
+- efeitos de encantamento ainda podem aparecer; Frenesi na arma e Shielding na
+  armadura já foram observados;
 - W.O. por perda abrupta de processo/rede ainda não está concluído;
 - reset visual da HUD do p217 ainda possui gate manual documentado;
 - normalização real dos atributos dos equipamentos por nível não foi comprovada.

@@ -3,7 +3,14 @@ param(
     [Parameter(Mandatory)] [string]$WorkingDirectory,
     [Parameter(Mandatory)] [string]$OutputApk,
     [switch]$EnableLegacyPvpMenuPatch,
-    [switch]$KeepWorkingDirectory
+    [switch]$KeepWorkingDirectory,
+    [switch]$AllowRemoteAiForDiagnostics,
+    [switch]$TraceAllFighterFloats,
+    [switch]$TraceActionPhase,
+    [switch]$TraceSpatial,
+    [switch]$TraceCombat,
+    [switch]$ExperimentalHealthAuthority,
+    [switch]$ExperimentalModelTranslation
 )
 
 $ErrorActionPreference = 'Stop'
@@ -19,8 +26,11 @@ if ((Get-FileHash -Algorithm SHA256 -LiteralPath $sourcePath).Hash -ne $expected
     throw "O APK de origem nao corresponde ao backup verificado: $expectedApkHash"
 }
 
-$workPath = [IO.Path]::GetFullPath((Join-Path (Get-Location) $WorkingDirectory))
-$outputPath = [IO.Path]::GetFullPath((Join-Path (Get-Location) $OutputApk))
+$currentDirectory = (Get-Location).Path
+$workCandidate = if ([IO.Path]::IsPathRooted($WorkingDirectory)) { $WorkingDirectory } else { Join-Path $currentDirectory $WorkingDirectory }
+$outputCandidate = if ([IO.Path]::IsPathRooted($OutputApk)) { $OutputApk } else { Join-Path $currentDirectory $OutputApk }
+$workPath = [IO.Path]::GetFullPath([string]$workCandidate)
+$outputPath = [IO.Path]::GetFullPath([string]$outputCandidate)
 $volumeRoot = [IO.Path]::GetPathRoot($workPath).TrimEnd('\')
 if ($workPath.TrimEnd('\') -eq $volumeRoot -or $workPath.TrimEnd('\') -eq $repoRoot.TrimEnd('\')) {
     throw "WorkingDirectory deve ser uma subpasta dedicada: $workPath"
@@ -98,7 +108,21 @@ New-Item -ItemType Directory -Path $smaliTarget | Out-Null
 Copy-Item -LiteralPath (Join-Path $bridgeDecoded 'smali\com') -Destination $smaliTarget -Recurse
 
 Write-Output 'Compilando a instrumentacao ARM64 da FightScene e do GamePad 1...'
-& $ndkClang -std=c11 -O2 -fPIC -shared -D_GNU_SOURCE `
+$nativeDefines = @()
+if ($ExperimentalHealthAuthority) {
+    $nativeDefines += '-DSF2LAN_EXPERIMENT_HEALTH_AUTHORITY'
+    Write-Warning 'Experimento de combate: autoridade de HP e terminal canonico habilitados.'
+}
+if ($ExperimentalModelTranslation) {
+    $nativeDefines += '-DSF2LAN_EXPERIMENT_MODEL_TRANSLATION'
+    Write-Warning 'Experimento espacial: translacao do modelo remoto habilitada.'
+}
+if ($TraceCombat) { $nativeDefines += '-DSF2LAN_TRACE_COMBAT' }
+if ($TraceSpatial) { $nativeDefines += '-DSF2LAN_TRACE_SPATIAL' }
+if ($TraceActionPhase) { $nativeDefines += '-DSF2LAN_TRACE_ACTION_PHASE' }
+if ($AllowRemoteAiForDiagnostics) { $nativeDefines += '-DSF2_LAN_DIAGNOSTIC_ALLOW_REMOTE_AI=1' }
+if ($TraceAllFighterFloats) { $nativeDefines += '-DSF2_LAN_DIAGNOSTIC_TRACE_ALL_FLOATS=1' }
+& $ndkClang -std=c11 -O2 -fPIC -shared -D_GNU_SOURCE @nativeDefines `
     '-Wl,--no-undefined' '-Wl,-z,max-page-size=16384' `
     -o $nativeOutput `
     (Join-Path $componentRoot 'lan_bridge\android\native\sf2_lan_hook.c') `

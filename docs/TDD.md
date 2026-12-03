@@ -2,7 +2,7 @@
 
 **Documento:** TDD — Technical Design Document  
 **Projeto:** Shadow Fight 2: Definitive Edition — LAN Multiplayer  
-**Data-base:** 2026-12-02  
+**Data-base:** 2026-12-03
 **Versão documentada:** `main` em `24c0bb7` — protótipo p217  
 **APK-alvo:** Shadow Fight 2: Definitive Edition `2.41.9` (`com.sf2.de`, `arm64-v8a`)  
 **Estado:** protótipo experimental funcional, ainda não pronto para distribuição final
@@ -133,7 +133,8 @@ O APK gerado e ainda sujeito a gate manual está documentado em
 | W.O. por processo morto ou perda de rede | peer restante pode não convergir para terminal | saída voluntária funciona; falta janela de graça para falha abrupta |
 | Gate manual do reset da HUD p217 | barra pode ainda regredir em caso não testado | APK gerada; falta repetir round ferido em dois aparelhos |
 | Normalização real de atributos por nível | itens têm tier acordado, mas atributos internos não estão comprovadamente normalizados | `match_level` existe no protocolo; aplicação nativa completa permanece pendente |
-| Catálogo completo de equipamentos da Definitive Edition | o sorteio oferece somente uma fração dos equipamentos do jogo | catálogo atual tem 8 armas, 6 armaduras e 6 opções de elmo; falta inventariar os IDs da DE e validar cada item antes de promovê-lo à allowlist aleatória |
+| Pool expandido dos Atos I-III com magia | novos modelos, movesets, itens super e carga de magia podem divergir entre as simulações | 83 peças de loja dos níveis 1–18, 11 candidatos anteriores e 7 magias estão isolados no modo `expanded`; ainda falta gate manual por item |
+| Catálogo completo de equipamentos da Definitive Edition | os Atos IV–VII e parte do conteúdo especial ainda não entram no sorteio | inventário geral existe, mas a cobertura selecionável foi fechada somente para os Atos I–III; expansão posterior continua item a item |
 | Revanche/teardown prolongado | estado residual pode aparecer em ciclos incomuns | requer matriz repetida lobby → luta → resultado → lobby → luta |
 | Rede host/cliente direta em aparelhos físicos | relay/MuMu é o caminho mais validado | requer ensaio em dois celulares na mesma LAN |
 
@@ -276,6 +277,11 @@ Regras de UI relevantes:
   saves e hoje funciona como ferramenta auxiliar. A interface funcional usa o
   frontend aprovado em HTML, CSS e JavaScript, servido apenas em
   `127.0.0.1:8766` pelo backend Python de biblioteca padrão;
+- [`build-generator`](../build-generator/) usa o frontend aprovado no
+  `LAN-Build-UI-Lab`, servido por uma API Python somente em
+  `127.0.0.1:8768`. Ele valida base, hash, toolchain, perfil e saída antes de
+  chamar os scripts PowerShell em uma cópia de trabalho exclusiva. A ferramenta
+  nunca executa ADB, nunca instala APK e recusa substituir uma saída existente;
 - [`scripts/compare-lan-save.py`](../lan-multiplayer/scripts/compare-lan-save.py)
   compara semanticamente snapshots de `users.xml`;
 - scripts de auditoria e evidências em `docs/evidence` preservam descobertas de
@@ -289,10 +295,28 @@ somente conexões locais, exige confirmação explícita e regenera/valida o XML
 antes de delegar a aplicação ao fluxo ADB com backup automático.
 
 Os favicons seguem a mesma identidade das interfaces: o Save Manager usa o
-disco circular, LAN/relay usam a topologia de rede circular e o instalador MuMu
-usa o pacote validado. Os SVGs canônicos ficam em `assets/icons/favicons/` e
+disco circular, LAN/relay usam a topologia de rede circular, o instalador MuMu
+usa o pacote validado e o gerador de build usa a ferramenta circular. Os SVGs canônicos ficam em `assets/icons/favicons/` e
 são reutilizados pelas versões funcionais e pelos laboratórios, evitando cópias
 visuais divergentes.
+
+O laboratório [`LAN-Build-UI-Lab`](../lab/LAN-Build-UI-Lab/) permanece como
+referência visual isolada. O frontend aprovado foi copiado para
+[`build_generator/web`](../build-generator/build_generator/web/) e conectado a
+uma API HTTP local. A decisão arquitetural é manter geração e instalação
+separadas: o gerador valida hash da base, compatibilidade do modo, toolchain,
+perfil Java/nativo e caminho de saída antes de criar uma nova cópia assinada em
+`dist/`, mas nunca executa ADB. O instalador MuMu continua responsável apenas
+por instalar uma build já concluída e escolhida pelo usuário.
+
+Rotas do gerador funcional:
+
+| Método | Rota | Função |
+| --- | --- | --- |
+| `GET` | `/api/state` | bases disponíveis, sugestão de versão, execução e log |
+| `POST` | `/api/validate` | revalida hash, modo, dependências, flags e saída |
+| `POST` | `/api/build` | exige confirmação e inicia a build assíncrona |
+| `POST` | `/api/open-dist` | abre exclusivamente a pasta `dist/` configurada |
 
 O laboratório [`MuMu-Installer-UI-Lab`](../lab/MuMu-Installer-UI-Lab/) permanece
 como referência visual isolada. O frontend aprovado foi copiado para
@@ -324,7 +348,8 @@ O relay escolhe:
 
 - nível comum: menor nível anunciado pelos participantes, limitado a `1..52`;
 - seed `uint64` não nula;
-- arma, armadura e elmo de cada papel;
+- arma, armadura, elmo e magia de cada papel; o modo validado continua usando
+  `NoMagic` e o quarto slot só varia no modo expandido experimental;
 - fingerprint derivado dos primeiros oito bytes de `SHA-256(payload)`.
 
 Os clientes só marcam a configuração como pronta depois de aplicar o payload e
@@ -372,13 +397,23 @@ gerações coincidem, a limitação de deriva volta a valer.
 - `standard`: P1 e P2 usam Espada Ninja, Couro Simples e Sem Elmo;
 - `random`: cada jogador recebe arma, armadura e elmo distintos, sorteados de
   forma reproduzível pela seed da partida;
+- `expanded`: cada jogador recebe arma, armadura, elmo e magia distintos do
+  catálogo experimental, com cobertura integral dos Atos I–III, sem alterar o
+  pool `random` validado;
 - `reroll`: troca a seed antes da luta e retransmite a configuração.
+
+A interface web do relay abre em `expanded` por padrão, com um sorteio já visível
+nos cartões de P1/P2 e `SORTEAR NOVAMENTE` habilitado. O operador pode voltar a
+`random` ou `standard` antes da luta; a escolha permanece bloqueada durante a
+partida.
 
 ### 8.2 Catálogo seguro inicial
 
-O catálogo em `equipment.py` inclui oito armas, seis armaduras e seis opções de
-elmo. Exclui deliberadamente magia, ranged, corpos, esqueletos especiais,
-equipamentos de chefes e encantamentos.
+O pool validado em `equipment.py` inclui oito armas, seis armaduras e seis
+opções de elmo. O modo expandido contém as 83 peças de loja dos Atos I–III
+(30 armas, 27 armaduras e 26 elmos), preserva 11 candidatos anteriores fora
+desse recorte e oferece 7 magias. Ranged, corpos, esqueletos especiais e
+equipamentos de chefes continuam fora.
 
 O inventário versionado está em
 [`equipment-inventory.json`](../lan-multiplayer/lan_bridge/data/equipment-inventory.json)
@@ -390,8 +425,9 @@ reproduzível da Shadow Fight Wiki em
 O inventário contém 755 entradas: 234 armas, 182 armaduras, 183 elmos, 93 armas
 de longo alcance e 63 magias. Há 615 IDs confirmados por fontes internas do
 repositório e 140 candidatos adicionais derivados do nome de arquivos de imagem
-da wiki. Desses, 20 estão aprovados no sorteio atual, 536 aguardam validação e
-199 permanecem bloqueados pela política inicial.
+da wiki. Desses, 20 estão aprovados no sorteio validado, 86 foram habilitados
+como experimentais, 457 aguardam validação e 192 permanecem
+bloqueados.
 
 O snapshot preserva 580 nomes publicados nas cinco páginas da wiki. Para 413
 deles, o arquivo de imagem fornece um candidato a ID; 273 coincidem com IDs já
@@ -411,14 +447,20 @@ usada pelo projeto.
 Inventário completo e allowlist aleatória são conceitos separados: um item
 pode estar documentado sem ser liberado para sorteio. A entrada na allowlist
 exige validação manual nas duas perspectivas, durante troca de round e em uma
-segunda luta consecutiva. Magia, armas de longo alcance, corpos/esqueletos
-especiais, equipamentos de chefes e itens com encantamento continuam
-bloqueados até receberem regras e gates próprios. Os níveis e tipos de aquisição
+segunda luta consecutiva. As magias e os equipamentos dos Atos I–III ainda não
+validados podem ser sorteados somente no modo `expanded`. Armas de longo alcance,
+corpos/esqueletos especiais e equipamentos de chefes continuam bloqueados.
+Equipamentos super entram no pool experimental, mas seus efeitos de encantamento
+continuam proibidos e o vazamento tardio já observado permanece dívida crítica.
+Os níveis e tipos de aquisição
 observados no JSON descrevem o save de origem e não são tratados como atributos
 intrínsecos de balanceamento. Da mesma forma, a presença na wiki confirma que o
 item é documentado no jogo, mas um ID inferido do arquivo de imagem só pode ser
 promovido depois de existir no runtime da build e materializar corretamente nas
-duas telas. Esses casos recebem a flag `wiki-derived-id-unverified`.
+duas telas. Quatro exceções necessárias para fechar os Atos I–III ainda não
+aparecem no save de referência e recebem `runtime-presence-unconfirmed`:
+`WEAPON_HW16_SCYTHE`, `WEAPON_HW16_SICKLES`, `WEAPON_SUPER_DADAO` e
+`ARMOR_VAL17_MANTLE`.
 
 ### 8.3 Catálogo de encantamentos
 
@@ -446,8 +488,9 @@ aplicação de config). O hook atual:
 
 1. clona o perfil em objeto gerenciado transitório;
 2. separa as listas mutáveis de recursos e perks;
-3. aplica arma, armadura e elmo do snapshot mundial;
-4. força `NoRanged`, `NoMagic` e listas de perks vazias;
+3. aplica arma, armadura, elmo e magia do snapshot mundial;
+4. força `NoRanged`, usa `NoMagic` nos modos validados e mantém as listas de
+   perks vazias;
 5. reaplica o loadout no último ponto anterior à cópia física do Fighter;
 6. nunca limpa nem modifica as listas do perfil persistente do save.
 
@@ -627,6 +670,22 @@ Cada APK deve registrar base, commit, flags, SHA-256 e resultado dos testes.
 - serials autorizados pela ferramenta: `emulator-5554` e `emulator-5556`;
 - dispositivo físico nunca deve ser escolhido automaticamente.
 
+### 13.4 Gerador web local
+
+[`build-generator`](../build-generator/) é a camada de orquestração manual sobre
+os dois scripts anteriores. `GERAR-BUILD-LAN.bat` inicia o servidor de biblioteca
+padrão em loopback e abre o frontend HTML/CSS/JavaScript. O backend aceita apenas
+bases conhecidas: o APK original homologado para build completa ou um APK já
+existente em `dist/` para repack. A reconstrução da bridge permanece limitada às
+hashes explicitamente permitidas pelo script incremental.
+
+O número do protótipo determina um nome novo e previsível em `dist/`. A operação
+é recusada quando esse arquivo já existe. Cada execução usa um workspace único
+em `build/build-generator/`, monta argumentos por allowlist e repassa as flags
+experimentais de vida, translação e diagnóstico sem alterar os defaults
+silenciosamente. A confirmação da interface é revalidada no backend imediatamente
+antes de iniciar o processo.
+
 ## 14. Testes e gates de qualidade
 
 ### 14.1 Testes automatizados
@@ -648,6 +707,29 @@ ausente e os dois comandos `install -r -d` restritos a `emulator-5554` e
 `emulator-5556`. Em 2026-12-02, os quatro testes passaram junto da validação
 sintática do JavaScript e de uma prévia HTTP local com builds e dispositivos
 reais; nenhuma instalação real foi iniciada nesse ensaio.
+
+O `build-generator` possui uma suíte própria sem invocar a toolchain real. Ela
+valida seleção da base, numeração, hashes permitidas, preservação das flags,
+confirmação explícita, saída nova e ausência de qualquer comando ADB. Em
+2026-12-03, os sete testes passaram junto das verificações sintáticas de Python,
+JavaScript e PowerShell; nenhuma build ou instalação real foi iniciada.
+
+Depois desse gate, a execução funcional completa gerou a candidata p218 com o
+catálogo expandido dos Atos I-III. O APK de `1.123.258.245` bytes recebeu o
+SHA-256 `1291BC1471C4099A6EB28E6EFCDAF7D6BEE84F14AAD6CC251E4B28F1AED8CFFC`
+e passou na verificação de assinatura v2/v3. O gerador não realizou instalação;
+materialização, movesets, magia e sincronização permanecem sujeitos ao ensaio
+manual nas duas instâncias.
+
+O primeiro ensaio de conexão com o relay em modo `expanded` revelou uma regressão
+determinística na p218: P1 e P2 entravam, recebiam o mesmo `MATCH_CONFIG` v3 e
+abandonavam o transporte; o relay expirava os dois slots 15 segundos depois. Os
+arquivos `sf2lan-status.json` das duas instâncias registraram
+`ArrayIndexOutOfBoundsException: length=6; index=6`. O decodificador Android lia
+oito tamanhos, mas havia preservado um vetor de apenas seis campos da versão
+anterior. A fonte passou a derivar os dois vetores de `ITEM_FIELD_COUNT = 8` e
+ganhou teste de regressão. A correção ainda exige nova APK e gate manual; a p218
+não deve ser considerada apta para salas no protocolo v3.
 
 ### 14.2 Teste manual mínimo de combate
 
@@ -705,6 +787,7 @@ intervenção manual.
 assets/                    fontes e recursos próprios do projeto
 docs/                      documentação transversal e este TDD
 lab/
+  LAN-Build-UI-Lab/        laboratório visual do gerador manual de builds
   LAN-UI-Lab/              laboratório visual do lobby Android
   MuMu-Installer-UI-Lab/   laboratório visual do instalador de builds
   Relay-UI-Lab/            laboratório visual do relay web
@@ -715,6 +798,7 @@ lan-multiplayer/
   tests/                   testes Python, fonte e componentes nativos
   docs/                    diário técnico, evidências e checkpoints
 mumu-installer/            instalador gráfico de APKs em duas instâncias
+build-generator/           gerador web local de novas builds, sem instalação
 save-manager/              editor/backup web local de saves e backend ADB
 game/                      APK original local, não versionado
 dist/                      APKs gerados, não versionados
@@ -736,6 +820,7 @@ backups/                   snapshots locais, não versionados
 | Relay web usa biblioteca padrão | implantação local de uma etapa | HTTP simples, sem framework ou autenticação |
 | Save Manager web replica o laboratório aprovado | separar prototipação visual de operações sensíveis | frontend funcional usa API HTTP exclusivamente local; geração, validação e ADB permanecem no backend Python testado |
 | Instalador MuMu web replica o laboratório aprovado | manter seleção e progresso claros sem duplicar a lógica ADB | API HTTP somente local; backend limita destinos aos dois seriais e executa instalação assíncrona confirmada |
+| Gerador de build web replica o laboratório aprovado | permitir que o operador gere APKs sem depender de uma IA | API HTTP somente local; valida e orquestra scripts existentes, cria saída nova e nunca executa ADB |
 | Catálogo de item é allowlist | IDs arbitrários podem quebrar modelo/moveset | expansão exige validação item a item |
 | Protocolo permanece v1 com payloads versionados | compatibilidade durante prototipação | mudanças incompatíveis devem criar nova versão explícita |
 
@@ -805,12 +890,14 @@ em Mermaid e SVG na pasta [`docs/diagrama`](diagrama/README.md).
 
 ## 21. Documentos de referência
 
+- [Plano de evolução para multiplayer pela internet](INTERNET-MULTIPLAYER-PLAN.md)
 - [Diagrama de arquitetura — fonte Mermaid](diagrama/arquitetura.mmd)
 - [Diagrama de arquitetura — SVG](diagrama/arquitetura.svg)
 - [Fluxo da partida — fonte Mermaid](diagrama/fluxo-tarefa.mmd)
 - [Fluxo da partida — SVG](diagrama/fluxo-tarefa.svg)
 - [Desenvolvimento do modo LAN](../lan-multiplayer/docs/LAN-MODE-DEVELOPMENT.md)
 - [Protocolo SF2 LAN](../lan-multiplayer/docs/LAN-PROTOCOL.md)
+- [Expansão experimental de equipamento e magia](../lan-multiplayer/docs/EQUIPMENT-EXPANSION-EXPERIMENTAL.md)
 - [Separação entre Duelo e lobby LAN](../lan-multiplayer/docs/DUEL-LAN-SEPARATION.md)
 - [Playbook de conclusão](../lan-multiplayer/docs/MULTIPLAYER-COMPLETION-PLAYBOOK.md)
 - [Dívida do ciclo de vida](../lan-multiplayer/docs/SESSION-LIFECYCLE-TECHNICAL-DEBT.md)

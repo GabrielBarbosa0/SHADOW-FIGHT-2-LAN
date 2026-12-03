@@ -50,7 +50,7 @@ flowchart TB
   subgraph CONTRACT["④ CONTRATOS COMPARTILHADOS"]
     direction LR
     PROTO["<b>protocol.py ↔ LanTransport</b><br/>envelope · tipos · validação<br/>sequência · sessão · ACK"]
-    MATCH["<b>Configuração autoritativa</b><br/>papéis · nível · seed<br/>arma · armadura · elmo"]
+    MATCH["<b>Configuração autoritativa</b><br/>papéis · nível · seed<br/>Atos I-III · arma · armadura · elmo · magia"]
     AUTH["<b>Autoridade dividida</b><br/>P1 publica esquerda<br/>P2 publica direita"]
     LIFE["<b>Ciclo da partida</b><br/>época · pacing · pausa<br/>round · terminal idempotente"]
     ISO["<b>Isolamento LAN</b><br/>perfis transitórios<br/>recompensas zero · sem progressão"]
@@ -70,12 +70,13 @@ flowchart TB
   subgraph DEV["⑤ BUILD · TESTE · DIAGNÓSTICO"]
     direction LR
     SRC["<b>Fontes</b><br/>Java · C · Python<br/>HTML · CSS · JS"]
+    GENERATOR["<b>Gerador de build web</b><br/>HTML/CSS/JS + API local 8768<br/>validação · flags · saída protegida"]
     BUILD["<b>Build PowerShell</b><br/>apktool · javac · D8<br/>NDK · zipalign · apksigner"]
     APK["<b>APK experimental</b><br/>cópia assinada<br/>original preservado"]
-    TEST["<b>106 testes</b><br/>protocolo · relay · fontes<br/>pacing · terminal · isolamento"]
+    TEST["<b>125 testes</b><br/>protocolo · relay · fontes<br/>pacing · terminal · isolamento · catálogo"]
     MUMU["<b>Instalador MuMu web</b><br/>HTML/CSS/JS + API local 8767<br/>ADB install -r -d · 5554 · 5556"]
     AUDIT["<b>Auditoria</b><br/>logcat · status JSON<br/>comparação de saves"]
-    SRC --> BUILD --> APK --> MUMU
+    SRC --> GENERATOR --> BUILD --> APK --> MUMU
     SRC --> TEST
     MUMU --> AUDIT
   end
@@ -100,5 +101,5 @@ flowchart TB
   class G1,G2 unity
   class PROTO,MATCH,AUTH,LIFE protocol
   class ISO safe
-  class SRC,BUILD,APK,TEST,MUMU,AUDIT tooling
+  class SRC,GENERATOR,BUILD,APK,TEST,MUMU,AUDIT tooling
   class S1,S2 persistent

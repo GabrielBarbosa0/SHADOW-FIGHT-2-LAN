@@ -17,6 +17,7 @@ from typing import Any, Callable
 from urllib.parse import urlparse
 
 from .equipment import (
+    EQUIPMENT_MODE_EXPANDED,
     EQUIPMENT_MODE_RANDOM,
     EQUIPMENT_MODE_STANDARD,
     EQUIPMENT_MODES,
@@ -32,6 +33,7 @@ DEFAULT_PORT = 24190
 DEFAULT_START_DELAY_MS = 2000
 DEFAULT_WEB_HOST = "127.0.0.1"
 DEFAULT_WEB_PORT = 8765
+DEFAULT_EQUIPMENT_MODE = EQUIPMENT_MODE_EXPANDED
 WEB_ROOT = Path(__file__).with_name("web")
 FONT_PATH = Path(__file__).resolve().parents[2] / "assets" / "fonts" / "sakkal-majalla-bold.ttf"
 FAVICON_PATH = Path(__file__).resolve().parents[2] / "assets" / "icons" / "favicons" / "lan-relay.svg"
@@ -140,10 +142,12 @@ class RelayWebService:
         self._players: dict[int, WebPlayer] = {}
         self._address_to_role: dict[tuple[str, int], int] = {}
         self._logs: deque[dict[str, str]] = deque(maxlen=250)
-        self._equipment_mode = EQUIPMENT_MODE_STANDARD
+        self._equipment_mode = DEFAULT_EQUIPMENT_MODE
         self._equipment_seed = secrets.randbits(64) or 1
         self._relay_commands: queue.SimpleQueue[tuple[str, int]] = queue.SimpleQueue()
-        self._append_log_locked("Relay pronto para iniciar.")
+        self._append_log_locked(
+            "Relay pronto com equipamentos expandidos dos Atos I–III."
+        )
 
     @staticmethod
     def normalize_token(value: str) -> str:
@@ -210,14 +214,19 @@ class RelayWebService:
             self._equipment_seed = secrets.randbits(64) or 1
             self._session_state = "waiting"
             self._queue_equipment_update_locked()
-            label = "ALEATÓRIO" if mode == EQUIPMENT_MODE_RANDOM else "PADRÃO"
+            labels = {
+                EQUIPMENT_MODE_STANDARD: "PADRÃO",
+                EQUIPMENT_MODE_RANDOM: "ALEATÓRIO VALIDADO",
+                EQUIPMENT_MODE_EXPANDED: "EXPANDIDO EXPERIMENTAL",
+            }
+            label = labels[mode]
             self._append_log_locked(f"Modo de equipamento alterado para {label}.")
 
     def reroll_equipment(self) -> None:
         with self._lock:
             self._ensure_equipment_editable_locked()
-            if self._equipment_mode != EQUIPMENT_MODE_RANDOM:
-                raise RuntimeError("Ative o equipamento aleatório antes de sortear.")
+            if self._equipment_mode == EQUIPMENT_MODE_STANDARD:
+                raise RuntimeError("Ative um modo aleatório antes de sortear.")
             self._equipment_seed = secrets.randbits(64) or 1
             self._session_state = "waiting"
             self._queue_equipment_update_locked()
@@ -280,7 +289,8 @@ class RelayWebService:
                 "players": players,
                 "logs": list(self._logs),
                 "equipmentMode": self._equipment_mode,
-                "equipmentRandom": self._equipment_mode == EQUIPMENT_MODE_RANDOM,
+                "equipmentRandom": self._equipment_mode != EQUIPMENT_MODE_STANDARD,
+                "equipmentExpanded": self._equipment_mode == EQUIPMENT_MODE_EXPANDED,
                 "equipmentLocked": self._session_state == "fighting" or phase in {"starting", "stopping"},
                 "equipmentSeed": str(self._equipment_seed),
             }

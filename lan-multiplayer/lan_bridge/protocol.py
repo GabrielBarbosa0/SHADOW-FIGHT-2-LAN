@@ -20,9 +20,9 @@ PLAYER_ROLE_PAYLOAD = struct.Struct("!B")
 FIGHT_CONFIG_HEADER = struct.Struct("!BBQH")
 FIGHT_CONFIG_VERSION = 1
 MAX_FIGHT_CONFIG_ID_BYTES = 512
-MATCH_CONFIG_HEADER = struct.Struct("!BBQBBBBBB")
+MATCH_CONFIG_HEADER = struct.Struct("!BBQBBBBBBBB")
 MATCH_CONFIG_ACK_PAYLOAD = struct.Struct("!Q")
-MATCH_CONFIG_VERSION = 2
+MATCH_CONFIG_VERSION = 3
 MAX_PRESET_NAME_BYTES = 32
 PROFILE_HEADER = struct.Struct("!BB")
 PROFILE_VERSION = 1
@@ -223,14 +223,15 @@ class FightConfig:
 
 @dataclass(frozen=True, slots=True)
 class EquipmentLoadout:
-    """IDs explícitos dos três slots controlados pelo relay."""
+    """IDs explícitos dos quatro slots controlados pelo relay."""
 
     weapon: str
     armor: str
     helm: str
+    magic: str = "NoMagic"
 
-    def encoded_fields(self) -> tuple[bytes, bytes, bytes]:
-        values = (self.weapon, self.armor, self.helm)
+    def encoded_fields(self) -> tuple[bytes, bytes, bytes, bytes]:
+        values = (self.weapon, self.armor, self.helm, self.magic)
         encoded = tuple(value.encode("ascii", "strict") for value in values)
         for value in encoded:
             if not value or len(value) > MAX_PRESET_NAME_BYTES:
@@ -289,8 +290,8 @@ class MatchConfig:
         value = cls(
             match_level,
             seed,
-            EquipmentLoadout(*fields[:3]),
-            EquipmentLoadout(*fields[3:]),
+            EquipmentLoadout(*fields[:4]),
+            EquipmentLoadout(*fields[4:]),
         )
         value.encode()
         return value

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shadow Fight 2 — Gerador de Build LAN</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">
+</head>
+<body class="production-app">
+  <main class="production-shell">
+    <section class="installer-window" aria-label="Gerador local de builds LAN">
+      <header class="app-header"><span class="title-icon"><i data-lucide="package-check" class="icon"></i></span><div class="app-title"><p>FERRAMENTA LOCAL</p><h1>SHADOW FIGHT 2 — GERADOR DE BUILD</h1></div><div id="app-status" class="status-pill"><span class="status-dot"></span><span id="app-status-text">CARREGANDO...</span></div></header>
+      <div class="app-body">
+        <section class="panel source-panel">
+          <div class="section-heading"><div class="section-title"><i data-lucide="layers-3" class="icon"></i><div><small>FONTE DA BUILD</small><h2>BASE E PERFIL</h2></div></div><span id="base-chip" class="count-pill"><i data-lucide="shield-check" class="icon"></i> AGUARDANDO</span></div>
+          <div class="source-grid">
+            <label><span>APK BASE</span><select id="base-select"></select></label>
+            <label><span>TIPO DE BUILD</span><select id="mode-select"><option value="complete">Atualização completa — Java + ARM64</option><option value="native">Incremental — somente hook ARM64</option><option value="bridge">Incremental — Java + ARM64 homologado</option></select></label>
+            <label><span>NOVA VERSÃO</span><div class="field-prefix"><b>P</b><input id="prototype-input" type="number" min="1" max="9999" value="218"></div></label>
+          </div>
+          <div class="source-summary"><i data-lucide="file-archive" class="icon"></i><div><small>ARQUIVO DE SAÍDA</small><strong id="output-file">Shadow-Fight-2-Definitive-Edition-LAN-prototype-218.apk</strong></div></div>
+        </section>
+        <div class="content-grid">
+          <section class="panel profile-panel">
+            <div class="section-title"><i data-lucide="sliders-horizontal" class="icon"></i><div><small>COMPONENTES</small><h2>PERFIL DA BUILD</h2></div></div>
+            <div class="option-list">
+              <label class="option-row"><span class="option-icon"><i data-lucide="coffee" class="icon"></i></span><span><strong>Bridge Android</strong><small>Compila o frontend e o protocolo Java atuais.</small></span><input id="bridge-toggle" type="checkbox" checked disabled></label>
+              <label class="option-row"><span class="option-icon"><i data-lucide="cpu" class="icon"></i></span><span><strong>Hook nativo ARM64</strong><small>Compila a sincronização da luta em C.</small></span><input id="native-toggle" type="checkbox" checked disabled></label>
+              <label class="option-row"><span class="option-icon"><i data-lucide="heart-pulse" class="icon"></i></span><span><strong>Autoridade de vida</strong><small>Preserva o perfil funcional de HP por dono.</small></span><input id="health-toggle" type="checkbox" checked></label>
+              <label class="option-row"><span class="option-icon"><i data-lucide="move-3d" class="icon"></i></span><span><strong>Translação do modelo</strong><small>Preserva a correção espacial do checkpoint.</small></span><input id="model-toggle" type="checkbox" checked></label>
+            </div>
+            <details class="diagnostics"><summary><i data-lucide="bug" class="icon"></i><span>DIAGNÓSTICOS AVANÇADOS</span><i data-lucide="chevron-down" class="icon chevron"></i></summary><div><label><input id="trace-combat" type="checkbox"> Rastrear combate</label><label><input id="trace-spatial" type="checkbox"> Rastrear posição</label><label><input id="trace-action" type="checkbox"> Rastrear fase da ação</label><label><input id="remote-ai" type="checkbox"> Permitir IA remota</label><label><input id="trace-floats" type="checkbox"> Rastrear floats</label></div></details>
+          </section>
+          <aside class="panel preflight-panel">
+            <div class="section-title"><i data-lucide="list-checks" class="icon"></i><div><small>SEGURANÇA</small><h2>PRÉ-VALIDAÇÃO</h2></div></div>
+            <div class="check-list"><p id="check-base"><i data-lucide="circle-dashed" class="icon"></i><span><strong>APK-base</strong><small>Aguardando validação de hash.</small></span></p><p id="check-tools"><i data-lucide="circle-dashed" class="icon"></i><span><strong>Ferramentas</strong><small>Java, Android SDK, NDK e assinatura.</small></span></p><p id="check-output"><i data-lucide="circle-dashed" class="icon"></i><span><strong>Saída protegida</strong><small>Nenhum APK será substituído.</small></span></p><p class="is-fixed"><i data-lucide="shield-check" class="icon"></i><span><strong>Instalação separada</strong><small>Esta ferramenta nunca executa ADB.</small></span></p></div>
+            <button id="validate-button" class="icon-button wide-button" type="button"><i data-lucide="scan-search" class="icon"></i> VALIDAR AMBIENTE</button>
+          </aside>
+        </div>
+        <section class="panel action-panel"><button id="build-button" class="hex-button" type="button" disabled><span><i data-lucide="hammer" class="icon"></i><b>GERAR NOVA BUILD</b></span></button><button id="open-folder-button" class="icon-button wide-button" type="button"><i data-lucide="folder-open" class="icon"></i> ABRIR PASTA DIST</button></section>
+        <section class="activity-panel panel"><div class="section-heading"><div class="section-title"><i data-lucide="terminal" class="icon"></i><div><small>EXECUÇÃO</small><h2>ATIVIDADE DA BUILD</h2></div></div><span id="activity-summary">Carregando estado...</span></div><div class="progress-track"><span id="progress-fill"></span></div><div id="activity-log" class="activity-log" role="log" aria-live="polite"></div></section>
+      </div>
+    </section>
+    <p class="production-tip"><i data-lucide="shield-check" class="icon"></i> Interface local em 127.0.0.1. Gera uma nova cópia em dist e nunca instala o APK.</p>
+  </main>
+  <div id="confirm-modal" class="modal" hidden><div class="modal-backdrop" data-close-modal></div><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" data-close-modal type="button" aria-label="Fechar"><i data-lucide="x" class="icon"></i></button><span class="modal-icon"><i data-lucide="package-check" class="icon"></i></span><p class="eyebrow">CONFIRMAÇÃO NECESSÁRIA</p><h2 id="modal-title">Gerar uma nova cópia?</h2><p>A base e as dependências serão validadas novamente. Nenhuma build existente será substituída.</p><div class="modal-build"><i data-lucide="file-archive" class="icon"></i><span><small>SAÍDA</small><strong id="modal-file">—</strong></span></div><div class="modal-actions"><button data-close-modal type="button">CANCELAR</button><button id="confirm-build" type="button">GERAR AGORA</button></div></section></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div><script src="/vendor/lucide.min.js"></script><script src="/app.js"></script>
+</body>
+</html>

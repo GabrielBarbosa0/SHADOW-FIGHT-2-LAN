@@ -80,6 +80,8 @@ button { cursor: pointer; }
 .hex-mode::before { background: linear-gradient(#8c6238, #624126); }
 .hex-mode.is-random { background: #3f511f; color: #fff9b7; }
 .hex-mode.is-random::before { background: linear-gradient(#899f42, #536528); }
+.hex-mode.is-expanded { background: #6f321f; color: #fff2c7; }
+.hex-mode.is-expanded::before { background: linear-gradient(#b56a36, #7e3b24); }
 .hex-button:disabled { cursor: default; filter: grayscale(.8); opacity: .45; }
 
 .players-panel, .activity-panel { padding: 12px; border: 1px solid #8c663f; border-radius: 3px; background: #b68c59; box-shadow: inset 0 0 18px #5f3d2029; }

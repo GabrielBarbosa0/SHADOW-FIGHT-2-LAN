@@ -8,12 +8,14 @@ sequenceDiagram
   participant N2 as Hook nativo P2
   participant P2 as Android P2 · Java
 
+  Note over OP,WEB: Pré-condição opcional: o gerador web local 8768 cria uma nova build em dist<br/>e o instalador MuMu 8767 instala somente depois, em uma operação separada.
+
   rect rgb(246, 237, 211)
     Note over OP,R: 1 · CONFIGURAÇÃO DA SALA
     OP->>WEB: define código, porta e equipamento
-    opt equipamento aleatório
-      WEB->>R: modo random + seed ou sortear novamente
-      R->>R: escolhe loadouts distintos da allowlist
+    opt equipamento aleatório validado ou expandido experimental
+      WEB->>R: modo random/expanded + seed ou sortear novamente
+      R->>R: escolhe loadouts distintos<br/>(expanded cobre Atos I-III)
     end
     WEB->>R: iniciar relay UDP
     R-->>WEB: relay ativo em 24190
@@ -34,10 +36,10 @@ sequenceDiagram
     P1->>R: READY
     P2->>R: READY
 
-    R->>R: menor nível + seed + IDs de 6 itens
+    R->>R: menor nível + seed + IDs dos 8 slots
     par mesma configuração para os dois
-      R->>P1: MATCH_CONFIG v2
-      R->>P2: MATCH_CONFIG v2
+      R->>P1: MATCH_CONFIG v3 (arma, armadura, elmo e magia)
+      R->>P2: MATCH_CONFIG v3 (arma, armadura, elmo e magia)
     end
     P1->>P1: aplica loadout mundial P1/P2
     P2->>P2: aplica loadout mundial P1/P2

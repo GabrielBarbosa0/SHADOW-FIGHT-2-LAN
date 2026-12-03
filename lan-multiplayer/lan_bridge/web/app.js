@@ -43,9 +43,11 @@ function setPlayer(card, player) {
   card.querySelector(".address").textContent = connected ? player.address : "—";
   card.querySelector(".activity").textContent = connected ? player.activity : "—";
   const loadout = player.loadout;
-  card.querySelector(".loadout-summary span").textContent = [
-    loadout.weaponLabel, loadout.armorLabel, loadout.helmLabel,
+  const loadoutSummary = card.querySelector(".loadout-summary span");
+  loadoutSummary.textContent = [
+    loadout.weaponLabel, loadout.armorLabel, loadout.helmLabel, loadout.magicLabel,
   ].join(" • ");
+  loadoutSummary.title = loadoutSummary.textContent;
   card.querySelector(".connection-state use").setAttribute(
     "href", connected ? "#icon-check" : "#icon-waiting",
   );
@@ -80,8 +82,10 @@ function render(state) {
   relayPort.disabled = state.locked;
   equipmentMode.disabled = state.equipmentLocked || requestInFlight;
   equipmentMode.classList.toggle("is-random", state.equipmentRandom);
-  equipmentMode.querySelector("span").textContent = state.equipmentRandom
-    ? "EQUIPAMENTO ALEATÓRIO" : "EQUIPAMENTO PADRÃO";
+  equipmentMode.classList.toggle("is-expanded", state.equipmentExpanded);
+  equipmentMode.querySelector("span").textContent = state.equipmentExpanded
+    ? "EQUIPAMENTO EXPANDIDO"
+    : state.equipmentRandom ? "EQUIPAMENTO ALEATÓRIO" : "EQUIPAMENTO PADRÃO";
   rerollEquipment.disabled = !state.equipmentRandom || state.equipmentLocked || requestInFlight;
   playerCards.forEach((card, index) => setPlayer(card, state.players[index]));
   renderLogs(state.logs);
@@ -139,14 +143,21 @@ stopButton.addEventListener("click", async () => {
 });
 
 equipmentMode.addEventListener("click", async () => {
-  const mode = lastState?.equipmentRandom ? "standard" : "random";
+  const modes = ["standard", "random", "expanded"];
+  const current = modes.indexOf(lastState?.equipmentMode || "expanded");
+  const mode = modes[(current + 1) % modes.length];
   requestInFlight = true;
   if (lastState) render(lastState);
   try {
     render(await request("/api/equipment/mode", {
       method: "POST", body: JSON.stringify({ mode }),
     }));
-    showToast(mode === "random" ? "Equipamento aleatório ativado" : "Equipamento padrão ativado");
+    const messages = {
+      standard: "Equipamento padrão ativado",
+      random: "Equipamento aleatório validado ativado",
+      expanded: "Equipamento expandido experimental ativado",
+    };
+    showToast(messages[mode]);
   } catch (error) {
     showToast(error.message);
   } finally {

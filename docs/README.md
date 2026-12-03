@@ -8,6 +8,8 @@ o resultado dos testes e as decisões decorrentes não estiverem registrados.
 
 - [`TDD.md`](TDD.md): arquitetura, contratos, decisões, estado funcional,
   riscos e pendências do projeto;
+- [`INTERNET-MULTIPLAYER-PLAN.md`](INTERNET-MULTIPLAYER-PLAN.md): planejamento
+  da evolução do relay LAN para uma alpha experimental pela internet;
 - [`diagrama/arquitetura.mmd`](diagrama/arquitetura.mmd): arquitetura editável;
 - [`diagrama/fluxo-tarefa.mmd`](diagrama/fluxo-tarefa.mmd): fluxo editável de
   uma partida LAN;
@@ -58,4 +60,3 @@ Pendências e próximo gate:
 - README não substitui TDD, e TDD não substitui evidência detalhada do protótipo;
 - links e SVGs devem ser regenerados e validados depois de mover ou renomear
   documentação.
-

@@ -8,7 +8,9 @@ from lan_bridge.__main__ import mirror_fight_state, profile_with_equipment, puls
 from lan_bridge.equipment import (
     ALLOWED_ARMOR_IDS,
     ALLOWED_HELM_IDS,
+    ALLOWED_MAGIC_IDS,
     ALLOWED_WEAPON_IDS,
+    EQUIPMENT_MODE_EXPANDED,
     EQUIPMENT_MODE_RANDOM,
     EQUIPMENT_PRESETS,
     select_match_loadouts,
@@ -124,7 +126,9 @@ class ProtocolTests(unittest.TestCase):
             37,
             0x123456789ABCDEF0,
             EquipmentLoadout("WEAPON_KATANA", "ARMOR_KENDO", "HELM_KENDO_MASK"),
-            EquipmentLoadout("WEAPON_STAFF", "ARMOR_CHAIN", "HELM_IRON"),
+            EquipmentLoadout(
+                "WEAPON_STAFF", "ARMOR_CHAIN", "HELM_IRON", "MAGIC_ENERGY_BALL"
+            ),
         )
         decoded = MatchConfig.decode(original.encode())
         self.assertEqual(decoded, original)
@@ -141,6 +145,20 @@ class ProtocolTests(unittest.TestCase):
             self.assertIn(loadout.weapon, ALLOWED_WEAPON_IDS)
             self.assertIn(loadout.armor, ALLOWED_ARMOR_IDS)
             self.assertIn(loadout.helm, ALLOWED_HELM_IDS)
+            self.assertEqual(loadout.magic, "NoMagic")
+
+    def test_expanded_loadout_selection_adds_distinct_magic(self) -> None:
+        selected = select_match_loadouts(54321, EQUIPMENT_MODE_EXPANDED)
+        self.assertEqual(selected, select_match_loadouts(54321, EQUIPMENT_MODE_EXPANDED))
+        self.assertNotEqual(selected[0].weapon, selected[1].weapon)
+        self.assertNotEqual(selected[0].armor, selected[1].armor)
+        self.assertNotEqual(selected[0].helm, selected[1].helm)
+        self.assertNotEqual(selected[0].magic, selected[1].magic)
+        for loadout in selected:
+            self.assertIn(loadout.weapon, ALLOWED_WEAPON_IDS)
+            self.assertIn(loadout.armor, ALLOWED_ARMOR_IDS)
+            self.assertIn(loadout.helm, ALLOWED_HELM_IDS)
+            self.assertIn(loadout.magic, ALLOWED_MAGIC_IDS)
 
     def test_initial_preset_uses_ninja_sword_for_visual_and_moveset_diagnostics(self) -> None:
         self.assertEqual(EQUIPMENT_PRESETS["initial"]["Weapon"], "WEAPON_NINJA_SWORD")

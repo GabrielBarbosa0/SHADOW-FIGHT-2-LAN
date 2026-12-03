@@ -11,9 +11,10 @@ import java.util.Locale;
 
 /** Nivel e loadouts explícitos escolhidos uma unica vez pela autoridade da sala. */
 final class LanMatchConfig {
-    private static final int VERSION = 2;
-    private static final int HEADER_SIZE = 16;
+    private static final int VERSION = 3;
+    private static final int HEADER_SIZE = 18;
     private static final int MAX_ITEM_BYTES = 32;
+    private static final int ITEM_FIELD_COUNT = 8;
 
     final int matchLevel;
     final long seed;
@@ -34,7 +35,8 @@ final class LanMatchConfig {
     byte[] encode() throws Exception {
         byte[][] fields = {
             encodeItem(playerOne.weapon), encodeItem(playerOne.armor), encodeItem(playerOne.helm),
-            encodeItem(playerTwo.weapon), encodeItem(playerTwo.armor), encodeItem(playerTwo.helm)
+            encodeItem(playerOne.magic), encodeItem(playerTwo.weapon), encodeItem(playerTwo.armor),
+            encodeItem(playerTwo.helm), encodeItem(playerTwo.magic)
         };
         int size = HEADER_SIZE;
         for (byte[] field : fields) size += field.length;
@@ -56,7 +58,7 @@ final class LanMatchConfig {
         }
         int level = input.get() & 0xff;
         long seed = input.getLong();
-        int[] sizes = new int[6];
+        int[] sizes = new int[ITEM_FIELD_COUNT];
         int fieldsSize = 0;
         for (int index = 0; index < sizes.length; index++) {
             sizes[index] = input.get() & 0xff;
@@ -68,13 +70,13 @@ final class LanMatchConfig {
         if (input.remaining() != fieldsSize) {
             throw new IllegalArgumentException("payload dos equipamentos da partida invalido");
         }
-        String[] fields = new String[6];
+        String[] fields = new String[ITEM_FIELD_COUNT];
         for (int index = 0; index < fields.length; index++) {
             fields[index] = readItem(input, sizes[index]);
         }
         return new LanMatchConfig(level, seed,
-            new LanEquipmentPreset(fields[0], fields[1], fields[2]),
-            new LanEquipmentPreset(fields[3], fields[4], fields[5]));
+            new LanEquipmentPreset(fields[0], fields[1], fields[2], fields[3]),
+            new LanEquipmentPreset(fields[4], fields[5], fields[6], fields[7]));
     }
 
     long fingerprint() {
@@ -105,8 +107,8 @@ final class LanMatchConfig {
 
     private static String loadoutJson(LanEquipmentPreset value) {
         return String.format(Locale.ROOT,
-            "{\"weapon\":\"%s\",\"armor\":\"%s\",\"helm\":\"%s\"}",
-            value.weapon, value.armor, value.helm);
+            "{\"weapon\":\"%s\",\"armor\":\"%s\",\"helm\":\"%s\",\"magic\":\"%s\"}",
+            value.weapon, value.armor, value.helm, value.magic);
     }
 
     private static byte[] encodeItem(String value) {

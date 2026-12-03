@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shadow Fight 2 — Laboratório do Gerador de Build</title>
+  <link rel="icon" href="../../assets/icons/favicons/build-generator.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="lab-header"><div><p class="eyebrow">LABORATÓRIO DE INTERFACE</p><h1>Gerador de builds LAN</h1><p>Prévia da ferramenta local para preparar APKs sem instalar o jogo.</p></div><span class="lab-chip"><i data-lucide="package-cog" class="icon"></i> PRÉVIA DESKTOP</span></header>
+  <main class="workspace">
+    <section class="preview-column" aria-label="Prévia do gerador de build">
+      <div id="builder-window" class="installer-window">
+        <header class="app-header"><span class="title-icon"><i data-lucide="package-cog" class="icon"></i></span><div class="app-title"><p>FERRAMENTA LOCAL</p><h2>SHADOW FIGHT 2 — GERADOR DE BUILD</h2></div><div id="app-status" class="status-pill is-online"><span class="status-dot"></span><span id="app-status-text">PRONTO PARA VALIDAR</span></div></header>
+        <div class="app-body">
+          <section class="panel source-panel">
+            <div class="section-heading"><div class="section-title"><i data-lucide="layers-3" class="icon"></i><div><small>FONTE DA BUILD</small><h3>BASE E PERFIL</h3></div></div><span class="count-pill"><i data-lucide="shield-check" class="icon"></i> BASE CONHECIDA</span></div>
+            <div class="source-grid">
+              <label><span>APK BASE</span><select id="base-select"><option value="217">Protótipo 217 — estável atual</option><option value="151">Protótipo 151 — bridge verificável</option><option value="original">APK original — hash verificado</option></select></label>
+              <label><span>TIPO DE BUILD</span><select id="mode-select"><option value="complete">Atualização completa — Java + ARM64</option><option value="native">Incremental — somente hook ARM64</option><option value="clean">Reconstrução limpa — APK original</option></select></label>
+              <label><span>NOVA VERSÃO</span><div class="field-prefix"><b>P</b><input id="prototype-input" type="number" min="218" value="218"></div></label>
+            </div>
+            <div class="source-summary"><i data-lucide="file-archive" class="icon"></i><div><small>ARQUIVO DE SAÍDA</small><strong id="output-file">Shadow-Fight-2-Definitive-Edition-LAN-prototype-218.apk</strong></div></div>
+          </section>
+          <div class="content-grid">
+            <section class="panel profile-panel">
+              <div class="section-title"><i data-lucide="sliders-horizontal" class="icon"></i><div><small>COMPONENTES</small><h3>PERFIL DA BUILD</h3></div></div>
+              <div class="option-list">
+                <label class="option-row"><span class="option-icon"><i data-lucide="coffee" class="icon"></i></span><span><strong>Bridge Android</strong><small>Compila o frontend e o protocolo Java atuais.</small></span><input id="bridge-toggle" type="checkbox" checked></label>
+                <label class="option-row"><span class="option-icon"><i data-lucide="cpu" class="icon"></i></span><span><strong>Hook nativo ARM64</strong><small>Compila a sincronização da luta em C.</small></span><input id="native-toggle" type="checkbox" checked></label>
+                <label class="option-row"><span class="option-icon"><i data-lucide="heart-pulse" class="icon"></i></span><span><strong>Autoridade de vida</strong><small>Preserva o perfil validado de HP por dono.</small></span><input id="health-toggle" type="checkbox" checked></label>
+                <label class="option-row"><span class="option-icon"><i data-lucide="move-3d" class="icon"></i></span><span><strong>Translação do modelo</strong><small>Preserva a correção espacial validada.</small></span><input id="model-toggle" type="checkbox" checked></label>
+              </div>
+              <details class="diagnostics"><summary><i data-lucide="bug" class="icon"></i><span>DIAGNÓSTICOS AVANÇADOS</span><i data-lucide="chevron-down" class="icon chevron"></i></summary><div><label><input type="checkbox"> Rastrear combate</label><label><input type="checkbox"> Rastrear posição</label><label><input type="checkbox"> Rastrear fase da ação</label><label><input type="checkbox"> Permitir IA remota</label></div></details>
+            </section>
+            <aside class="panel preflight-panel">
+              <div class="section-title"><i data-lucide="list-checks" class="icon"></i><div><small>SEGURANÇA</small><h3>PRÉ-VALIDAÇÃO</h3></div></div>
+              <div class="check-list">
+                <p data-check="base"><i data-lucide="circle-check" class="icon"></i><span><strong>APK-base reconhecido</strong><small>SHA-256 corresponde ao catálogo.</small></span></p>
+                <p><i data-lucide="circle-check" class="icon"></i><span><strong>Ferramentas disponíveis</strong><small>Java, Android SDK, NDK e assinatura.</small></span></p>
+                <p><i data-lucide="circle-check" class="icon"></i><span><strong>Saída protegida</strong><small>Nenhum APK será substituído.</small></span></p>
+                <p><i data-lucide="shield-check" class="icon"></i><span><strong>Instalação separada</strong><small>Esta ferramenta nunca executa ADB.</small></span></p>
+              </div>
+              <button id="validate-button" class="icon-button wide-button" type="button"><i data-lucide="scan-search" class="icon"></i> VALIDAR AMBIENTE</button>
+            </aside>
+          </div>
+          <section class="panel action-panel"><button id="build-button" class="hex-button" type="button"><span><i data-lucide="hammer" class="icon"></i><b>GERAR NOVA BUILD</b></span></button><button id="open-folder-button" class="icon-button wide-button" type="button"><i data-lucide="folder-open" class="icon"></i> ABRIR PASTA DIST</button></section>
+          <section class="activity-panel panel"><div class="section-heading"><div class="section-title"><i data-lucide="terminal" class="icon"></i><div><small>EXECUÇÃO</small><h3>ATIVIDADE DA BUILD</h3></div></div><span id="activity-summary">Aguardando validação</span></div><div class="progress-track"><span id="progress-fill"></span></div><div id="activity-log" class="activity-log" role="log"><p><time>18:04:12</time><span>Configuração carregada. Nenhum arquivo foi alterado.</span></p></div></section>
+        </div>
+      </div>
+      <p class="preview-tip">Este laboratório não compila, assina nem instala APKs.</p>
+    </section>
+    <aside class="control-panel"><p class="eyebrow">CONTROLES DO LAB</p><h2>Testar estados</h2><label class="control-label" for="state-select">Estado do gerador</label><select id="state-select"><option value="ready">Pronto para validar</option><option value="warning">Base incompatível</option><option value="building">Gerando build</option><option value="success">Build concluída</option><option value="error">Falha na build</option></select><label class="control-label" for="scale-range">Escala da janela</label><div class="range-row"><input id="scale-range" type="range" min="72" max="100" value="88"><output id="scale-output">88%</output></div><button id="reset-lab" class="lab-button" type="button"><i data-lucide="rotate-ccw" class="icon"></i> RESTAURAR</button><div class="notes"><h3>Objetivo deste laboratório</h3><ul><li>Transferir apenas a etapa repetitiva de build.</li><li>Bloquear combinações incompatíveis antes de compilar.</li><li>Preservar os experimentos nativos validados.</li><li>Gerar sem instalar ou alterar o MuMu.</li></ul></div></aside>
+  </main>
+  <div id="confirm-modal" class="modal" hidden><div class="modal-backdrop" data-close-modal></div><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" data-close-modal type="button" aria-label="Fechar"><i data-lucide="x" class="icon"></i></button><span class="modal-icon"><i data-lucide="package-cog" class="icon"></i></span><p class="eyebrow">CONFIRMAÇÃO NECESSÁRIA</p><h2 id="modal-title">Gerar uma nova cópia?</h2><p>A base e as dependências serão validadas novamente. Nenhuma build existente será substituída.</p><div class="modal-build"><i data-lucide="file-archive" class="icon"></i><span><small>SAÍDA</small><strong id="modal-file">Shadow-Fight-2-Definitive-Edition-LAN-prototype-218.apk</strong></span></div><div class="modal-actions"><button data-close-modal type="button">CANCELAR</button><button id="confirm-build" type="button">GERAR AGORA</button></div></section></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="vendor/lucide.min.js"></script><script src="app.js"></script>
+</body>
+</html>

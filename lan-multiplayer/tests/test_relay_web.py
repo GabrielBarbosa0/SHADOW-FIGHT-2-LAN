@@ -8,6 +8,12 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from lan_bridge.relay_web import RelayWebServer, RelayWebService
+from lan_bridge.equipment import (
+    EXPANDED_ARMOR_IDS,
+    EXPANDED_HELM_IDS,
+    EXPANDED_WEAPON_IDS,
+    EXPERIMENTAL_MAGIC_IDS,
+)
 
 
 class FakeRelay:
@@ -99,12 +105,25 @@ class RelayWebTests(unittest.TestCase):
         self.assertEqual(status, 400)
         self.assertIn("quatro", str(body["error"]))
 
+    def test_expanded_equipment_is_enabled_by_default(self) -> None:
+        state = self.service.snapshot()
+        self.assertEqual(state["equipmentMode"], "expanded")
+        self.assertTrue(state["equipmentRandom"])
+        self.assertTrue(state["equipmentExpanded"])
+        for player in state["players"]:
+            loadout = player["loadout"]
+            self.assertIn(loadout["weapon"], EXPANDED_WEAPON_IDS)
+            self.assertIn(loadout["armor"], EXPANDED_ARMOR_IDS)
+            self.assertIn(loadout["helm"], EXPANDED_HELM_IDS)
+            self.assertIn(loadout["magic"], EXPERIMENTAL_MAGIC_IDS)
+
     def test_equipment_mode_and_reroll_update_both_player_cards(self) -> None:
         status, state = self.request_json(
             "/api/equipment/mode", method="POST", body={"mode": "random"}
         )
         self.assertEqual(status, 200)
         self.assertTrue(state["equipmentRandom"])
+        self.assertFalse(state["equipmentExpanded"])
         first_seed = state["equipmentSeed"]
         player_one = state["players"][0]["loadout"]
         player_two = state["players"][1]["loadout"]
@@ -118,7 +137,24 @@ class RelayWebTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertNotEqual(rerolled["equipmentSeed"], first_seed)
 
+    def test_expanded_mode_exposes_magic_for_both_players(self) -> None:
+        status, state = self.request_json(
+            "/api/equipment/mode", method="POST", body={"mode": "expanded"}
+        )
+        self.assertEqual(status, 200)
+        self.assertTrue(state["equipmentRandom"])
+        self.assertTrue(state["equipmentExpanded"])
+        self.assertEqual(state["equipmentMode"], "expanded")
+        player_one = state["players"][0]["loadout"]
+        player_two = state["players"][1]["loadout"]
+        self.assertNotEqual(player_one["magic"], player_two["magic"])
+        self.assertNotEqual(player_one["magic"], "NoMagic")
+        self.assertNotEqual(player_two["magic"], "NoMagic")
+
     def test_reroll_requires_random_mode(self) -> None:
+        self.request_json(
+            "/api/equipment/mode", method="POST", body={"mode": "standard"}
+        )
         status, body = self.request_json(
             "/api/equipment/reroll", method="POST", body={}
         )

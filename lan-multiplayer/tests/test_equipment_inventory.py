@@ -6,15 +6,36 @@ import unittest
 from pathlib import Path
 
 from lan_bridge.equipment import (
-    ALLOWED_ARMOR_IDS,
-    ALLOWED_HELM_IDS,
-    ALLOWED_WEAPON_IDS,
+    ACTS_1_TO_3_ARMOR_IDS,
+    ACTS_1_TO_3_HELM_IDS,
+    ACTS_1_TO_3_WEAPON_IDS,
+    CATALOG_ONLY_ACTS_1_TO_3_IDS,
+    EXPANDED_ARMOR_IDS,
+    EXPANDED_HELM_IDS,
+    EXPANDED_WEAPON_IDS,
+    EXPERIMENTAL_ARMOR_IDS,
+    EXPERIMENTAL_HELM_IDS,
+    EXPERIMENTAL_MAGIC_IDS,
+    EXPERIMENTAL_WEAPON_IDS,
+    VALIDATED_ARMOR_IDS,
+    VALIDATED_HELM_IDS,
+    VALIDATED_WEAPON_IDS,
 )
 
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY_ROOT = ROOT.parent
 INVENTORY_PATH = ROOT / "lan_bridge" / "data" / "equipment-inventory.json"
+JAVA_CATALOG_PATH = (
+    ROOT
+    / "lan_bridge"
+    / "android"
+    / "src"
+    / "com"
+    / "sf2"
+    / "lan"
+    / "LanEquipmentPreset.java"
+)
 SOURCE_PATH = REPOSITORY_ROOT / "save-manager" / "saves" / "titan-complete" / "users.xml"
 GENERATOR_PATH = ROOT / "scripts" / "build-equipment-inventory.py"
 
@@ -49,16 +70,100 @@ class EquipmentInventoryTests(unittest.TestCase):
             for item in self.items
             if item["lan"]["status"] == "approved"
         }
-        expected = ALLOWED_WEAPON_IDS | ALLOWED_ARMOR_IDS | ALLOWED_HELM_IDS
+        expected = VALIDATED_WEAPON_IDS | VALIDATED_ARMOR_IDS | VALIDATED_HELM_IDS
         self.assertEqual(approved_ids, expected)
         self.assertEqual(
             {item["id"] for item in self.items if item["lan"]["randomPool"]},
             expected,
         )
 
-    def test_magic_and_ranged_remain_blocked(self) -> None:
+    def test_expanded_pool_is_explicitly_experimental(self) -> None:
+        experimental = (
+            EXPERIMENTAL_WEAPON_IDS
+            | EXPERIMENTAL_ARMOR_IDS
+            | EXPERIMENTAL_HELM_IDS
+            | EXPERIMENTAL_MAGIC_IDS
+        )
+        expanded = (
+            EXPANDED_WEAPON_IDS
+            | EXPANDED_ARMOR_IDS
+            | EXPANDED_HELM_IDS
+            | EXPERIMENTAL_MAGIC_IDS
+        )
+        self.assertEqual(
+            {
+                item["id"]
+                for item in self.items
+                if item["lan"]["status"] == "experimental"
+            },
+            experimental,
+        )
+        self.assertEqual(
+            {item["id"] for item in self.items if item["lan"]["expandedPool"]},
+            expanded,
+        )
+        self.assertTrue(all(
+            not item["lan"]["randomPool"]
+            for item in self.items
+            if item["id"] in experimental
+        ))
+        by_id = {item["id"]: item for item in self.items}
+        for item_id in experimental:
+            self.assertIsNotNone(by_id[item_id]["wiki"])
+            self.assertNotIn("wiki-derived-id-unverified", by_id[item_id]["flags"])
+            if item_id in CATALOG_ONLY_ACTS_1_TO_3_IDS:
+                self.assertEqual(by_id[item_id]["sourceOccurrences"], 0)
+                self.assertIn("runtime-presence-unconfirmed", by_id[item_id]["flags"])
+            else:
+                self.assertGreater(by_id[item_id]["sourceOccurrences"], 0)
+
+    def test_expanded_pool_contains_every_shop_item_from_acts_one_to_three(self) -> None:
+        self.assertEqual(len(ACTS_1_TO_3_WEAPON_IDS), 30)
+        self.assertEqual(len(ACTS_1_TO_3_ARMOR_IDS), 27)
+        self.assertEqual(len(ACTS_1_TO_3_HELM_IDS), 26)
+        expanded_ids = {
+            item["id"] for item in self.items if item["lan"]["expandedPool"]
+        }
+        self.assertTrue(ACTS_1_TO_3_WEAPON_IDS <= expanded_ids)
+        self.assertTrue(ACTS_1_TO_3_ARMOR_IDS <= expanded_ids)
+        self.assertTrue(ACTS_1_TO_3_HELM_IDS <= expanded_ids)
+
+    def test_switch_only_shop_items_are_not_in_acts_one_to_three_pool(self) -> None:
+        switch_only_ids = {
+            "WEAPON_HW17_DAGGERS",
+            "WEAPON_NY18_MACE",
+            "WEAPON_VAL18_PANDA",
+            "ARMOR_NY18_MANTLE",
+            "ARMOR_VAL18_HOODIE",
+            "ARMOR_HW17_CLOAK",
+            "ARMOR_CHNY18_TRADITIONAL",
+            "HELM_CHNY18_TRADITIONAL",
+            "HELM_NY18_HAT",
+            "HELM_VAL18_PANDA",
+        }
+        acts_pool = (
+            ACTS_1_TO_3_WEAPON_IDS
+            | ACTS_1_TO_3_ARMOR_IDS
+            | ACTS_1_TO_3_HELM_IDS
+        )
+        self.assertTrue(switch_only_ids.isdisjoint(acts_pool))
+
+    def test_python_and_android_accept_the_same_expanded_ids(self) -> None:
+        source = JAVA_CATALOG_PATH.read_text(encoding="utf-8")
+        expected = (
+            EXPERIMENTAL_WEAPON_IDS
+            | EXPERIMENTAL_ARMOR_IDS
+            | EXPERIMENTAL_HELM_IDS
+            | EXPERIMENTAL_MAGIC_IDS
+        )
+        for item_id in expected:
+            self.assertIn(f'"{item_id}"', source)
+
+    def test_unselected_magic_and_all_ranged_remain_blocked(self) -> None:
         for item in self.items:
-            if item["category"] in {"magic", "ranged"}:
+            if item["category"] == "ranged" or (
+                item["category"] == "magic" and item["id"] not in EXPERIMENTAL_MAGIC_IDS
+            ):
                 self.assertEqual(item["lan"]["status"], "blocked")
                 self.assertFalse(item["lan"]["randomPool"])
 

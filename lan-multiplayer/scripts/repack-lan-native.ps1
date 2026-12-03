@@ -18,8 +18,11 @@ $componentRoot = Split-Path -Parent $PSScriptRoot
 $repoRoot = Split-Path -Parent $componentRoot
 $basePath = (Resolve-Path -LiteralPath $BaseApk).Path
 $baseHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $basePath).Hash
-$workPath = [IO.Path]::GetFullPath((Join-Path (Get-Location) $WorkingDirectory))
-$outputPath = [IO.Path]::GetFullPath((Join-Path (Get-Location) $OutputApk))
+$currentDirectory = (Get-Location).Path
+$workCandidate = if ([IO.Path]::IsPathRooted($WorkingDirectory)) { $WorkingDirectory } else { Join-Path $currentDirectory $WorkingDirectory }
+$outputCandidate = if ([IO.Path]::IsPathRooted($OutputApk)) { $OutputApk } else { Join-Path $currentDirectory $OutputApk }
+$workPath = [IO.Path]::GetFullPath([string]$workCandidate)
+$outputPath = [IO.Path]::GetFullPath([string]$outputCandidate)
 $volumeRoot = [IO.Path]::GetPathRoot($workPath).TrimEnd('\')
 if ($workPath.TrimEnd('\') -eq $volumeRoot -or $workPath.TrimEnd('\') -eq $repoRoot.TrimEnd('\')) {
     throw "WorkingDirectory deve ser uma subpasta dedicada: $workPath"

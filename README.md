@@ -56,6 +56,7 @@ Detalhes técnicos:
 
 - [política e índice da documentação](docs/README.md);
 - [documento de design técnico](docs/TDD.md);
+- [plano de evolução para multiplayer pela internet](docs/INTERNET-MULTIPLAYER-PLAN.md);
 - [diagrama de arquitetura](docs/diagrama/arquitetura.svg);
 - [fluxo completo de uma partida LAN](docs/diagrama/fluxo-tarefa.svg);
 - [desenvolvimento do modo LAN](lan-multiplayer/docs/LAN-MODE-DEVELOPMENT.md);
@@ -80,6 +81,12 @@ Para conectar dois celulares nesta versão alfa, execute
 manter um CMD aberto e mostra o IP do computador, código da sala, porta UDP e o
 estado dos jogadores P1 e P2. Os dois aparelhos devem estar na mesma rede Wi-Fi
 e informar os mesmos dados exibidos na janela.
+
+Antes de iniciar a luta, o relay permite alternar entre equipamento padrão,
+aleatório validado e expandido experimental. O modo expandido sorteia arma,
+armadura, elmo e magia para cada jogador e cobre todas as 83 peças de loja dos
+Atos I–III. Ele deve ser validado visualmente nas duas perspectivas antes que
+seus itens sejam promovidos ao conjunto estável.
 
 ## Laboratórios visuais
 
@@ -119,6 +126,19 @@ O processo cria uma cópia modificada, assina o novo APK, verifica a assinatura
 e remove os intermediários ao terminar. O APK e o save originais nunca são
 usados como destino da build.
 
+### Interface gráfica
+
+Para validar o ambiente e gerar manualmente uma nova cópia pela interface web,
+execute:
+
+```text
+build-generator\GERAR-BUILD-LAN.bat
+```
+
+O gerador abre em `http://127.0.0.1:8768/`, lista as bases disponíveis, preserva
+as flags selecionadas e acompanha o script em tempo real. Ele não instala o APK;
+use o `mumu-installer` separadamente depois de revisar a build criada.
+
 ## Testes
 
 ```powershell
@@ -156,6 +176,7 @@ e não o foco principal. Ele permite gerar perfis, criar backups e aplicar um
 ## Estrutura
 
 - `lan-multiplayer/`: código principal, protocolo, hooks, scripts, testes e documentação;
+- `build-generator/`: interface web local para validar e gerar uma nova build;
 - `save-manager/`: editor e gerenciador auxiliar de saves;
 - `game/`: APK e dados locais ignorados pelo Git;
 - `dist/`: builds experimentais locais ignoradas pelo Git;
